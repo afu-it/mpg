@@ -9,6 +9,6 @@ export function pageLocale(): Locale {
   return toLocale(document.documentElement.lang);
 }
 
-export function href(path: string): string {
+export function href(path: "/" | `/${string}/`): string {
   return localizePath(path, pageLocale());
 }

@@ -2,6 +2,7 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
+import { checkedLinks } from "./src/lib/links.ts";
 
 // https://astro.build/config
 // Static site. Auth is client-side via @clerk/clerk-js (see src/scripts/auth.ts).
@@ -18,6 +19,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({ i18n: { defaultLocale: "en", locales: { en: "en-MY", ms: "ms-MY" } } }),
+    checkedLinks(),
   ],
   vite: {
     plugins: [tailwindcss()],
