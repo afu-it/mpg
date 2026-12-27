@@ -21,6 +21,14 @@ export interface FeeChange {
 
 export const FEE_CHANGES: FeeChange[] = [
   {
+    observed: "2026-12-28",
+    slug: "hitpay",
+    name: "HitPay",
+    kind: "unpublished",
+    what: "The Maybank QRPay rate (2.1%) is no longer listed on the official pricing page; all other rates are unchanged.",
+    whatMs: "Kadar Maybank QRPay (2.1%) tidak lagi disenaraikan di halaman harga rasmi; semua kadar lain tidak berubah.",
+  },
+  {
     observed: "2026-11-22",
     slug: "hitpay",
     name: "HitPay",

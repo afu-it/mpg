@@ -1,7 +1,7 @@
 ---
 tagline: "Tiada fee setup atau bulanan, siap dengan caj berulang automatik"
 settlement: "T+2 (FPX T+1, kad dari T+1)"
-notes: "Kadar rasmi online ikut e-wallet: TNG 1.9%, GrabPay 2%, Maybank QRPay 2.1%, ShopeePay 2.2% (Boost tidak lagi disenaraikan di laman harga setakat 2026-10-20). BNPL: SPayLater 2.2%, Atome 5.5% + RM1, PayLater by Grab 6.5%. E-wallet rentas sempadan AliPay 2.7%, WeChat Pay 1.5%. Caj platform dikenakan tambahan untuk sesetengah produk (0.2% untuk perisian bisnes seperti invois/kedai online; 0.5% untuk Shopify Payments App). Jadual bayaran keluar: baki bukan kad T+2 hari bekerja (FPX T+1), baki kad dari T+1 hari bekerja diproses oleh Stripe (jadual akhir ditetapkan oleh pasukan Pematuhan ikut kes). Kad luar negara +2% untuk transaksi mata wang asing."
+notes: "Kadar rasmi online ikut e-wallet: TNG 1.9%, GrabPay 2%, ShopeePay 2.2% (Boost dan Maybank QRPay tidak lagi disenaraikan di laman harga, disemak 2026-12-28). BNPL: SPayLater 2.2%, Atome 5.5% + RM1, PayLater by Grab 6.5%. E-wallet rentas sempadan AliPay 2.7%, WeChat Pay 1.5%. Caj platform dikenakan tambahan untuk sesetengah produk (0.2% untuk perisian bisnes seperti invois/kedai online; 0.5% untuk Shopify Payments App). Jadual bayaran keluar: baki bukan kad T+2 hari bekerja (FPX T+1), baki kad dari T+1 hari bekerja diproses oleh Stripe (jadual akhir ditetapkan oleh pasukan Pematuhan ikut kes). Kad luar negara +2% untuk transaksi mata wang asing."
 ---
 
 HitPay ialah platform yang beribu pejabat di Singapura; lesen MAS miliknya hanya untuk

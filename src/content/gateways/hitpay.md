@@ -6,7 +6,7 @@ tagline: "No setup or monthly fee, with built-in recurring billing"
 logo: /logos/hitpay.svg
 fees:
   - source: "https://www.hitpayapp.com/my/pricing"
-    checked: "2026-11-22"
+    checked: "2026-12-28"
     fpx: "RM2.50"
     card: "1.2% + RM1.00"
     card_intl: "3% + RM1.00"
@@ -54,7 +54,7 @@ bnm:
   entity: "Mobiedge E-Commerce Sdn Bhd"
   checked: "2026-11-02"
   evidence: "https://www.hitpayapp.com/my/license-registrations"
-notes: "Official online per-wallet rates: TNG 1.9%, GrabPay 2%, Maybank QRPay 2.1%, ShopeePay 2.2% (Boost no longer listed on the pricing page as of 2026-10-20). BNPL: SPayLater 2.2%, Atome 5.5% + RM1, PayLater by Grab 6.5%. Cross-border wallets AliPay 2.7%, WeChat Pay 1.5%. A platform fee applies on top for some products (0.2% business software such as invoicing/online store; 0.5% Shopify Payments App). Payout schedule: non-card balance T+2 business days (FPX T+1), card balance from T+1 business days processed by Stripe (final schedule set by Compliance case by case). International cards +2% on foreign-currency transactions."
+notes: "Official online per-wallet rates: TNG 1.9%, GrabPay 2%, ShopeePay 2.2% (Boost and Maybank QRPay are no longer listed on the pricing page, checked 2026-12-28). BNPL: SPayLater 2.2%, Atome 5.5% + RM1, PayLater by Grab 6.5%. Cross-border wallets AliPay 2.7%, WeChat Pay 1.5%. A platform fee applies on top for some products (0.2% business software such as invoicing/online store; 0.5% Shopify Payments App). Payout schedule: non-card balance T+2 business days (FPX T+1), card balance from T+1 business days processed by Stripe (final schedule set by Compliance case by case). International cards +2% on foreign-currency transactions."
 ---
 
 HitPay is a Singapore-headquartered platform; its MAS licence covers Singapore

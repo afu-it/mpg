@@ -6,9 +6,9 @@ faq:
   - q: "Adakah HitPay kenakan fee bulanan?"
     a: "Tidak. Tiada fee setup (bayaran sekali masa daftar) dan tiada fee bulanan. Anda bayar caj untuk setiap transaksi sahaja. Ada juga caj platform kecil (0.2% hingga 0.5%) pada sesetengah produk seperti link bayaran, invois dan app Shopify."
   - q: "Berapa kadar e-wallet HitPay?"
-    a: "Lain e-wallet, lain kadarnya: Touch 'n Go eWallet 1.9%, GrabPay 2%, Boost 2.1%, Maybank QRPay 2.1% dan ShopeePay 2.2%. Ini ikut halaman harga rasmi."
+    a: "Lain e-wallet, lain kadarnya: Touch 'n Go eWallet 1.9%, GrabPay 2% dan ShopeePay 2.2%. Ini ikut halaman harga rasmi."
   - q: "Berapa cepat duit HitPay masuk ke akaun?"
-    a: "Untuk kebanyakan cara bayar, duit masuk pada T+2 (dua hari bekerja selepas jualan). Bayaran kad mula dari T+3, sebab kad diproses melalui Stripe."
+    a: "Bayaran FPX masuk pada T+1 (sehari bekerja selepas jualan) dan kad mula dari T+1. DuitNow QR dan e-wallet ambil T+2 (dua hari bekerja)."
   - q: "Adakah HitPay sokong bayaran berulang?"
     a: "Ya. Caj berulang automatik (tolak bayaran pelanggan ikut jadual, contohnya setiap bulan) memang dah ada dalam sistemnya. Gateway semurah ini jarang ada ciri ini. Sebab itu bisnes langganan yang mahu FPX dan DuitNow QR selalu pilih HitPay."
 ---
@@ -30,8 +30,7 @@ Dari halaman harga rasmi Malaysia:
 - **DuitNow QR**: 1.2%.
 - **Kad luar negara**: 3% + RM1.00, campur 2% lagi kalau bayar dalam mata wang
   asing.
-- **E-wallet, ikut jenama**: Touch 'n Go 1.9%, GrabPay 2%, Boost 2.1%, Maybank
-  QRPay 2.1%, ShopeePay 2.2%.
+- **E-wallet, ikut jenama**: Touch 'n Go 1.9%, GrabPay 2%, ShopeePay 2.2%.
 - **BNPL**: SPayLater 2.2%, Atome 5.5% + RM1, PayLater by Grab 6.5%.
 
 ## Caj tambahan yang orang selalu terlepas
@@ -42,8 +41,8 @@ kedai online). Nampak kecil. Tapi kalau untung anda nipis, ia tetap terasa.
 Inilah beza antara kadar dalam iklan dengan duit yang betul-betul masuk ke
 akaun anda.
 
-Untuk kebanyakan cara bayar, duit masuk pada **T+2** (dua hari bekerja selepas
-jualan). Kad mula dari **T+3**, sebab HitPay proses kad melalui Stripe.
+Bayaran FPX masuk pada **T+1** (sehari bekerja selepas jualan) dan kad mula dari
+**T+1**. DuitNow QR dan e-wallet ambil **T+2** (dua hari bekerja).
 
 ## Bila HitPay betul-betul menang
 
