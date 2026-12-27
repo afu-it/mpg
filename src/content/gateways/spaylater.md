@@ -49,6 +49,7 @@ plans:
     source: "https://seller.shopee.com.my/edu/article/27596"
     checked: "2026-10-20"
 notes: "Merchant transaction fee 4.5% before SST; from 1 Feb 2026 the 3-month instalment tenure is 5% (others stay 4.5%). Fees subject to 8% SST. Auto-enabled for eligible Shopee sellers (no setup step). Sellers receive sales proceeds in full on order completion. Now operated with Monee Capital Malaysia (Shopee financial affiliate). Re-verified 2026-10-20: rates unchanged. Added the invitation-only SPayLater 6M+12M Programme (seller article 27596, effective 23 May 2026): 3% programme fee for 6- and 12-month tenures on top of the 4.5% transaction fee, buyer pays 0% for 6 months and 0.75%/month for 12 months. BNPL providers need a Consumer Credit Commission licence under the Consumer Credit Act 2025 (applications open from 1 June 2026)."
+not_fees: ["1.5% a month, paid by shoppers", "0% interest for shoppers"]
 ---
 
 SPayLater is Shopee's Shariah-compliant Buy Now, Pay Later option, built directly into the Shopee marketplace. Shoppers can choose Pay Next Month (1 month, interest-free) or instalments of 3 to 48 months, with a buyer processing fee of about 1.5%/month (0% for up to 6 months under the Special SPayLater Programme).

@@ -20,6 +20,7 @@ faq:
     a: "FPX settles within the next 1 to 4 business days, DuitNow QR in about 2, and card payments in about 4. The free NPO Santai plan settles slowest at around 10 days."
   - q: "Who should not use toyyibPay?"
     a: "Merchants who need e-wallet acceptance (not offered), card-on-file recurring billing, or same-day settlement. Check the directory for gateways that publish those capabilities."
+not_fees: ["RM250 example sale", "0.4% of it", "RM10 example sale", "10% of it", "RM0.25 dearer"]
 ---
 
 toyyibPay is the gateway Malaysians recommend when someone asks "apa yang paling

@@ -20,6 +20,7 @@ faq:
     a: "No. DuitNow QR is not listed as a payment method on Stripe's Malaysian pricing page. If QR acceptance matters, look at local gateways instead."
   - q: "Is Stripe worth it in Malaysia?"
     a: "If you need Stripe Billing for subscriptions, world-class APIs, or you sell internationally in multiple currencies, often yes. For a domestic FPX-first store, local gateways cost a third as much per transaction."
+not_fees: ["RM100 example sale costs RM4"]
 ---
 
 Stripe is the default answer in global dev communities, so Malaysian founders

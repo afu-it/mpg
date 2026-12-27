@@ -44,6 +44,7 @@ instant_settlement:
   quote: "Same-Day Settlement (T+0) A business growth depends on their cashflow. We understood, hence we provide."
   source: https://lekirpay.com
   checked: "2026-10-21"
+compared_with: [toyyibpay]
 ---
 
 LekirPay sells itself as a commoditised payment platform: simple published

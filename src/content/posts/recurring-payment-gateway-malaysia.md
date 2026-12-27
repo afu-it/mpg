@@ -36,6 +36,7 @@ faq:
     a: "Neither is marked as recurring-capable in this directory. Both are built mainly for FPX collection and payment links. Billplz lists recurring payments only on its custom-priced Enterprise plan, so ask its sales team if you need it."
   - q: "Can I take recurring payments by bank account instead of card?"
     a: "Yes, through direct debit. Bayarcash lists direct debit as a channel for auto-debit recurring payments, priced per transaction. Standard FPX cannot do this because the payer approves each payment."
+not_fees: ["RM100 example sale", "RM100 minimum settlement"]
 ---
 
 Plenty of Malaysian gateways claim recurring billing, but they do it in very

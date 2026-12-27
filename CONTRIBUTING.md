@@ -44,7 +44,8 @@ fees:
     ewallet: "1.5%"
 ```
 
-Mention the change in your PR description.
+Then run `npm run check`. It lists every sentence, English and Malay, that still has
+the old number. Mention the change in your PR description.
 
 ### Add a missing Malaysian gateway
 

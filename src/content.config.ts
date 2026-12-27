@@ -4,6 +4,11 @@ import { z } from "zod";
 import { BNM_ROLES } from "./lib/bnm";
 import { mergeRateCards, rateCards, seenOn } from "./lib/rate-cards";
 
+const figuresInText = {
+  compared_with: z.array(z.string()).default([]),
+  not_fees: z.array(z.string()).default([]),
+};
+
 const gateways = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/gateways" }),
   schema: z.object({
@@ -57,6 +62,7 @@ const gateways = defineCollection({
       )
       .optional(),
     notes: z.string().optional(),
+    ...figuresInText,
     // Bank Negara Malaysia regulatee lists (src/lib/bnm.ts). Set ONLY when an
     // official source ties this brand to the BNM-listed company (its own site,
     // terms or footer, or the BNM row naming the brand). Inferred links and
@@ -112,6 +118,7 @@ const posts = defineCollection({
     gateways: z.array(z.string()).default([]),
     sources: z.array(z.object({ label: z.string(), url: z.string().url() })).default([]),
     faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+    ...figuresInText,
     // hero/OG image (site-relative, e.g. /blog/billplz-fees-malaysia.webp),
     // 1200x630; screenshots of our own pages, so no licensing concerns
     image: z.string().optional(),

@@ -29,6 +29,7 @@ faq:
     a: "Many acquirer-style providers negotiate MDR per merchant based on volume and risk. This directory never guesses those numbers: unpublished rates are labelled Contact sales, and only published official rates are ranked."
   - q: "Are payment gateway fees negotiable?"
     a: "Published SME rates are usually fixed, but volume merchants can often negotiate, especially with acquirer-backed providers. Always confirm the current rate card with the provider before committing."
+not_fees: ["RM200 example sale", "50% / 30% / 20% ranking mix"]
 ---
 
 Comparing Malaysian payment gateways looks simple until you notice one charges

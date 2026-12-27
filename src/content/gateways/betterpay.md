@@ -79,6 +79,7 @@ instant_settlement:
   quote: "Pro One-Time Setup RM500.00 Bank Transfer Settlement Instant"
   source: https://www.betterpay.me/v2/pricing.html
   checked: "2026-10-21"
+not_fees: ["RM9 billion processed a year"]
 ---
 
 BetterPay (Pay Direct Technology Sdn Bhd) is a Malaysian gateway whose pitch is

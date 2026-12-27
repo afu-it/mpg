@@ -20,6 +20,7 @@ faq:
     a: "FPX pays out in T+1 business day and cards from T+1. DuitNow QR and e-wallets take T+2 business days."
   - q: "Does HitPay support recurring payments?"
     a: "Yes. Recurring billing is built in, which is rare at this price point and makes HitPay a common pick for subscription businesses that also want FPX and DuitNow QR."
+not_fees: ["RM300 example sale", "RM4.60 cost of it", "RM9 cost of it elsewhere"]
 ---
 
 HitPay's pitch is "no monthly fee, everything included": FPX, cards, seven-plus

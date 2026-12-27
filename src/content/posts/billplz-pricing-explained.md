@@ -23,6 +23,8 @@ faq:
     a: "For FPX on the free plans, toyyibPay's flat RM1.00 undercuts Billplz's RM1.25. Billplz Standard (RM0.75 per B2C transaction) flips that, but the RM999 yearly fee only pays for itself on FPX at about 2,000 B2C FPX sales a year (roughly 170 a month). Compare both against your real volume before deciding."
   - q: "Does Billplz support recurring billing?"
     a: "Yes, through Card Auto-Deduct, which needs a separate application. It costs 2.3% + RM1.25 per MYR card charge on Basic (4.2% + RM1.25 non-MYR), or 2% + RM0.75 on Standard. That is pricier than a one-off card payment, so price your subscription with it in mind."
+compared_with: [toyyibpay]
+not_fees: ["RM500 example sale", "0.25% of it", "RM15 example sale", "8% of it", "RM0.50 saved"]
 ---
 
 Billplz is one of the names Malaysian SMEs reach for first, and its pricing is

@@ -28,6 +28,7 @@ bnm:
   checked: "2026-10-21"
   evidence: "https://revpay.com.my"
 notes: "Indicative. Merchant rates not published; only BNM interchange floor rates shown (domestic credit 0.60%, domestic debit 0.10% or 37 sen). These are network rates, not RevPay's merchant fee."
+not_fees: ["0.27% interchange, set by BNM"]
 ---
 
 RevPay (Revenue Group Berhad) is a Bank Negara Malaysia-registered Payment System Operator and FPX Technical Partner Agent, and was the first direct authorised UnionPay partner in Malaysia. It supports online banking (FPX), credit/debit cards, UnionPay and direct debit for recurring payments.
