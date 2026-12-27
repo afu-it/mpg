@@ -16,6 +16,17 @@ const journey: Journey = async (d) => {
   d.check(list.find((t) => t.includes(flat.name))!.includes(`${flat.fees.fpx} ${percent}%`), `${flat.name}'s flat ${flat.fees.fpx} is ${percent}% of RM250`);
   await d.shot("calculator");
 
+  await page.locator("#calc-amount").fill("1000");
+  const onRM1000 = (await rows.allInnerTexts()).map((t) => t.replace(/\s+/g, " "));
+  const costOnRM1000 = (name: string) => Number(/RM([\d,.]+) [\d.]+%/.exec(onRM1000.find((t) => t.includes(name)) ?? "")?.[1]);
+  for (const { name, fees } of all) {
+    const [, fee, addOn] = /^RM([\d.]+) \+ RM([\d.]+)$/.exec(fees.fpx ?? "") ?? [];
+    if (addOn) d.equal(costOnRM1000(name), Number((Number(fee) + Number(addOn)).toFixed(2)), `${name} counts both parts of ${fees.fpx}`);
+    const [, most] = /% .*\(max RM([\d.]+)\)$/.exec(fees.fpx ?? "") ?? [];
+    if (most) d.equal(costOnRM1000(name), Number(most), `${name} stops at its maximum on a RM1,000 sale: ${fees.fpx}`);
+  }
+  await d.shot("calculator-add-ons-and-maximum");
+
   await d.go("/choose/");
   const next = page.locator("#choose-next");
   await page.getByText("No-code (payment links)").click();

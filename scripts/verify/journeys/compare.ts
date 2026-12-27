@@ -23,6 +23,11 @@ const journey: Journey = async (d) => {
   d.equal(new URL(page.url()).searchParams.get("ids"), "billplz,toyyibpay", "removing one updates the address");
   await d.shot("all-rows");
 
+  await d.go("/compare/?ids=moby,boost");
+  const perMonth = root.locator("tr", { hasText: "Monthly / annual" });
+  d.equal(await perMonth.getByTitle("Lowest").allInnerTexts(), [fee("boost", "monthly")], `${fee("boost", "monthly")} is lower than ${fee("moby", "monthly")}`);
+  await d.shot("yearly-and-monthly");
+
   await d.go("/vs/");
   await page.getByRole("link", { name: /Billplz vs HitPay/i }).first().click();
   d.equal(d.address, "/vs/billplz-vs-hitpay/", "a head-to-head opens from the list");
