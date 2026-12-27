@@ -45,6 +45,7 @@ fees:
 ```
 
 Add the change to `FEE_CHANGES` in `src/lib/fee-changes.ts`, dated like `checked`.
+Always add a new entry; never edit an old one.
 Then run `npm run check`. It fails on a change you did not log, and on every
 sentence, English or Malay, that still has the old number. Mention the change in your PR description.
 
@@ -67,7 +68,6 @@ code improvements are all welcome. For big changes, open an issue first.
 ## Style notes
 
 - No em-dashes in prose (house style); the standalone `—` fee placeholder stays.
-- Internal links end with a trailing slash (`/gateways/`, not `/gateways`).
 - Tests enforce SERP title/description windows and content rules — if
   `npm test` fails, read the assertion message; it usually tells you exactly
   what to fix.
