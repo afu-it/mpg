@@ -1,8 +1,3 @@
-// How a merchant actually gets onto a provider. Two broad paths:
-//  - "integrate": developer self-serve. Sign up, get API keys, drop in a plugin.
-//  - "account": apply for a business/merchant account first (banks, e-wallets).
-// Derived from the entry's category so it stays in sync with no per-entry data.
-// `locale` only changes the reader-facing words; the key is the same in both.
 import type { Locale } from "../i18n/locale";
 
 export type AccessKey = "integrate" | "account" | "infrastructure";

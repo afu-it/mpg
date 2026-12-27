@@ -109,8 +109,6 @@ const T = tr(locale, {
   },
 });
 
-// Dataset + WebAPI JSON-LD: makes the directory eligible for Google Dataset
-// Search and describes the JSON endpoints to machine readers (spec 12).
 const dateModified = (await getCollection("gateways"))
   .map((g) => g.data.verified_date)
   .sort()

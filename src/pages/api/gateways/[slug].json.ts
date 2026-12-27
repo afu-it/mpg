@@ -1,5 +1,3 @@
-// Static JSON API: GET /api/gateways/<slug>.json — one gateway, machine-readable.
-// One prerendered file per gateway.
 import type { APIRoute, GetStaticPaths } from "astro";
 import { getCollection } from "astro:content";
 import { toApiGateway, type GatewayEntryLike } from "../../../lib/api";

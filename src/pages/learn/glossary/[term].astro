@@ -1,6 +1,4 @@
 ---
-// Per-term glossary pages (spec 12 item 2): one URL per definition, each a
-// featured-snippet / AI-citation candidate. All copy lives in lib/glossary.ts.
 export const prerender = true;
 
 import Base from "../../../layouts/Base.astro";
@@ -40,7 +38,6 @@ const crumbLd = JSON.stringify(
 
 const all = GLOSSARY.map((x) => ({ slug: x.slug, term: termCopy(x, locale).term }));
 const others = all.filter((x) => x.slug !== entry.slug);
-// previous / next in glossary order, so a reader can walk the list without going back
 const at = all.findIndex((x) => x.slug === entry.slug);
 const prev = at > 0 ? all[at - 1] : null;
 const next = at < all.length - 1 ? all[at + 1] : null;

@@ -1,12 +1,9 @@
-// Pure recommendation engine: filter gateways by a merchant's needs, then rank by the
-// same effective cost the rest of the site uses. No DOM. Reused by /choose and (later)
-// the programmatic SEO pages.
 import type { ApiGateway } from "./api";
 
 export type Channel = "fpx" | "card" | "ewallet" | "duitnowqr" | "bnpl";
 
 export interface Needs {
-  channels?: Channel[]; // gateway must support ALL of these
+  channels?: Channel[];
   recurring?: boolean;
   noCode?: boolean;
   developer?: boolean;
@@ -16,7 +13,6 @@ export interface Needs {
 export interface Match {
   gateway: ApiGateway;
   reasons: string[];
-  /** the same reasons in Bahasa Malaysia (for /ms/ pages) */
   reasonsMs: string[];
 }
 
@@ -43,7 +39,6 @@ function accessMatches(g: ApiGateway, access: NonNullable<Needs["access"]>): boo
 }
 
 function matchesNeeds(g: ApiGateway, n: Needs): boolean {
-  // national rails and selling platforms (which run on another gateway) are not gateway picks
   if (g.category === "infrastructure" || g.category === "platform") return false;
   if (n.channels) for (const c of n.channels) if (!g.channels.includes(c)) return false;
   if (n.recurring && !g.features.recurring) return false;
@@ -79,7 +74,6 @@ function reasonsMsFor(g: ApiGateway, n: Needs): string[] {
   return r;
 }
 
-/** BM wording for a recommendOrClosest() `relaxed` label ("FPX channel" -> "bayaran FPX"). */
 export function relaxedLabelMs(label: string): string {
   const fixed: Record<string, string> = {
     "access type": "jenis akaun",
@@ -108,8 +102,6 @@ export function recommend(gateways: ApiGateway[], needs: Needs, limit = 5): Matc
     .map((g) => ({ gateway: g, reasons: reasonsFor(g, needs), reasonsMs: reasonsMsFor(g, needs) }));
 }
 
-// If nothing matches, drop constraints in priority order until something does,
-// reporting which constraints were relaxed.
 export function recommendOrClosest(
   gateways: ApiGateway[],
   needs: Needs,

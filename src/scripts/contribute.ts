@@ -36,7 +36,6 @@ document.getElementById("apply-signup")?.addEventListener("click", () => {
   });
 });
 
-// Accept a bare username, @username, or a full profile URL — normalise to the username.
 function githubUsername(raw: string): string {
   const s = raw.trim().replace(/^@/, "");
   const m = s.match(/github\.com\/([A-Za-z0-9-]+)/i);

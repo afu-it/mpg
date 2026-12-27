@@ -1,8 +1,4 @@
 ---
-// Programmatic SEO: one pre-rendered head-to-head page per curated pair
-// (spec 10). Fee strings pass through the same semantics as the rest of the
-// site: official values plain, third-party values carry a trailing *, unknown
-// values stay "Contact sales" or "—". Nothing is fabricated.
 export const prerender = true;
 
 import { getCollection } from "astro:content";
@@ -27,7 +23,6 @@ const { pair } = Astro.props;
 const locale = getLocale(Astro);
 const page = buildVsPage(pair, locale);
 const { a, b } = pair;
-// BM settlement wording from the gateway overlays, English figures otherwise
 const [msA, msB] = await Promise.all([gatewayMs(a.slug, locale), gatewayMs(b.slug, locale)]);
 const settleRow = page.feeRows.find((r) => r.key === "settlement");
 if (settleRow) {
@@ -37,9 +32,6 @@ if (settleRow) {
 const hasIndicative = [...page.feeRows, ...page.featureRows].some(
   (r) => r.a.includes("*") || r.b.includes("*"),
 );
-// winner highlight (2026-07-17, AFU): bold + colour the cheaper side of a row
-// when BOTH sides publish comparable official figures (indicative * and
-// Contact sales never win). Lower is better for every row in this set.
 const LOWER_BETTER = new Set(["est", "fpx", "card", "card_intl", "ewallet", "duitnowqr", "bnpl", "setup"]);
 function rowCost(key: string, v: string): number {
   if (key === "est") {

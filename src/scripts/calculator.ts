@@ -1,5 +1,3 @@
-// Client behaviour for /calculator: recompute per-gateway effective cost from
-// the user's ticket size, via the same fees.ts engine the whole site uses.
 // DOM is built with createElement/textContent only (no innerHTML with data).
 import { parseFeeShape, effectiveCost, gatewayCost } from "../lib/fees";
 import { pageLocale, tr, href } from "../i18n/client";
@@ -48,7 +46,6 @@ if (raw && amountInput && tbody && top && note) {
     return e;
   }
 
-  // logo image, or a monogram chip when the provider has no logo file
   function logo(g: Row, size: number) {
     if (g.logo) {
       const img = document.createElement("img");

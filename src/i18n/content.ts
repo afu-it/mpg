@@ -1,6 +1,3 @@
-// Bahasa Malaysia overlays for content entries (see gatewaysMs / postsMs in
-// src/content.config.ts). Each returns null when no translation exists, so
-// callers fall back to the English entry.
 import { getCollection, type CollectionEntry } from "astro:content";
 import type { Locale } from "./locale";
 
@@ -19,7 +16,6 @@ export async function postMsEntry(id: string, locale: Locale) {
   return postMs.get(id) ?? null;
 }
 
-/** tagline for a gateway in the page language */
 export async function gatewayTagline(entry: { id: string; data: { tagline: string } }, locale: Locale) {
   return (await gatewayMs(entry.id, locale))?.data.tagline ?? entry.data.tagline;
 }

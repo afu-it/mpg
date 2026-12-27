@@ -1,6 +1,3 @@
-// Card data for the blog hub and pillar pages: one shape, so every listing of
-// posts looks the same. Covers are the post's own gateway logos on a
-// cluster-tinted panel; the hero screenshots stay as OG images only.
 import { getCollection } from "astro:content";
 import { clusterBySlug, type BlogCluster } from "./blog";
 import { formatDate, type Locale } from "../i18n/locale";
@@ -17,7 +14,6 @@ export interface PostCard {
   logos: { slug: string; name: string }[];
 }
 
-// one tint per cluster so a grid scans by topic at a glance
 const TINT: Record<string, string> = {
   "fees-pricing": "from-brand-blue/40",
   "recurring-payments": "from-emerald-700/35",
@@ -25,13 +21,10 @@ const TINT: Record<string, string> = {
   "ewallet-bnpl": "from-brand-yellow/25",
 };
 
-// "17 Jul 2026" reads faster than ISO; the machine date stays in <time datetime>
 export const fmtDate = (iso: string, locale: Locale = "en") => formatDate(iso, locale);
 
 const readMins = (body = "") => Math.max(1, Math.round(body.split(/\s+/).length / 220));
 
-/** newest first; pass a cluster slug to list one topic only. On BM pages the
- * postsMs overlay supplies title/description when a translation exists. */
 export async function postCards(cluster?: string, locale: Locale = "en"): Promise<PostCard[]> {
   const gatewayName = new Map(
     (await getCollection("gateways")).map((g) => [g.id, g.data.name] as const),

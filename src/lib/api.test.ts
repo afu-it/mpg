@@ -1,7 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { toApiGateway, buildApiPayload } from "./api";
 
-// minimal content-entry-like fixtures (only the fields the mapper reads)
 const chip = {
   id: "chip",
   data: {
@@ -93,7 +92,7 @@ describe("buildApiPayload", () => {
 
   it("orders rankable gateways (by cost) before un-rankable ones", () => {
     const p = buildApiPayload([tng, chip], "2026-06-27");
-    expect(p.gateways[0].slug).toBe("chip"); // rankable first, despite input order
+    expect(p.gateways[0].slug).toBe("chip");
     expect(p.gateways[1].slug).toBe("tng-ewallet");
   });
 });

@@ -1,10 +1,3 @@
-// Standard FPX (PayNet) participating banks for B2C / retail online-banking payments.
-// Shown for any gateway that offers the `fpx` channel; the bank set is national and
-// standardised by PayNet, so it is NOT duplicated per gateway.
-//
-// Source: PayNet Knowledge Base "Which banks participate in FPX?" +
-//         PayNet FPX List of Financial Institution Code (Production B2C).
-// Verified: 2026-06-24.
 export const FPX_BANKS: readonly string[] = [
   "Affin Bank",
   "Agrobank",

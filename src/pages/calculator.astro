@@ -1,6 +1,4 @@
 ---
-// Fee calculator (spec 12 item 5): user-entered ticket size against every
-// gateway's officially published rates, through the same fees.ts engine.
 export const prerender = true;
 
 import { getCollection } from "astro:content";
@@ -71,7 +69,6 @@ const T = tr(locale, {
 });
 
 const entries = (await getCollection("gateways")) as unknown as GatewayEntryLike[];
-// logo files, same lookup as components/Logo.astro (svg preferred over raster)
 const logoFiles = import.meta.glob<{ default: ImageMetadata }>("/src/assets/logos/*.{svg,png,webp}", { eager: true });
 const logoBySlug: Record<string, string> = {};
 for (const [path, mod] of Object.entries(logoFiles)) {
@@ -81,7 +78,6 @@ for (const [path, mod] of Object.entries(logoFiles)) {
 const roundSlugs = new Set(
   (await getCollection("gateways")).filter((g) => g.data.logo_round).map((g) => g.id),
 );
-// slim embed: the client only needs fee strings + identity
 const data = entries.map((e) => {
   const g = toApiGateway(e);
   return {

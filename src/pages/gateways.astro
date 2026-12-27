@@ -10,7 +10,6 @@ import { PROFILES, profileCopy } from "../lib/seo-pages";
 import { PLATFORMS } from "../lib/platform-guides";
 
 const locale = getLocale(Astro);
-// provider count comes from the content collection, so the title never goes stale
 const count = (await getCollection("gateways")).length;
 const T = tr(locale, {
   en: {
@@ -64,7 +63,6 @@ const T = tr(locale, {
     searchLabel: "Cari payment gateway ikut nama",
   },
 });
-// crawlable links from the directory into the shortlist pages (SEO round 2026-10)
 const SHORTLIST_SLUGS = [
   "cheapest-payment-gateway-malaysia",
   "payment-gateway-malaysia",
@@ -96,8 +94,6 @@ const shortlists = [
     title={T.jsonTitle}
   />
   <div class="flex w-full flex-col md:flex-row">
-    <!-- filter sidebar: sticky column on desktop, LEFT DRAWER on mobile (spec 14).
-         Same DOM either way, so table.ts filter wiring is untouched. -->
     <div
       id="gw-filters-scrim"
       hidden
@@ -126,7 +122,6 @@ const shortlists = [
       <Sidebar />
     </aside>
 
-    <!-- main: full remaining width -->
     <div class="min-w-0 flex-1 px-4 py-6 sm:px-6">
       <div class="mb-4 max-w-3xl">
         <h1 class="text-2xl font-semibold tracking-tight text-fg">
@@ -137,10 +132,8 @@ const shortlists = [
         </p>
       </div>
 
-      <!-- toolbar: search + sort, then active-filter chips and the count, directly above the table -->
       <GatewayTable>
         <div slot="controls" class="flex w-full flex-wrap items-center gap-3 sm:flex-nowrap">
-        <!-- search: the main control, grows to fill the row; "/" focuses it -->
         <div class="relative w-full sm:order-first sm:flex-1">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" aria-hidden="true">
             <circle cx="11" cy="11" r="7"></circle>
@@ -157,7 +150,6 @@ const shortlists = [
           />
           <kbd class="pointer-events-none absolute right-2.5 top-1/2 hidden -translate-y-1/2 rounded border border-line px-1.5 text-xs text-muted sm:block" aria-hidden="true">/</kbd>
         </div>
-        <!-- mobile: open the filter drawer -->
         <button
           type="button"
           id="gw-filters-open"
@@ -171,7 +163,6 @@ const shortlists = [
           {T.filters}
           <span id="gw-filters-count" hidden class="rounded-full bg-brand-blue px-2 py-0.5 text-xs font-medium text-white"></span>
         </button>
-        <!-- sort dropdown: right of the search box -->
         <div id="gw-sort" class="relative min-w-0 flex-1 sm:flex-none">
           <button
             type="button"

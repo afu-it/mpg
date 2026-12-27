@@ -1,4 +1,3 @@
-// Mobile nav drawer (spec 14): hamburger-triggered left slide-in on every page.
 const drawer = document.getElementById("nav-drawer");
 const scrim = document.getElementById("nav-scrim");
 const openBtn = document.getElementById("nav-open");

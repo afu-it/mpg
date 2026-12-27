@@ -159,7 +159,6 @@ const articleLd = JSON.stringify(techArticleLd(site, localizePath("/learn/checkl
   <p class="mt-3 text-xs text-muted">{UI.saved}</p>
 
   <script>
-    // ticks are a per-reader convenience: kept in localStorage, page works without it
     const KEY = "mpg-checklist";
     const boxes = [...document.querySelectorAll<HTMLInputElement>("input.ck")];
     const count = document.getElementById("ck-count");

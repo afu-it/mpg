@@ -6,9 +6,6 @@ import {
   gatewayCost,
 } from "./fees";
 
-// parseFeeShape turns a human fee string into structured components:
-//   { pct, fixed, floor, known, indicative }
-// so cost can be computed correctly instead of averaging RM and % together.
 describe("parseFeeShape", () => {
   it("parses a flat ringgit fee as a fixed amount, not a percentage", () => {
     expect(parseFeeShape("RM1.00")).toMatchObject({ pct: 0, fixed: 1, floor: 0, known: true });
@@ -67,8 +64,6 @@ describe("parseFeeShape", () => {
   });
 });
 
-// effectiveCost(shape, ticket): real ringgit cost for a transaction of `ticket` size.
-//   cost = max(ticket*pct/100, floor) + fixed
 describe("effectiveCost", () => {
   it("a flat RM1 fee costs RM1 regardless of ticket", () => {
     expect(effectiveCost(parseFeeShape("RM1.00"), 100)).toBeCloseTo(1);
@@ -89,9 +84,7 @@ describe("effectiveCost", () => {
   });
 
   it("applies a whichever-greater floor on small tickets", () => {
-    // 1.5% of RM50 = RM0.75, floor RM1.00 wins
     expect(effectiveCost(parseFeeShape("1.5% / RM1.00"), 50)).toBeCloseTo(1);
-    // 1.5% of RM100 = RM1.50 beats the floor
     expect(effectiveCost(parseFeeShape("1.5% / RM1.00"), 100)).toBeCloseTo(1.5);
   });
 
@@ -105,20 +98,16 @@ describe("effectiveCost", () => {
   });
 });
 
-// gatewayCost: blended, weighted (FPX .5 / card .3 / e-wallet .2) RM cost on RM100,
-// with eligibility gating so single-channel / indicative-only gateways are NOT ranked.
 describe("gatewayCost", () => {
   it("ranks a fully-published gateway (CHIP) by blended RM100 cost", () => {
     const r = gatewayCost({ fpx: "RM1.00", card: "2%", ewallet: "1.40%" });
     expect(r.rankable).toBe(true);
-    // (1.0*.5 + 2.0*.3 + 1.4*.2) = 1.38
     expect(r.cost).toBeCloseTo(1.38);
   });
 
   it("ranks Stripe as expensive once add-ons count (not dead last by transparency)", () => {
     const r = gatewayCost({ fpx: "3% + RM1.00", card: "3% + RM1.00", ewallet: "3%" });
     expect(r.rankable).toBe(true);
-    // (4.0*.5 + 4.0*.3 + 3.0*.2) = 3.8
     expect(r.cost).toBeCloseTo(3.8);
   });
 
@@ -146,8 +135,6 @@ describe("gatewayCost", () => {
   it("ranks an FPX + card gateway even without e-wallet (Bayarcash)", () => {
     const r = gatewayCost({ fpx: "RM1.00", card: "RM1.00 + 1%", ewallet: "—" });
     expect(r.rankable).toBe(true);
-    // fpx RM1.00 -> 1.0 ; card 'RM1.00 + 1%' on RM100 -> 1.0 + 1.0 = 2.0
-    // weights present renormalised: (1.0*.5 + 2.0*.3)/(.8) = 1.1/.8 = 1.375
     expect(r.cost).toBeCloseTo(1.375);
   });
 });

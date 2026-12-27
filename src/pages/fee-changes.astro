@@ -1,6 +1,4 @@
 ---
-// Fee-change log page (spec 12 item 4): a dated, sourced freshness signal.
-// Entries come from src/lib/fee-changes.ts, curated during fee audits.
 export const prerender = true;
 
 import { getCollection } from "astro:content";
@@ -58,7 +56,6 @@ const showDate = (d: string) => (locale === "ms" ? formatDate(d, locale) : d);
 
 const site = (Astro.site?.href ?? "https://malaysiapg.com.my/").replace(/\/$/, "");
 
-// existing slugs so entries about renamed/removed providers never emit dead links
 const validSlugs = new Set((await getCollection("gateways")).map((g) => g.id));
 
 const changes = [...FEE_CHANGES].sort((a, b) => b.observed.localeCompare(a.observed));
@@ -68,7 +65,6 @@ for (const c of changes) {
   list.push(c);
   byDate.set(c.observed, list);
 }
-// filter chips: only the kinds that actually occur, most frequent first
 const kindCounts = [...changes.reduce((m, c) => m.set(c.kind, (m.get(c.kind) ?? 0) + 1), new Map<string, number>())]
   .sort((a, b) => b[1] - a[1]);
 
@@ -76,7 +72,6 @@ const crumbLd = JSON.stringify(
   breadcrumbLd(site, [{ name: T.home, path: "/" }, { name: T.crumb }]),
 );
 
-// dot colour per kind; the badge text carries the meaning, the dot is a scan aid
 const KIND_DOT: Record<string, string> = {
   increase: "bg-brand-red-soft",
   decrease: "bg-brand-yellow",
@@ -173,7 +168,6 @@ const chip =
   </div>
 
   <script>
-    // type filter: hide non-matching entries, then any day left empty
     const bar = document.getElementById("fc-filter");
     const empty = document.getElementById("fc-empty");
     bar?.addEventListener("click", (e) => {

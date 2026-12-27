@@ -1,6 +1,3 @@
-// Maps the gateway content collection into a stable, machine-readable shape for
-// the static JSON API (dist/api/*.json). Reuses the same effective-cost ranking
-// and access model as the site so the API never drifts from the UI.
 import { gatewayCost, REF_TICKET } from "./fees";
 import { accessInfo } from "./access";
 
@@ -39,7 +36,6 @@ export interface ApiGateway {
   tagline: string;
   access: { key: string; short: string };
   fees: Record<string, string | undefined>;
-  /** blended effective cost on a RM100 transaction; null when not comparably published */
   est_fee_rm100: number | null;
   rankable: boolean;
   settlement: string;

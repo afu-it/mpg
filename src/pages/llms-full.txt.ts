@@ -1,6 +1,3 @@
-// Static llms-full.txt: the whole directory as AI-readable plain text, one
-// section per gateway (llms.txt convention's "full" variant). Prerendered at
-// build time from the same collection as the site, so it can never drift.
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
 import { toApiGateway, type GatewayEntryLike } from "../lib/api";

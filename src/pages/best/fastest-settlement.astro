@@ -1,7 +1,4 @@
 ---
-// Settlement-speed ranking (spec 12 item 6): static sibling of the
-// /best/[profile] pages. Ranks by worst-case parsed settlement days
-// (lib/settlement.ts) so nobody ranks faster than they officially promise.
 export const prerender = true;
 
 import { getCollection } from "astro:content";
@@ -113,8 +110,6 @@ const jsonld = [
   ]),
 ];
 
-// real-time / same-day payout (reader request 2026-10-21): only gateways whose
-// own page says so (gateway.instant_settlement, quoted with source)
 const instant = (entries as (GatewayEntryLike & {
   data: GatewayEntryLike["data"] & {
     instant_settlement?: { detail: string; detail_ms: string; quote: string; source: string; checked: string };

@@ -1,6 +1,4 @@
 ---
-// Pillar page: fees & pricing cluster (spec 15 slice B). A literal route so it
-// wins over the dynamic /blog/[slug] post route.
 export const prerender = true;
 
 import { getCollection } from "astro:content";
@@ -29,7 +27,6 @@ const T = tr(getLocale(Astro), {
   },
 });
 
-// live tiles: cheapest ranked gateways right now
 const all = (await getCollection("gateways")) as unknown as GatewayEntryLike[];
 const top = all
   .map(toApiGateway)

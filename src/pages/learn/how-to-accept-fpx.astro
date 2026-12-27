@@ -1,5 +1,4 @@
 ---
-// How-to guide (spec 12 slice H): registering to accept FPX as a merchant.
 export const prerender = true;
 
 import { getCollection } from "astro:content";
@@ -20,7 +19,6 @@ const ranked = matches.filter((m) => m.gateway.rankable);
 
 const site = (Astro.site?.href ?? "https://malaysiapg.com.my/").replace(/\/$/, "");
 const locale = getLocale(Astro);
-// English keeps the ISO date it always showed; BM reads it in Malay month names
 const asOfShown = asOf && locale === "ms" ? formatDate(asOf, locale) : asOf;
 const T = tr(locale, {
   en: {

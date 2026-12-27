@@ -72,7 +72,6 @@ const gateways = (await getCollection("gateways")).sort((a, b) =>
   a.data.name.localeCompare(b.data.name),
 );
 
-// logo url map (same resolution as Logo.astro) so the client can render logos
 const logos = import.meta.glob("/src/assets/logos/*.{svg,png,webp}", {
   eager: true,
   query: "?url",
@@ -84,7 +83,6 @@ for (const [path, url] of Object.entries(logos)) {
   if (!logoBySlug[key] || path.endsWith(".svg")) logoBySlug[key] = url as string;
 }
 
-// method / plugin name -> official mark url, only for names that have one (others render as text)
 const brandFiles = import.meta.glob("/src/assets/brands/*.{svg,png}", {
   eager: true,
   query: "?url",
@@ -105,8 +103,6 @@ for (const g of gateways) {
   }
 }
 
-// BM pages show the overlay's settlement / minimum wording; payout speed is
-// still parsed from the English text (settlementEn)
 const overlays = new Map(await Promise.all(gateways.map(async (g) => [g.id, await gatewayMs(g.id, locale)] as const)));
 const data = gateways.map((g) => ({
   id: g.id,
@@ -156,7 +152,6 @@ const presets = presetIds.map((ids, i) => ({ ...T.presetText[i], ids }));
       </p>
     </header>
 
-    <!-- toolbar: add a gateway, jump to a preset, hide matching rows -->
     <div class="mb-6 flex flex-wrap items-center gap-x-3 gap-y-3">
       <button
         id="compare-add"
@@ -189,12 +184,10 @@ const presets = presetIds.map((ids, i) => ({ ...T.presetText[i], ids }));
       </label>
     </div>
 
-    <!-- comparison area (rendered by compare.ts) -->
     <div id="compare-root" class="overflow-x-auto"></div>
 
     <MethodologyNote />
 
-    <!-- how it works: four one-line facts, scannable at a glance -->
     <section class="mt-12 border-t border-line pt-8">
       <h2 class="text-xs font-medium uppercase tracking-widest text-muted">{T.how}</h2>
       <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

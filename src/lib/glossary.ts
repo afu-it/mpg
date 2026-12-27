@@ -1,29 +1,15 @@
-// Glossary registry (spec 12 item 2): single source for the /learn/glossary
-// hub and the per-term pages at /learn/glossary/<slug>/. Pure data, no DOM.
 // Copy rules: plain English (and plain everyday Malay in `ms`), no em-dashes, never state a fee number here
 // (fee facts live in the gateway data with sources).
 
 export interface GlossaryTerm {
   slug: string;
-  /** display name used on the hub list */
   term: string;
-  /** the H1 of the term page, phrased as the searched question */
   question: string;
-  /** <title>, must sit in the 30-65 char SERP window (test-enforced) */
   title: string;
-  /** meta description, 110-160 chars (test-enforced) */
   description: string;
-  /** one-line definition: hub list + the term page's lead answer */
   def: string;
-  /** supporting paragraphs on the term page */
   body: string[];
-  /** where to go next, data-true links only */
   related: { label: string; href: string }[];
-  /**
-   * Bahasa Malaysia copy for /ms/ pages. Plain everyday Malay for business
-   * owners; same SERP windows and house style as the English fields.
-   * `related` holds the BM labels in the same order as the English links.
-   */
   ms: {
     term: string;
     question: string;
@@ -35,7 +21,6 @@ export interface GlossaryTerm {
   };
 }
 
-/** Reader-facing copy of a term in the page's language (hrefs stay shared). */
 export function termCopy(t: GlossaryTerm, locale: "en" | "ms") {
   if (locale === "en") {
     const { term, question, title, description, def, body, related } = t;

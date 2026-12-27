@@ -1,6 +1,3 @@
-// Generic copy-to-clipboard for any element with `data-copy="<text>"`.
-// On click, copies the text and briefly swaps the element's label to "Copied!".
-// Used by the per-gateway "Copy prompt" button and /learn install commands.
 import { pageLocale, tr } from "../i18n/client";
 
 const T = tr(pageLocale(), {

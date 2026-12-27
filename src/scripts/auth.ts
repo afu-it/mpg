@@ -1,7 +1,3 @@
-// Client-side Clerk auth via CDN hotloading (full build WITH UI components).
-// Single "Sign up" button when signed out (the modal links to sign-in),
-// a UserButton when signed in. Dark-themed to match the site.
-
 import { pageLocale, tr, href } from "../i18n/client";
 
 const T = tr(pageLocale(), { en: { signUp: "Sign up" }, ms: { signUp: "Daftar" } });
@@ -56,7 +52,6 @@ if (pk && mount) {
   }
 
   if (host) {
-    // a click before Clerk finishes loading opens the modal as soon as it is ready
     let pendingSignUp = false;
     mount.querySelector("[data-signup]")?.addEventListener("click", () => (pendingSignUp = true), {
       once: true,
@@ -78,16 +73,14 @@ if (pk && mount) {
       let signedIn: boolean | null = null;
       const render = () => {
         const isIn = !!Clerk.user;
-        if (isIn === signedIn) return; // re-render only on state flip
+        if (isIn === signedIn) return;
         signedIn = isIn;
-        // remembered so the next page can hide the server-rendered button before Clerk loads
         try {
           localStorage.setItem("mpg-signed-in", isIn ? "1" : "0");
         } catch {
           /* storage blocked: the button just shows until Clerk answers */
         }
 
-        // keep the server-rendered button when signed out: no flash on page load
         const existing = mount.querySelector<HTMLButtonElement>("[data-signup]");
         if (!isIn && existing) {
           existing.style.visibility = "";
@@ -100,7 +93,6 @@ if (pk && mount) {
           mount.appendChild(el);
           Clerk.mountUserButton(el, { afterSignOutUrl: href("/") });
         } else {
-          // after sign-out: rebuild the same button the layout renders
           const btn = document.createElement("button");
           btn.type = "button";
           btn.dataset.signup = "";
@@ -111,7 +103,6 @@ if (pk && mount) {
         }
       };
 
-      // one delegated handler covers the server-rendered button and any rebuilt one
       mount.addEventListener("click", (e) => {
         if ((e.target as HTMLElement).closest("[data-signup]")) openSignUp();
       });
