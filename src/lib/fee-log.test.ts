@@ -36,7 +36,7 @@ describe("this branch", () => {
   const cards = (file: string) => [(splitFrontmatter(readFileSync(file, "utf8")).frontmatter as { fees: Record<string, string> }).fees].flat();
 
   it("logs every fee it changes", () => {
-    const base = process.env.MPG_BASE ?? git("merge-base", "origin/master", "HEAD").trim();
+    const base = process.env.MPG_BASE || git("merge-base", "origin/master", "HEAD").trim();
     const old = mkdtempSync(join(tmpdir(), "mpg-base-"));
     try {
       git("archive", "--output", join(old, "base.tar"), base, gateways, log);
