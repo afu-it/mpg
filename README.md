@@ -16,7 +16,7 @@
 
 <p align="center">
   <a href="https://malaysiapg.com.my/"><img alt="Live site" src="https://img.shields.io/badge/live-malaysiapg.com.my-033DA6"></a>
-  <img alt="81 gateways" src="https://img.shields.io/badge/gateways-81-FDC209">
+  <img alt="Number of gateways" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fmalaysiapg.com.my%2Fapi%2Fgateways.json&query=%24.count&label=gateways&color=FDC209">
   <a href="LICENSE"><img alt="Code: MIT" src="https://img.shields.io/badge/code-MIT-blue"></a>
   <a href="LICENSE-DATA"><img alt="Data: CC BY 4.0" src="https://img.shields.io/badge/data-CC%20BY%204.0-D71323"></a>
 </p>
@@ -29,7 +29,7 @@
 
 ## What you get
 
-- **81 gateways** with fees taken from each provider's official pricing page, each with a source link and a `verified_date`
+- **Fees from each provider's official pricing page**, each with a source link and a `verified_date`
 - **Ranked by real cost**: estimated fee on a RM100 sale, blending FPX, card and e-wallet 50/30/20. Gateways that don't publish comparable rates are listed as "on request", never guessed
 - **Filters that matter to sellers**: channels, BNM register, API and MCP support, [sign-up without SSM](https://malaysiapg.com.my/best/payment-gateway-without-ssm/) and [same-day payout](https://malaysiapg.com.my/best/fastest-settlement/), each backed by a quote from the gateway's own page
 - **English and Bahasa Malaysia** on every page

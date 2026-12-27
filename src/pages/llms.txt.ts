@@ -1,6 +1,14 @@
-# Malaysia Payment Gateway (MPG)
+import type { APIRoute } from "astro";
+import { getCollection } from "astro:content";
 
-> Free, independent directory comparing 71 Malaysian payment gateways: FPX, card,
+export const prerender = true;
+
+export const GET: APIRoute = async () => {
+  const count = (await getCollection("gateways")).length;
+  return new Response(
+    `# Malaysia Payment Gateway (MPG)
+
+> Free, independent directory comparing ${count} Malaysian payment gateways: FPX, card,
 > e-wallet, DuitNow QR and BNPL fees, settlement times and developer features.
 > Every fee is verified against the provider's official pricing page and carries a
 > verified_date and source URL. Fees with a trailing * are third-party/indicative.
@@ -22,7 +30,7 @@ guide and issue templates: https://github.com/afu-it/mpg
 
 ## Gateways
 
-- [All 71 gateways](https://malaysiapg.com.my/gateways/): sortable directory with fees per channel
+- [All ${count} gateways](https://malaysiapg.com.my/gateways/): sortable directory with fees per channel
 - [Gateway detail pages](https://malaysiapg.com.my/gateway/toyyibpay/): one page per provider at /gateway/<slug>/ with the full fee table, settlement, source URL and verified date
 - [Side-by-side compare tool](https://malaysiapg.com.my/compare/): shareable ?ids= comparisons
 - [Head-to-head pages](https://malaysiapg.com.my/vs/): /vs/<a>-vs-<b>/ for popular pairs
@@ -52,3 +60,7 @@ guide and issue templates: https://github.com/afu-it/mpg
 - [Integration flow](https://malaysiapg.com.my/learn/integration-flow/) and [go-live checklist](https://malaysiapg.com.my/learn/checklist/)
 - [Contribute a correction](https://malaysiapg.com.my/contribute/): report outdated fees
 - [About MPG](https://malaysiapg.com.my/about/): methodology and independence
+`,
+    { headers: { "content-type": "text/plain; charset=utf-8" } },
+  );
+};

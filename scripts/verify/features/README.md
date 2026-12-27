@@ -23,6 +23,7 @@ Each page also exists in BM under `/ms/`. The address is one real example.
 | `about.astro` | `/about/` | [read-fees](read-fees.md) |
 | `api/gateways.json.ts` | `/api/gateways.json` | [read-fees](read-fees.md) |
 | `api/gateways/[slug].json.ts` | `/api/gateways/hitpay.json` | [read-fees](read-fees.md) |
+| `llms.txt.ts` | `/llms.txt` | [read-fees](read-fees.md) |
 | `llms-full.txt.ts` | `/llms-full.txt` | [read-fees](read-fees.md) |
 | `compare.astro` | `/compare/?ids=hitpay,billplz` | [compare](compare.md) |
 | `vs/index.astro` | `/vs/` | [compare](compare.md) |
