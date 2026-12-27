@@ -21,5 +21,6 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
+    build: { assetsInlineLimit: (file) => (file.endsWith(".woff2") ? false : undefined) },
   },
 });
