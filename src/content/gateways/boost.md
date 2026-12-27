@@ -3,13 +3,15 @@ name: Boost
 website: https://myboost.co/business
 tagline: "Axiata fintech gateway with fully published online rates"
 fees:
-  fpx: "RM1.00"
-  card: "2.00%"
-  card_intl: "4.00%"
-  ewallet: "1.2% - 1.3%"
-  duitnowqr: "0.85%"
-  setup: "RM499 (waived)"
-  monthly: "RM499/yr"
+  - source: "https://myboost.co/business/payment-gateway"
+    checked: "2026-10-20"
+    fpx: "RM1.00"
+    card: "2.00%"
+    card_intl: "4.00%"
+    ewallet: "1.2% - 1.3%"
+    duitnowqr: "0.85%"
+    setup: "RM499 (waived)"
+    monthly: "RM499/yr"
 settlement: "T+2 (QR T+1)"
 min_txn: "—"
 channels: [fpx, card, ewallet, duitnowqr]
@@ -29,8 +31,6 @@ features:
   recurring: true
 webhooks: false
 popularity: 60
-verified_date: "2026-10-20"
-source: "https://myboost.co/business/payment-gateway"
 bnm:
   roles: [merchant-acquirer]
   entity: "Boost Connect Sdn Bhd (formerly known as Apigate Sdn Bhd)"

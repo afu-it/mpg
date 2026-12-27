@@ -5,13 +5,15 @@ tagline: "Pay 1/3 at checkout, 3-month interest-free instalments"
 logo: /logos/riipay.svg
 logo_round: true
 fees:
-  fpx: "—"
-  card: "—"
-  ewallet: "—"
-  duitnowqr: "—"
-  bnpl: "Contact sales"
-  setup: "RM0"
-  monthly: "RM0"
+  - source: "https://riipay.my/business/"
+    checked: "2026-10-20"
+    fpx: "—"
+    card: "—"
+    ewallet: "—"
+    duitnowqr: "—"
+    bnpl: "Contact sales"
+    setup: "RM0"
+    monthly: "RM0"
 settlement: "Contact sales"
 min_txn: "—"
 category: bnpl
@@ -21,8 +23,6 @@ features:
   api: true
   recurring: false
 popularity: 8
-verified_date: "2026-10-20"
-source: "https://riipay.my/business/"
 notes: "3-instalment BNPL, conventional and Shariah-aware positioning. Official merchant FAQ now says fees vary by industry and monthly turnover (the old 2.5% figure is no longer published), and no settlement timing is published. Zero upfront and zero monthly cost confirmed officially. Re-verified 2026-10-20 (business page and merchant FAQ unchanged). As a BNPL provider it falls under the Consumer Credit Act 2025, which requires a Consumer Credit Commission licence (application window for existing providers reported to close 30 Nov 2026); Riipay's licence status is not published."
 ---
 

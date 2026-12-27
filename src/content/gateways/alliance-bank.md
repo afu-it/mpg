@@ -4,13 +4,15 @@ website: https://www.alliancebank.com.my
 tagline: "Alliance Bank merchant payment gateway for cards and e-wallets"
 category: bank
 fees:
-  fpx: "—"
-  card: "Contact sales"
-  card_intl: "Contact sales"
-  ewallet: "Contact sales"
-  duitnowqr: "—"
-  setup: "Contact sales"
-  monthly: "Contact sales"
+  - source: "https://www.alliancebank.com.my/business/SME/alliance-merchant-solutions"
+    checked: "2026-10-20"
+    fpx: "—"
+    card: "Contact sales"
+    card_intl: "Contact sales"
+    ewallet: "Contact sales"
+    duitnowqr: "—"
+    setup: "Contact sales"
+    monthly: "Contact sales"
 settlement: "Contact sales"
 min_txn: "—"
 channels: [card, ewallet]
@@ -25,8 +27,6 @@ features:
   api: true
   recurring: true
 popularity: 42
-verified_date: "2026-10-20"
-source: "https://www.alliancebank.com.my/business/SME/alliance-merchant-solutions"
 bnm:
   roles: [bank]
   entity: "Alliance Bank Malaysia Berhad"

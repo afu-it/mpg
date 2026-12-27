@@ -4,14 +4,16 @@ website: https://curlec.com
 tagline: "Razorpay-backed gateway with a full payments suite"
 logo: /logos/curlec.svg
 fees:
-  fpx: "1.5% / RM1.00"
-  card: "2.40%"
-  card_intl: "3.30%"
-  ewallet: "1.50%"
-  duitnowqr: "Contact sales"
-  bnpl: "6.00%"
-  setup: "RM0–RM999"
-  monthly: "RM0"
+  - source: "https://curlec.com/pricing/"
+    checked: "2026-10-20"
+    fpx: "1.5% / RM1.00"
+    card: "2.40%"
+    card_intl: "3.30%"
+    ewallet: "1.50%"
+    duitnowqr: "Contact sales"
+    bnpl: "6.00%"
+    setup: "RM0–RM999"
+    monthly: "RM0"
 settlement: "T+2"
 min_txn: "—"
 mcp: "official"
@@ -43,6 +45,7 @@ plans:
       - { label: "UPI", value: "2.00%" }
       - { label: "BNPL", value: "6.00%" }
     source: "https://curlec.com/pricing/"
+    checked: "2026-10-20"
   - name: "Premium"
     eligibility: "RM999 setup, optimised rates"
     rows:
@@ -55,13 +58,13 @@ plans:
       - { label: "UPI", value: "1.80%" }
       - { label: "BNPL", value: "5.00%" }
     source: "https://curlec.com/pricing/"
+    checked: "2026-10-20"
   - name: "Enterprise"
     eligibility: "Volume above RM1 million"
     rows:
       - { label: "All rates", value: "Personalised pricing, contact sales" }
     source: "https://curlec.com/pricing/"
-verified_date: "2026-10-20"
-source: "https://curlec.com/pricing/"
+    checked: "2026-10-20"
 bnm:
   roles: [merchant-acquirer]
   entity: "Razorpay Curlec Sdn. Bhd."

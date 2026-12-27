@@ -503,7 +503,7 @@ const detailLd = [
                   </dl>
                   <p class="mt-2 text-xs text-muted">
                     <a
-                      href={p.source ?? d.source}
+                      href={p.source}
                       target="_blank"
                       rel="noopener noreferrer"
                       class="underline-offset-2 hover:text-fg hover:underline"
@@ -813,9 +813,14 @@ const detailLd = [
     }
     <p class="mt-4">
       {T.lastVerified} {locale === "ms" ? formatDate(d.verified_date, locale) : d.verified_date} ·{" "}
-      <a href={d.source} target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">
-        {T.officialSource}
-      </a>
+      {d.sources.map(({ source }, i) => (
+        <>
+          {i > 0 && " · "}
+          <a href={source} target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">
+            {T.officialSource}
+          </a>
+        </>
+      ))}
       {d.skill && (
         <>
           {" "}·{" "}

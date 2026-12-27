@@ -5,12 +5,14 @@ dev_docs: https://docs.developer.paynet.my/docs
 tagline: "Malaysia's national payments backbone: FPX, DuitNow & DuitNow QR"
 category: infrastructure
 fees:
-  fpx: "—"
-  card: "—"
-  ewallet: "—"
-  duitnowqr: "—"
-  setup: "—"
-  monthly: "—"
+  - source: "https://www.paynet.my"
+    checked: "2026-10-20"
+    fpx: "—"
+    card: "—"
+    ewallet: "—"
+    duitnowqr: "—"
+    setup: "—"
+    monthly: "—"
 settlement: "—"
 min_txn: "—"
 channels: [fpx, duitnowqr]
@@ -26,8 +28,6 @@ features:
   api: true
   recurring: false
 popularity: 0
-verified_date: "2026-10-20"
-source: "https://www.paynet.my"
 bnm:
   roles: [payment-system-operator]
   entity: "Payments Network Malaysia Sdn Bhd (PayNet)"

@@ -4,13 +4,15 @@ website: https://toyyibpay.com
 tagline: "Shariah-compliant FPX & DuitNow QR for SMEs, NGOs & government"
 logo: /logos/toyyibpay.svg
 fees:
-  fpx: "RM1.00"
-  card: "1.5%"
-  card_intl: "3.5%"
-  ewallet: "—"
-  duitnowqr: "1% or RM1.00"
-  setup: "RM100 (card onboarding)"
-  monthly: "RM100/yr (card, from year 2)"
+  - source: "https://www.toyyibpay.com/pricing-plans/"
+    checked: "2026-10-20"
+    fpx: "RM1.00"
+    card: "1.5%"
+    card_intl: "3.5%"
+    ewallet: "—"
+    duitnowqr: "1% or RM1.00"
+    setup: "RM100 (card onboarding)"
+    monthly: "RM100/yr (card, from year 2)"
 settlement: "1-4 business days (FPX)"
 min_txn: "—"
 channels: [fpx, card, duitnowqr]
@@ -35,6 +37,7 @@ plans:
       - { label: "FPX (B2B)", value: "RM2.00 per transaction" }
     settlement: "Next 10 business days"
     source: "https://www.toyyibpay.com/pricing-plans/"
+    checked: "2026-10-20"
   - name: "Standard"
     eligibility: "All users"
     rows:
@@ -42,6 +45,7 @@ plans:
       - { label: "FPX (B2B)", value: "RM2.00 per transaction" }
     settlement: "Next 1-4 business days"
     source: "https://www.toyyibpay.com/pricing-plans/"
+    checked: "2026-10-20"
   - name: "Card Payments (via Partners)"
     eligibility: "RM100 onboarding + RM100/year from year 2"
     rows:
@@ -49,14 +53,14 @@ plans:
       - { label: "Foreign card", value: "3.5%" }
     settlement: "Next 4 business days"
     source: "https://www.toyyibpay.com/pricing-plans/"
+    checked: "2026-10-20"
   - name: "DuitNow QR"
     eligibility: "All users"
     rows:
       - { label: "Fee", value: "1.00% or RM1.00 per transaction" }
     settlement: "Next 2 business days"
     source: "https://www.toyyibpay.com/pricing-plans/"
-verified_date: "2026-10-20"
-source: "https://www.toyyibpay.com/pricing-plans/"
+    checked: "2026-10-20"
 notes: "Flat RM1.00 per FPX B2C transaction (B2B RM2.00; free Santai plan for registered NPOs). Official pricing page now publishes card rates (local 1.50%, foreign 3.5%, via toyyibPay Partners; RM100 onboarding + RM100/yr from year 2) and DuitNow QR (1% or RM1.00). Settlement: FPX next 1-4 business days, DuitNow QR 2, card 4, Santai 10. Excludes SST."
 no_ssm:
   detail: "Its sign-up manual has a personal savings account option that needs only your MyKad. Its newer merchant terms say applicants must be legally registered, so confirm before applying."

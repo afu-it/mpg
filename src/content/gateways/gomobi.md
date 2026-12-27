@@ -5,13 +5,15 @@ dev_docs: https://gomobi.io/documents/getting-started
 logo_round: true
 tagline: "KL acquirer for cards, FPX, e-wallets and DuitNow QR"
 fees:
-  fpx: "Contact sales"
-  card: "Contact sales"
-  card_intl: "Contact sales"
-  ewallet: "Contact sales"
-  duitnowqr: "Contact sales"
-  setup: "Contact sales"
-  monthly: "Contact sales"
+  - source: "https://www.mobi.xyz/product"
+    checked: "2026-10-20"
+    fpx: "Contact sales"
+    card: "Contact sales"
+    card_intl: "Contact sales"
+    ewallet: "Contact sales"
+    duitnowqr: "Contact sales"
+    setup: "Contact sales"
+    monthly: "Contact sales"
 settlement: "Same-day"
 min_txn: "—"
 channels: [fpx, card, ewallet, duitnowqr]
@@ -29,8 +31,6 @@ features:
   api: true
   recurring: true
 popularity: 36
-verified_date: "2026-10-20"
-source: "https://www.mobi.xyz/product"
 bnm:
   roles: [merchant-acquirer]
   entity: "Mobi Asia Sdn Bhd (formerly known as Mobiversa Sdn Bhd)"

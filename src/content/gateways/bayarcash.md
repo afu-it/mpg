@@ -4,13 +4,15 @@ website: https://bayarcash.com
 tagline: "Realtime-settlement FPX, QR & direct debit gateway"
 logo: /logos/bayarcash.svg
 fees:
-  fpx: "RM1.00"
-  card: "RM1.00 + 1%"
-  ewallet: "—"
-  duitnowqr: "1.6% / RM0.15"
-  bnpl: "1.6% / RM0.15"
-  setup: "RM0"
-  monthly: "RM0"
+  - source: "https://bayarcash.com"
+    checked: "2026-10-20"
+    fpx: "RM1.00"
+    card: "RM1.00 + 1%"
+    ewallet: "—"
+    duitnowqr: "1.6% / RM0.15"
+    bnpl: "1.6% / RM0.15"
+    setup: "RM0"
+    monthly: "RM0"
 settlement: "T+2 (T+1 for some banks)"
 min_txn: "—"
 channels: [fpx, card, duitnowqr, bnpl]
@@ -49,6 +51,7 @@ plans:
       - { label: "QRIS / NETS / PromptPay", value: "1.60% (min RM0.15)" }
     settlement: "T+2"
     source: "https://bayarcash.com"
+    checked: "2026-10-20"
   - name: "Starter"
     eligibility: "RM189/year"
     rows:
@@ -58,6 +61,7 @@ plans:
       - { label: "QRIS / NETS / PromptPay", value: "RM0.50 + bank fees" }
     settlement: "Real-time settlement included"
     source: "https://bayarcash.com"
+    checked: "2026-10-20"
   - name: "Lite"
     eligibility: "RM2,899/year"
     rows:
@@ -67,6 +71,7 @@ plans:
       - { label: "QRIS / NETS / PromptPay", value: "RM0.50 + bank fees" }
     settlement: "Real-time settlement included"
     source: "https://bayarcash.com"
+    checked: "2026-10-20"
   - name: "Enterprise"
     eligibility: "RM12,000/year (incl 24,000 credits)"
     rows:
@@ -76,8 +81,7 @@ plans:
       - { label: "QRIS / NETS / PromptPay", value: "RM0.50 + bank fees" }
     settlement: "Real-time settlement included"
     source: "https://bayarcash.com"
-verified_date: "2026-10-20"
-source: "https://bayarcash.com"
+    checked: "2026-10-20"
 notes: "Plugins re-checked 2026-10-21 on plugin.bayarcash.com, which lists 14 platform integrations plus an official Bayarcash MCP server, an e-invoice integration and payment links. Re-verified 2026-10-20 on the official pricing table. Default free plan = T+ Plan: FPX B2C RM1.00 / B2B RM2.00, credit card RM1.00 + 1%, direct debit RM1.50, DuitNow QR, Boost PayFlex and cross-border QR (QRIS, NETS, PromptPay) 1.60% (min RM0.15), T+2 payout per the plan table; a footnote gives merchants without Public Bank or Bank Islam accounts a T+1 payout (off-day Friday) on T+ Plan pricing. Paid annual plans (Starter RM189, Lite RM2,899, Enterprise RM12,000) unlock realtime settlement (Public Bank and Bank Islam only) and charge a Bayarcash fee per channel on top of bank fees: online banking RM1.20 / RM0.70 / RM0.20, DuitNow QR, SPayLater, Boost PayFlex and cross-border QR RM0.50 each. Bayarcash says bank fees vary by merchant (online banking usually from RM0.70) and DuitNow QR bank fees are free until further notice except for credit card accounts. Enterprise includes 24,000 credits (the page states both RM1.00 and RM0.20 per credit) and a RM5,000 Web Impian voucher. All fees exclude 8% SST."
 no_ssm:
   detail: "Personal account for individuals and freelancers: no SSM, verified with your MyKad, paid into a personal bank account. SSM accounts get higher limits."

@@ -5,13 +5,15 @@ logo_round: true
 tagline: "OCBC's unified QR and online banking collection for merchants"
 category: bank
 fees:
-  fpx: "Contact sales"
-  card: "Contact sales"
-  card_intl: "Contact sales"
-  ewallet: "Contact sales"
-  duitnowqr: "0.6%"
-  setup: "Contact sales"
-  monthly: "Contact sales"
+  - source: "https://www.ocbc.com.my/iwov-resources/my/ocbc/personal/pdf/help-and-support/general/Fees_Charges_EN.pdf"
+    checked: "2026-10-20"
+    fpx: "Contact sales"
+    card: "Contact sales"
+    card_intl: "Contact sales"
+    ewallet: "Contact sales"
+    duitnowqr: "0.6%"
+    setup: "Contact sales"
+    monthly: "Contact sales"
 settlement: "Contact sales"
 min_txn: "—"
 channels: [duitnowqr, fpx, card, ewallet]
@@ -30,8 +32,6 @@ features:
   api: false
   recurring: false
 popularity: 35
-verified_date: "2026-10-20"
-source: "https://www.ocbc.com.my/iwov-resources/my/ocbc/personal/pdf/help-and-support/general/Fees_Charges_EN.pdf"
 bnm:
   roles: [bank]
   entity: "OCBC Bank (Malaysia) Berhad"

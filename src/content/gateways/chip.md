@@ -4,14 +4,16 @@ website: https://www.chip-in.asia
 tagline: "All-in-one digital finance platform for Malaysian business"
 logo: /logos/chip.svg
 fees:
-  fpx: "RM1.00"
-  card: "2%"
-  card_intl: "3%"
-  ewallet: "1.40%"
-  bnpl: "1.4% (SPayLater) / 5.3% (Atome)"
-  duitnowqr: "1%"
-  setup: "RM0"
-  monthly: "RM0"
+  - source: "https://www.chip-in.asia/pricing"
+    checked: "2026-10-20"
+    fpx: "RM1.00"
+    card: "2%"
+    card_intl: "3%"
+    ewallet: "1.40%"
+    bnpl: "1.4% (SPayLater) / 5.3% (Atome)"
+    duitnowqr: "1%"
+    setup: "RM0"
+    monthly: "RM0"
 settlement: "T+1–T+2"
 min_txn: "—"
 channels: [fpx, card, ewallet, duitnowqr, bnpl]
@@ -28,8 +30,6 @@ plugins:
   - PrestaShop
 dev_docs: "https://docs.chip-in.asia/"
 popularity: 78
-verified_date: "2026-10-20"
-source: "https://www.chip-in.asia/pricing"
 bnm:
   roles: [merchant-acquirer]
   entity: "Chip In Sdn Bhd"

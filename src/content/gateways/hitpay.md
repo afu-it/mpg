@@ -5,14 +5,16 @@ logo_round: true
 tagline: "No setup or monthly fee, with built-in recurring billing"
 logo: /logos/hitpay.svg
 fees:
-  fpx: "RM2.50"
-  card: "1.2% + RM1.00"
-  card_intl: "3% + RM1.00"
-  ewallet: "1.9% - 2.2%"
-  duitnowqr: "1.2%"
-  bnpl: "2.2% - 6.5%"
-  setup: "RM0"
-  monthly: "RM0"
+  - source: "https://www.hitpayapp.com/my/pricing"
+    checked: "2026-11-22"
+    fpx: "RM2.50"
+    card: "1.2% + RM1.00"
+    card_intl: "3% + RM1.00"
+    ewallet: "1.9% - 2.2%"
+    duitnowqr: "1.2%"
+    bnpl: "2.2% - 6.5%"
+    setup: "RM0"
+    monthly: "RM0"
 settlement: "T+2 (FPX T+1, cards from T+1)"
 min_txn: "—"
 channels: [fpx, card, ewallet, duitnowqr, bnpl]
@@ -47,8 +49,6 @@ plugins:
   - EasyStore
 dev_docs: "https://docs.hitpayapp.com/apis/overview"
 popularity: 70
-verified_date: "2026-11-22"
-source: "https://www.hitpayapp.com/my/pricing"
 bnm:
   roles: [merchant-acquirer]
   entity: "Mobiedge E-Commerce Sdn Bhd"

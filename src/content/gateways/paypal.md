@@ -3,13 +3,15 @@ name: PayPal
 website: https://www.paypal.com/my/business
 tagline: "Global PayPal checkout for selling to overseas buyers"
 fees:
-  fpx: "—"
-  card: "3.9% + RM2.00"
-  card_intl: "4.4% + RM2.00"
-  ewallet: "—"
-  duitnowqr: "—"
-  setup: "RM0"
-  monthly: "RM0"
+  - source: "https://www.paypal.com/my/business/paypal-business-fees"
+    checked: "2026-10-21"
+    fpx: "—"
+    card: "3.9% + RM2.00"
+    card_intl: "4.4% + RM2.00"
+    ewallet: "—"
+    duitnowqr: "—"
+    setup: "RM0"
+    monthly: "RM0"
 settlement: "Contact sales"
 min_txn: "—"
 channels: [card]
@@ -21,8 +23,6 @@ mcp: "official"
 webhooks: true
 dev_docs: "https://developer.paypal.com/api/rest/"
 popularity: 40
-verified_date: "2026-10-21"
-source: "https://www.paypal.com/my/business/paypal-business-fees"
 bnm:
   roles: [emoney-issuer]
   entity: "PayPal Pte Ltd"

@@ -3,13 +3,15 @@ name: Airwallex (Malaysia)
 website: https://www.airwallex.com/my
 tagline: "Global payment acceptance with local Malaysian rails (FPX, DuitNow)"
 fees:
-  fpx: "1.4% + RM0.50"
-  card: "1.90% + RM0.50"
-  card_intl: "3.80% + RM0.50"
-  ewallet: "1.4% + RM0.50"
-  duitnowqr: "1.4% + RM0.50"
-  setup: "RM0"
-  monthly: "RM0"
+  - source: "https://www.airwallex.com/my/pricing"
+    checked: "2026-10-20"
+    fpx: "1.4% + RM0.50"
+    card: "1.90% + RM0.50"
+    card_intl: "3.80% + RM0.50"
+    ewallet: "1.4% + RM0.50"
+    duitnowqr: "1.4% + RM0.50"
+    setup: "RM0"
+    monthly: "RM0"
 settlement: "T+3 (FPX)"
 min_txn: "—"
 channels: [fpx, card, ewallet, duitnowqr, bnpl]
@@ -41,8 +43,6 @@ plugins:
   - BigCommerce
 dev_docs: "https://www.airwallex.com/docs/api"
 popularity: 52
-verified_date: "2026-10-20"
-source: "https://www.airwallex.com/my/pricing"
 bnm:
   roles: [merchant-acquirer, emoney-issuer]
   entity: "Airwallex (Malaysia) Sdn. Bhd."

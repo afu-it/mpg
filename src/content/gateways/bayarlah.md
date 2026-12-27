@@ -3,13 +3,15 @@ name: bayarlah
 website: https://www.bayarlah.my
 tagline: "Unified DuitNow QR and e-wallet acceptance"
 fees:
-  fpx: "—"
-  card: "Contact sales"
-  card_intl: "Contact sales"
-  ewallet: "Contact sales"
-  duitnowqr: "Contact sales"
-  setup: "Contact sales"
-  monthly: "Contact sales"
+  - source: "https://www.bayarlah.my/ourstory"
+    checked: "2026-10-20"
+    fpx: "—"
+    card: "Contact sales"
+    card_intl: "Contact sales"
+    ewallet: "Contact sales"
+    duitnowqr: "Contact sales"
+    setup: "Contact sales"
+    monthly: "Contact sales"
 settlement: "Next business day (Fri to Sun paid Monday)"
 min_txn: "—"
 channels: [duitnowqr, ewallet, card]
@@ -28,8 +30,6 @@ features:
 webhooks: true
 dev_docs: "https://doc.bayarlah.my/"
 popularity: 23
-verified_date: "2026-10-20"
-source: "https://www.bayarlah.my/ourstory"
 bnm:
   roles: [merchant-acquirer]
   entity: "Beez Fintech Sdn Bhd"

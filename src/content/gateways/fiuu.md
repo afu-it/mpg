@@ -4,14 +4,16 @@ website: https://fiuu.com
 tagline: "Enterprise SEA gateway with 110+ payment methods"
 logo: /logos/fiuu.svg
 fees:
-  fpx: "1% / RM1.20 (max RM2.00)"
-  card: "2.00% + RM0.45"
-  card_intl: "4.01% + RM0.84"
-  ewallet: "1.3% - 1.5%"
-  duitnowqr: "1.05%"
-  bnpl: "Contact sales"
-  setup: "RM0 (RM999 waived)"
-  monthly: "RM99/year (1st year waived)"
+  - source: "https://booster.fiuu.com/assets/Appendix_20260817.pdf"
+    checked: "2026-10-20"
+    fpx: "1% / RM1.20 (max RM2.00)"
+    card: "2.00% + RM0.45"
+    card_intl: "4.01% + RM0.84"
+    ewallet: "1.3% - 1.5%"
+    duitnowqr: "1.05%"
+    bnpl: "Contact sales"
+    setup: "RM0 (RM999 waived)"
+    monthly: "RM99/year (1st year waived)"
 settlement: "Weekly (Thu); e-wallets T+2"
 min_txn: "—"
 channels: [fpx, card, ewallet, duitnowqr, bnpl]
@@ -41,8 +43,6 @@ plugins:
   - WHMCS
 dev_docs: https://github.com/FiuuPayment/Documentation-Fiuu_API_Spec
 popularity: 90
-verified_date: "2026-10-20"
-source: "https://booster.fiuu.com/assets/Appendix_20260817.pdf"
 bnm:
   roles: [merchant-acquirer]
   entity: "Razer Merchant Services Sdn Bhd (formerly known as MOLPay Sdn Bhd)"

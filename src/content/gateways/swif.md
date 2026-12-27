@@ -4,14 +4,16 @@ website: https://swifs.io
 logo_round: true
 tagline: "All-channel gateway with broad e-commerce plugins"
 fees:
-  fpx: "RM2.00 (B2C)"
-  card: "3%"
-  card_intl: "3.5%"
-  ewallet: "1.5%"
-  duitnowqr: "1.7%"
-  bnpl: "Contact sales"
-  setup: "RM300 (Starter)"
-  monthly: "RM300/yr (Starter)"
+  - source: "https://swifs.io/pricing/"
+    checked: "2026-07-17"
+    fpx: "RM2.00 (B2C)"
+    card: "3%"
+    card_intl: "3.5%"
+    ewallet: "1.5%"
+    duitnowqr: "1.7%"
+    bnpl: "Contact sales"
+    setup: "RM300 (Starter)"
+    monthly: "RM300/yr (Starter)"
 settlement: "T+4"
 min_txn: "—"
 channels: [fpx, card, ewallet, duitnowqr, bnpl]
@@ -52,6 +54,7 @@ plans:
       - { label: "DuitNow QR", value: "1.70%" }
     settlement: "T+4 (min settlement RM100)"
     source: "https://swifs.io/pricing/"
+    checked: "2026-07-17"
   - name: "Popular"
     eligibility: "RM450 setup + RM450/year"
     rows:
@@ -61,6 +64,7 @@ plans:
       - { label: "DuitNow QR", value: "1.50%" }
     settlement: "T+3 (min settlement RM100)"
     source: "https://swifs.io/pricing/"
+    checked: "2026-07-17"
   - name: "Enterprise"
     eligibility: "RM1,500 setup + RM800/year"
     rows:
@@ -70,13 +74,13 @@ plans:
       - { label: "DuitNow QR", value: "1.50%" }
     settlement: "T+2 (min settlement RM100)"
     source: "https://swifs.io/pricing/"
+    checked: "2026-07-17"
   - name: "Corporate"
     eligibility: "Contact sales"
     rows:
       - { label: "All rates", value: "Contact sales" }
     source: "https://swifs.io/pricing/"
-verified_date: "2026-07-17"
-source: "https://swifs.io/pricing/"
+    checked: "2026-07-17"
 notes: "Re-verified 2026-07-17 from the official pricing SVGs: Starter = RM300 setup + RM300/yr, T+4; Popular RM450/RM450 T+3; Enterprise RM1500/RM800 T+2; min settlement RM100. 2026-10-20: injected spam pages removed and noindex lifted; site content not updated since Nov 2025, so confirm SwiF is still onboarding merchants before signing up. Now publishes a full 4-tier rate card (values shown = entry Starter tier; rates improve on Popular/Enterprise): FPX B2C RM2.00/RM1.50/RM1.00 (B2B RM3.00/RM2.50/RM2.00), local cards 3.00%/2.50%/1.80%, foreign cards 3.50%/2.70%/2.50%, e-wallets 1.50% all tiers, DuitNow QR 1.70%/1.50%/1.50%. Settlement T+4/T+3/T+2 by tier; minimum settlement RM100. Corporate tier is quote-based. Rates are published as images on the pricing page."
 ---
 

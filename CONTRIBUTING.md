@@ -8,8 +8,9 @@ are strict about sources and relaxed about everything else.
 
 **Every fee must come from an official source.**
 
-- Each gateway file carries `source:` (the provider's official pricing page)
-  and `verified_date:` (the date you checked it).
+- Fees sit on a rate card: `source:` (the provider's official pricing page),
+  `checked:` (the day you opened it), then the fees that page shows. A file with
+  a fee that has no page or date does not build.
 - If a provider does not publish a rate: use `"Contact sales"` (negotiated /
   unpublished) or `"—"` (channel not offered). **Never guess or fabricate.**
 - A figure that only exists on a third-party site gets a trailing `*` and is
@@ -28,9 +29,22 @@ PRs that add unsourced numbers will not be merged, no matter how plausible.
 
 ### Fix a wrong or outdated fee
 
-Edit the gateway's file in `src/content/gateways/<slug>.md`: update the fee,
-bump `verified_date` to today, and make sure `source:` still points at the
-page that shows the new rate. Mention the change in your PR description.
+Edit the gateway's file in `src/content/gateways/<slug>.md`: update the fee and
+set `checked` on its rate card to today. If you checked only some of the fees, or
+the new one is on another page, give those fees a rate card of their own:
+
+```yaml
+fees:
+  - source: "https://example.com/pricing"
+    checked: "2026-10-20"
+    fpx: "RM1.00"
+    # ...the other fees
+  - source: "https://example.com/wallets"
+    checked: "2026-12-28"
+    ewallet: "1.5%"
+```
+
+Mention the change in your PR description.
 
 ### Add a missing Malaysian gateway
 
@@ -38,7 +52,7 @@ One new file in `src/content/gateways/` — no code needed. Copy an existing
 entry as a template. Requirements:
 
 - Operates in Malaysia (BNM-regulated or a licensed provider's product)
-- `source` + `verified_date` on day one; unpublished fees stay `"Contact sales"`
+- `source` + `checked` on day one; unpublished fees stay `"Contact sales"`
 - A real logo in `src/assets/logos/` if you can find an official mark
   (square symbol-marks preferred; `logo_round: true` for circular marks)
 

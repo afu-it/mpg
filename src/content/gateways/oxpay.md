@@ -5,14 +5,16 @@ dev_docs: https://docs.oxpayfinancial.com/
 tagline: "Regional gateway for cards, e-wallets and BNPL"
 logo: /logos/oxpay.svg
 fees:
-  fpx: "Contact sales"
-  card: "Contact sales"
-  card_intl: "Contact sales"
-  ewallet: "Contact sales"
-  duitnowqr: "Contact sales"
-  bnpl: "Contact sales"
-  setup: "Contact sales"
-  monthly: "Contact sales"
+  - source: "https://oxpay.com.my/payment/"
+    checked: "2026-07-17"
+    fpx: "Contact sales"
+    card: "Contact sales"
+    card_intl: "Contact sales"
+    ewallet: "Contact sales"
+    duitnowqr: "Contact sales"
+    bnpl: "Contact sales"
+    setup: "Contact sales"
+    monthly: "Contact sales"
 settlement: "Contact sales"
 min_txn: "—"
 category: gateway
@@ -26,8 +28,6 @@ plugins:
   - Magento
   - PrestaShop
 popularity: 12
-verified_date: "2026-07-17"
-source: "https://oxpay.com.my/payment/"
 bnm:
   roles: [merchant-acquirer]
   entity: "OxPay (Malaysia) Sdn Bhd (formerly known as MC Payment (M) Sdn Bhd)"

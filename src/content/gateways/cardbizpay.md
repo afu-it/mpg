@@ -4,13 +4,15 @@ website: https://cardbiz.com.my/cardbiz-payment-services/cardbizpay/
 dev_docs: https://cardbizpay.my/developer/
 tagline: "Low-rate Malaysian gateway by Cardbiz Group"
 fees:
-  fpx: "RM1.00 (B2C)"
-  card: "1% – 2%"
-  card_intl: "2.40%"
-  ewallet: "1.2%"
-  duitnowqr: "—"
-  setup: "RM0 (waived)"
-  monthly: "RM0 (1st year waived)"
+  - source: "https://cardbiz.com.my/cardbiz-payment-services/cardbizpay-rates/"
+    checked: "2026-10-20"
+    fpx: "RM1.00 (B2C)"
+    card: "1% – 2%"
+    card_intl: "2.40%"
+    ewallet: "1.2%"
+    duitnowqr: "—"
+    setup: "RM0 (waived)"
+    monthly: "RM0 (1st year waived)"
 settlement: "Contact sales"
 min_txn: "—"
 channels: [fpx, card, ewallet]
@@ -29,8 +31,6 @@ features:
   api: true
   recurring: true
 popularity: 30
-verified_date: "2026-10-20"
-source: "https://cardbiz.com.my/cardbiz-payment-services/cardbizpay-rates/"
 bnm:
   roles: [merchant-acquirer]
   entity: "CardBiz Payment Services Sdn. Bhd"

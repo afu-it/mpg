@@ -3,12 +3,14 @@ name: FavePay
 website: https://www.favebiz.com/
 tagline: "Fave's cards and e-wallets checkout with cashback loyalty"
 fees:
-  fpx: "—"
-  card: "Contact sales"
-  ewallet: "Contact sales"
-  duitnowqr: "—"
-  setup: "Contact sales"
-  monthly: "Contact sales"
+  - source: "https://www.favebiz.com/"
+    checked: "2026-10-21"
+    fpx: "—"
+    card: "Contact sales"
+    ewallet: "Contact sales"
+    duitnowqr: "—"
+    setup: "Contact sales"
+    monthly: "Contact sales"
 settlement: "Contact sales"
 min_txn: "—"
 category: gateway
@@ -26,8 +28,6 @@ features:
   recurring: false
 mcp: none
 popularity: 30
-verified_date: "2026-10-21"
-source: "https://www.favebiz.com/"
 notes: "Verified 2026-10-21 on https://www.favebiz.com/ and https://wordpress.org/plugins/favepay-for-woocommerce/. FaveBiz lists FavePay Online as a service and says merchants can let customers pay \"online and in-store\"; the payment logos shown are Visa, Mastercard, GrabPay, Boost and Alipay. Fave's official FavePay for WooCommerce plugin (by Fave, version 1.0.17 of 6 February 2026) is \"Applicable for merchants selling in Malaysia and Singapore\" and lets merchants \"accept major debit and credit cards as well as local e-wallets\" with Cashback and eCards. Merchants sign up through FaveBiz and get an API secret key and outlet ID from Fave. Fave publishes no merchant rates or settlement terms, so fees and settlement are Contact sales. FPX and DuitNow QR are not listed for online checkout. FavePay Later (BNPL) was discontinued on 30 September 2022 and the plugin removed it in version 1.0.16; Fave now shows bank card instalment promos instead."
 ---
 

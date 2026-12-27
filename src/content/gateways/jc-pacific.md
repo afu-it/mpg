@@ -3,13 +3,15 @@ name: J&C Pacific
 website: https://jcpacific.com.my
 tagline: "BNM-registered acquirer for cards and DuitNow QR"
 fees:
-  fpx: "—"
-  card: "Contact sales"
-  card_intl: "Contact sales"
-  ewallet: "Contact sales"
-  duitnowqr: "Contact sales"
-  setup: "Contact sales"
-  monthly: "Contact sales"
+  - source: "https://jcpacific.com.my/about"
+    checked: "2026-07-17"
+    fpx: "—"
+    card: "Contact sales"
+    card_intl: "Contact sales"
+    ewallet: "Contact sales"
+    duitnowqr: "Contact sales"
+    setup: "Contact sales"
+    monthly: "Contact sales"
 settlement: "Contact sales"
 min_txn: "—"
 channels: [card, ewallet, duitnowqr]
@@ -25,8 +27,6 @@ features:
   api: false
   recurring: false
 popularity: 34
-verified_date: "2026-07-17"
-source: "https://jcpacific.com.my/about"
 bnm:
   roles: [merchant-acquirer]
   entity: "J&C Pacific Sdn Bhd"

@@ -3,13 +3,15 @@ name: Luminarix
 website: https://www.lmnrx.com
 tagline: "New Malaysian gateway for FPX, cards, e-wallets and DuitNow QR"
 fees:
-  fpx: "Contact sales"
-  card: "Contact sales"
-  card_intl: "Contact sales"
-  ewallet: "Contact sales"
-  duitnowqr: "Contact sales"
-  setup: "Contact sales"
-  monthly: "Contact sales"
+  - source: "https://www.lmnrx.com/#pricing"
+    checked: "2026-10-21"
+    fpx: "Contact sales"
+    card: "Contact sales"
+    card_intl: "Contact sales"
+    ewallet: "Contact sales"
+    duitnowqr: "Contact sales"
+    setup: "Contact sales"
+    monthly: "Contact sales"
 settlement: "T+1"
 min_txn: "—"
 category: gateway
@@ -40,6 +42,7 @@ plans:
       - { label: "MDR", value: "Contact sales" }
     settlement: "T+1"
     source: "https://www.lmnrx.com/#pricing"
+    checked: "2026-10-21"
   - name: "Business"
     eligibility: "Growing SMEs and mid-market merchants"
     rows:
@@ -48,6 +51,7 @@ plans:
       - { label: "MDR", value: "Contact sales" }
     settlement: "T+1"
     source: "https://www.lmnrx.com/#pricing"
+    checked: "2026-10-21"
   - name: "Enterprise"
     eligibility: "High-volume merchants, corporates and platforms"
     rows:
@@ -55,8 +59,7 @@ plans:
       - { label: "Includes", value: "Dedicated account manager, custom integration, SLA" }
     settlement: "T+1 with flexible options"
     source: "https://www.lmnrx.com/#pricing"
-verified_date: "2026-10-21"
-source: "https://www.lmnrx.com/#pricing"
+    checked: "2026-10-21"
 notes: "Verified 2026-10-21 on https://www.lmnrx.com/ (the site sits behind a bot check, so it was read in a browser). Run by Luminarix Sdn. Bhd., Petaling Jaya. The pricing section lists Starter, Business and Enterprise plans with no published rates (\"MDR rates based on industry and volume. Contact us for a quote.\"); cards are only on Business and above. The site states T+1 settlement and supports FPX, DuitNow QR, DuitNow Transfer, Visa, Mastercard, American Express, Touch 'n Go, GrabPay, Boost, MAE and ShopeePay. Hosted payment page, payment links, recurring billing and webhooks are listed. Only the WooCommerce plugin could be confirmed (WordPress.org, v1.6.0, October 2026, fewer than 10 installs); the site also names Shopify, Magento, OpenCart and PrestaShop plugins. No public developer docs were found, and the company was not found on BNM's merchant-acquirer or e-money lists under its own name."
 ---
 

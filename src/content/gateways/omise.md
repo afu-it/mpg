@@ -3,14 +3,16 @@ name: Omise
 website: https://www.omise.co
 tagline: "Regional gateway with flat-rate FPX, DuitNow QR and Malaysian e-wallets"
 fees:
-  fpx: "RM1.50"
-  card: "2.5%"
-  card_intl: "3.8%"
-  ewallet: "1.5%"
-  duitnowqr: "1.5%"
-  bnpl: "6% - 8%"
-  setup: "RM0"
-  monthly: "RM0"
+  - source: "https://www.omise.co/en/pricing/malaysia"
+    checked: "2026-10-21"
+    fpx: "RM1.50"
+    card: "2.5%"
+    card_intl: "3.8%"
+    ewallet: "1.5%"
+    duitnowqr: "1.5%"
+    bnpl: "6% - 8%"
+    setup: "RM0"
+    monthly: "RM0"
 settlement: "3-day hold, then transfer (3 business days)"
 min_txn: "—"
 channels: [fpx, card, ewallet, duitnowqr, bnpl]
@@ -40,8 +42,6 @@ plugins:
   - PrestaShop
 dev_docs: "https://docs.omise.co/"
 popularity: 26
-verified_date: "2026-10-21"
-source: "https://www.omise.co/en/pricing/malaysia"
 bnm:
   roles: [merchant-acquirer]
   entity: "Omise Payment Malaysia Sdn Bhd"

@@ -3,14 +3,16 @@ name: Adyen
 website: https://www.adyen.com/
 tagline: "Global enterprise acquirer with Interchange++ card pricing and FPX"
 fees:
-  fpx: "Contact sales"
-  card: "Interchange++"
-  card_intl: "Interchange++"
-  ewallet: "Contact sales"
-  duitnowqr: "Contact sales"
-  bnpl: "Contact sales"
-  setup: "RM0"
-  monthly: "RM0 (minimum invoice may apply)"
+  - source: "https://www.adyen.com/pricing"
+    checked: "2026-10-21"
+    fpx: "Contact sales"
+    card: "Interchange++"
+    card_intl: "Interchange++"
+    ewallet: "Contact sales"
+    duitnowqr: "Contact sales"
+    bnpl: "Contact sales"
+    setup: "RM0"
+    monthly: "RM0 (minimum invoice may apply)"
 settlement: "T+2 (FPX) / T+5 (DuitNow)"
 min_txn: "—"
 category: gateway
@@ -60,8 +62,7 @@ plans:
       - { label: "Atome", value: "$0.13 + 5%" }
       - { label: "Setup / monthly fee", value: "None (minimum invoice by industry)" }
     source: "https://www.adyen.com/pricing"
-verified_date: "2026-10-21"
-source: "https://www.adyen.com/pricing"
+    checked: "2026-10-21"
 bnm:
   roles: [merchant-acquirer]
   entity: "Adyen Malaysia Sdn Bhd"

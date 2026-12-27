@@ -3,14 +3,16 @@ name: BetterPay
 website: https://www.betterpay.me
 tagline: "Instant-settlement Malaysian gateway with 150+ payment channels"
 fees:
-  fpx: "RM1.00"
-  card: "1.9%"
-  card_intl: "4%"
-  ewallet: "1.5%"
-  duitnowqr: "1.2%"
-  bnpl: "5% - 6.5%"
-  setup: "RM0 (FPX) - RM500 (by plan)"
-  monthly: "RM0"
+  - source: "https://www.betterpay.me/v2/pricing.html"
+    checked: "2026-10-20"
+    fpx: "RM1.00"
+    card: "1.9%"
+    card_intl: "4%"
+    ewallet: "1.5%"
+    duitnowqr: "1.2%"
+    bnpl: "5% - 6.5%"
+    setup: "RM0 (FPX) - RM500 (by plan)"
+    monthly: "RM0"
 settlement: "T+1 (FPX) / T+2; instant on Pro"
 min_txn: "—"
 channels: [fpx, card, ewallet, duitnowqr, bnpl]
@@ -47,6 +49,7 @@ plans:
       - { label: "FPX", value: "RM1.00 B2C / RM2.00 B2B" }
     settlement: "T+1"
     source: "https://www.betterpay.me/v2/pricing.html"
+    checked: "2026-10-20"
   - name: "Lite"
     eligibility: "RM300 setup"
     rows:
@@ -57,6 +60,7 @@ plans:
       - { label: "E-wallets", value: "1.20% - 1.50%" }
     settlement: "T+1 (cards T+2)"
     source: "https://www.betterpay.me/v2/pricing.html"
+    checked: "2026-10-20"
   - name: "Pro"
     eligibility: "RM500 setup"
     rows:
@@ -67,8 +71,7 @@ plans:
       - { label: "E-wallets", value: "1.20% - 2.70%" }
     settlement: "Instant bank-transfer settlement (cards T+2)"
     source: "https://www.betterpay.me/v2/pricing.html"
-verified_date: "2026-10-20"
-source: "https://www.betterpay.me/v2/pricing.html"
+    checked: "2026-10-20"
 notes: "Pay Direct Technology Sdn Bhd. Re-verified 2026-10-20, rates unchanged. Plans: Starter (RM0 setup, FPX-only, FPX B2C RM1.00 / B2B RM2.00), Lite (RM300 setup, FPX B2B RM2.00), Pro (RM500 setup, instant bank-transfer settlement, FPX B2B RM2.00, DuitNow QR 1.00%). Values shown are the published Lite-tier rates: FPX RM1.00 B2C, local cards 1.90%, international 4.00%, main e-wallets 1.50% (WeChat 1.20%, Alipay 2.70%), DuitNow QR 1.20%, BNPL Atome 5.50% / GrabPayLater 5.00%-6.50%. UnionPay and Diners Club 3.00%. Apple Pay / Google Pay 1.90% on Pro. Shopify adds a 0.50% surcharge. No monthly fee."
 instant_settlement:
   detail: "Instant payout for online banking payments on the Pro plan (one-time setup fee). Cards still take two working days."

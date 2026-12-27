@@ -4,13 +4,15 @@ website: https://revpay.com.my
 tagline: "Malaysian gateway for FPX, cards and UnionPay"
 logo: /logos/revpay.svg
 fees:
-  fpx: "Contact sales"
-  card: "Contact sales"
-  card_intl: "Contact sales"
-  ewallet: "—"
-  duitnowqr: "Contact sales"
-  setup: "Contact sales"
-  monthly: "Contact sales"
+  - source: "https://revpay.com.my/interchange.php"
+    checked: "2026-10-20"
+    fpx: "Contact sales"
+    card: "Contact sales"
+    card_intl: "Contact sales"
+    ewallet: "—"
+    duitnowqr: "Contact sales"
+    setup: "Contact sales"
+    monthly: "Contact sales"
 settlement: "Contact sales"
 min_txn: "—"
 category: gateway
@@ -20,8 +22,6 @@ features:
   api: true
   recurring: true
 popularity: 58
-verified_date: "2026-10-20"
-source: "https://revpay.com.my/interchange.php"
 bnm:
   roles: [merchant-acquirer]
   entity: "Revenue Harvest Sdn Bhd"

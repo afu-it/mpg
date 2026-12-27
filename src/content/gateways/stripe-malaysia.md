@@ -4,13 +4,15 @@ website: https://stripe.com/en-my
 tagline: "Global developer-first payments with FPX & cards"
 logo: /logos/stripe.svg
 fees:
-  fpx: "3% + RM1.00"
-  card: "3% + RM1.00"
-  card_intl: "4% + RM1.00"
-  ewallet: "3%"
-  duitnowqr: "—"
-  setup: "RM0"
-  monthly: "RM0"
+  - source: "https://stripe.com/en-my/pricing"
+    checked: "2026-10-20"
+    fpx: "3% + RM1.00"
+    card: "3% + RM1.00"
+    card_intl: "4% + RM1.00"
+    ewallet: "3%"
+    duitnowqr: "—"
+    setup: "RM0"
+    monthly: "RM0"
 settlement: "T+7"
 min_txn: "RM2.00"
 channels: [fpx, card, ewallet]
@@ -33,8 +35,6 @@ plugins:
   - PrestaShop
 dev_docs: "https://docs.stripe.com/api"
 popularity: 68
-verified_date: "2026-10-20"
-source: "https://stripe.com/en-my/pricing"
 bnm:
   roles: [merchant-acquirer]
   entity: "Stripe Payments Malaysia Sdn Bhd"

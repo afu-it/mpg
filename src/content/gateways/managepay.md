@@ -4,12 +4,14 @@ website: https://www.mpay.my
 tagline: "Malaysian e-payment gateway with POS and e-wallet"
 logo: /logos/managepay.svg
 fees:
-  fpx: "Contact sales"
-  card: "2.5%–3.0%"
-  ewallet: "Contact sales"
-  duitnowqr: "Contact sales"
-  setup: "RM399 (waived during promo)"
-  monthly: "RM10–RM30"
+  - source: "https://info.mpay.my/faq/"
+    checked: "2026-07-17"
+    fpx: "Contact sales"
+    card: "2.5%–3.0%"
+    ewallet: "Contact sales"
+    duitnowqr: "Contact sales"
+    setup: "RM399 (waived during promo)"
+    monthly: "RM10–RM30"
 settlement: "T+1"
 min_txn: "—"
 category: gateway
@@ -28,6 +30,7 @@ plans:
       - { label: "MDR", value: "3.0%" }
     settlement: "T+1 with sponsor-bank account"
     source: "https://info.mpay.my/faq/"
+    checked: "2026-07-17"
   - name: "MPay Mobile POS Pro"
     eligibility: "24-month minimum contract"
     rows:
@@ -36,8 +39,7 @@ plans:
       - { label: "MDR", value: "2.5%" }
     settlement: "T+1 with sponsor-bank account"
     source: "https://info.mpay.my/faq/"
-verified_date: "2026-07-17"
-source: "https://info.mpay.my/faq/"
+    checked: "2026-07-17"
 bnm:
   roles: [merchant-acquirer, emoney-issuer]
   entity: "ManagePay Services Sdn Bhd"

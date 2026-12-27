@@ -5,12 +5,14 @@ tagline: "Card issuer and acquirer for Malaysian small businesses"
 logo: /logos/paydee.svg
 logo_round: true
 fees:
-  fpx: "Contact sales"
-  card: "Contact sales"
-  ewallet: "Contact sales"
-  duitnowqr: "Contact sales"
-  setup: "Contact sales"
-  monthly: "Contact sales"
+  - source: "https://www.paydee.co/"
+    checked: "2026-10-20"
+    fpx: "Contact sales"
+    card: "Contact sales"
+    ewallet: "Contact sales"
+    duitnowqr: "Contact sales"
+    setup: "Contact sales"
+    monthly: "Contact sales"
 settlement: "Contact sales"
 min_txn: "—"
 category: gateway
@@ -22,8 +24,6 @@ features:
 webhooks: true
 dev_docs: "https://developer.paydee.co/"
 popularity: 34
-verified_date: "2026-10-20"
-source: "https://www.paydee.co/"
 bnm:
   roles: [merchant-acquirer]
   entity: "Paydee Sdn Bhd (formerly known as Synergy Cards Sdn Bhd)"

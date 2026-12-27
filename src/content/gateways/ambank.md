@@ -4,13 +4,15 @@ website: https://www.ambank.com.my
 tagline: "AmBank's eCommerce merchant acquiring for cards, FPX and DuitNow QR"
 category: bank
 fees:
-  fpx: "Contact sales"
-  card: "Contact sales"
-  card_intl: "Contact sales"
-  ewallet: "—"
-  duitnowqr: "Contact sales"
-  setup: "Contact sales"
-  monthly: "Contact sales"
+  - source: "https://www.ambankgroup.com/products-and-services/business/sme/merchant-business-solutions"
+    checked: "2026-10-20"
+    fpx: "Contact sales"
+    card: "Contact sales"
+    card_intl: "Contact sales"
+    ewallet: "—"
+    duitnowqr: "Contact sales"
+    setup: "Contact sales"
+    monthly: "Contact sales"
 settlement: "Contact sales"
 min_txn: "—"
 channels: [card, fpx, duitnowqr]
@@ -28,8 +30,6 @@ features:
   api: false
   recurring: false
 popularity: 58
-verified_date: "2026-10-20"
-source: "https://www.ambankgroup.com/products-and-services/business/sme/merchant-business-solutions"
 bnm:
   roles: [bank]
   entity: "AmBank (M) Berhad"

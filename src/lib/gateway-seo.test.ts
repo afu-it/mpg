@@ -1,6 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { readFileSync, readdirSync, existsSync } from "node:fs";
-import { join } from "node:path";
+import { gatewayFiles, gatewayMsFiles } from "./content-files";
 import { splitName } from "./name";
 import {
   gatewaySeoTitle,
@@ -14,40 +13,19 @@ import {
 } from "./gateway-seo";
 import type { Locale } from "../i18n/locale";
 
-const GATEWAYS_DIR = join(__dirname, "../content/gateways");
-const GATEWAYS_MS_DIR = join(__dirname, "../content/gateways-ms");
+const gateways = gatewayFiles();
+const bySlug = new Map(gateways.map((g) => [g.id, g]));
+const malay = new Map(gatewayMsFiles().map((g) => [g.id, g.data]));
 
-function frontmatter(path: string): string {
-  if (!existsSync(path)) return "";
-  return readFileSync(path, "utf8").match(/^---\n([\s\S]*?)\n---/)?.[1] ?? "";
-}
-
-// top-level `key: value` (quoted or bare); `indent` reads a nested key like the fees block
-function fmValue(fm: string, key: string, indent = ""): string | undefined {
-  const m = fm.match(new RegExp(`^${indent}${key}: (.*)$`, "m"));
-  if (!m) return undefined;
-  const v = m[1].trim();
-  return v.startsWith('"') ? JSON.parse(v) : v;
-}
-
-function feesBlock(fm: string): string {
-  return fm.match(/^fees:\n((?: {2}.*\n?)+)/m)?.[1] ?? "";
-}
-
-const files = readdirSync(GATEWAYS_DIR).filter((f) => f.endsWith(".md"));
-
-function input(file: string, locale: Locale): GatewaySeoInput {
-  const fm = frontmatter(join(GATEWAYS_DIR, file));
-  const ms = locale === "ms" ? frontmatter(join(GATEWAYS_MS_DIR, file)) : "";
-  const fees = feesBlock(fm);
-  const fee = (k: string) => fmValue(fees, k, " {2}") ?? "";
+function input({ id, data }: (typeof gateways)[number], locale: Locale): GatewaySeoInput {
+  const ms = locale === "ms" ? malay.get(id) : undefined;
   return {
-    brand: splitName(fmValue(fm, "name")!).base,
-    tagline: fmValue(ms, "tagline") ?? fmValue(fm, "tagline")!,
-    settlement: fmValue(ms, "settlement") ?? fmValue(fm, "settlement")!,
-    verified_date: fmValue(fm, "verified_date")!,
-    fees: { fpx: fee("fpx"), card: fee("card"), ewallet: fee("ewallet"), setup: fee("setup"), monthly: fee("monthly") },
-    others: files.length - 1,
+    brand: splitName(data.name).base,
+    tagline: ms?.tagline ?? data.tagline,
+    settlement: ms?.settlement ?? data.settlement,
+    verified_date: data.verified_date,
+    fees: data.fees,
+    others: gateways.length - 1,
   };
 }
 
@@ -63,9 +41,9 @@ describe("isPublished", () => {
 });
 
 describe.each(["en", "ms"] as const)("gateway detail SEO (%s)", (locale) => {
-  const rows = files.map((file) => {
-    const i = input(file, locale);
-    return { file, i, title: gatewaySeoTitle(i, locale), desc: gatewaySeoDescription(i, locale) };
+  const rows = gateways.map((gateway) => {
+    const i = input(gateway, locale);
+    return { file: gateway.id, i, title: gatewaySeoTitle(i, locale), desc: gatewaySeoDescription(i, locale) };
   });
 
   it("reads every gateway", () => {
@@ -94,12 +72,12 @@ describe.each(["en", "ms"] as const)("gateway detail SEO (%s)", (locale) => {
 
 describe("gateway detail SEO examples", () => {
   it("puts herepay's published fees in the title", () => {
-    const i = input("herepay.md", "en");
+    const i = input(bySlug.get("herepay")!, "en");
     expect(gatewaySeoTitle(i, "en")).toBe("Herepay fees 2026: FPX RM0.70, card RM0.70 + 1% | MPG");
-    expect(gatewaySeoTitle(input("herepay.md", "ms"), "ms")).toBe("Fee Herepay 2026: FPX RM0.70, kad RM0.70 + 1% | MPG");
+    expect(gatewaySeoTitle(input(bySlug.get("herepay")!, "ms"), "ms")).toBe("Fee Herepay 2026: FPX RM0.70, kad RM0.70 + 1% | MPG");
   });
 
   it("falls back to a fee-free title when nothing is published", () => {
-    expect(gatewaySeoTitle(input("2c2p.md", "en"), "en")).toBe("2C2P Malaysia fees, features and setup | MPG");
+    expect(gatewaySeoTitle(input(bySlug.get("2c2p")!, "en"), "en")).toBe("2C2P Malaysia fees, features and setup | MPG");
   });
 });

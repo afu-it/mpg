@@ -3,14 +3,16 @@ name: BOLD.Pay
 website: https://macrokiosk.com/boldpay-payment-gateway
 tagline: "Multichannel payments from MACROKIOSK, down to carrier billing"
 fees:
-  fpx: "Contact sales"
-  card: "Contact sales"
-  card_intl: "Contact sales"
-  ewallet: "Contact sales"
-  duitnowqr: "—"
-  bnpl: "Contact sales"
-  setup: "Contact sales"
-  monthly: "Contact sales"
+  - source: "https://macrokiosk.com/boldpay-payment-gateway"
+    checked: "2026-10-20"
+    fpx: "Contact sales"
+    card: "Contact sales"
+    card_intl: "Contact sales"
+    ewallet: "Contact sales"
+    duitnowqr: "—"
+    bnpl: "Contact sales"
+    setup: "Contact sales"
+    monthly: "Contact sales"
 settlement: "Contact sales"
 min_txn: "—"
 channels: [fpx, card, ewallet, bnpl]
@@ -31,8 +33,6 @@ plugins:
   - OpenCart
   - EasyStore
 popularity: 30
-verified_date: "2026-10-20"
-source: "https://macrokiosk.com/boldpay-payment-gateway"
 notes: "Re-verified 2026-10-20: page live, still no published rates; channels listed are cards, online banking, e-wallets, BNPL and direct carrier billing. MACROKIOSK Berhad (est. 2000, KL; GMO Payment Gateway invested in 2016 but the founders reacquired full ownership in 2020). No rates published anywhere; pricing is per Sales Order. BNPL via Atome. Payment requests can be sent over SMS, WhatsApp, Viber, LINE and RCS. Certified digitalisation partner under Geran Digital PMKS Madani (50% matching grant up to RM5,000). API access via the boldpass.com merchant portal (docs gated behind an enquiry form)."
 ---
 

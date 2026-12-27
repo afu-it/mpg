@@ -2,6 +2,7 @@ import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "zod";
 import { BNM_ROLES } from "./lib/bnm";
+import { mergeRateCards, rateCards, seenOn } from "./lib/rate-cards";
 
 const gateways = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/gateways" }),
@@ -14,16 +15,7 @@ const gateways = defineCollection({
     logo_round: z.boolean().optional(),
     website: z.string().url(),
     tagline: z.string(),
-    fees: z.object({
-      fpx: z.string(), // online banking
-      card: z.string(), // local credit/debit
-      card_intl: z.string().optional(), // international card
-      ewallet: z.string(), // GrabPay / TNG / Boost / ShopeePay
-      duitnowqr: z.string(),
-      bnpl: z.string().optional(), // buy-now-pay-later merchant rate
-      setup: z.string(), // one-time setup fee
-      monthly: z.string(), // monthly/annual platform fee
-    }),
+    fees: rateCards,
     settlement: z.string(), // e.g. "T+1"
     min_txn: z.string(),
     // "gateway" (default), "bank" (bank-run gateway), "ewallet" (e-wallet merchant
@@ -60,12 +52,10 @@ const gateways = defineCollection({
           eligibility: z.string().optional(),
           rows: z.array(z.object({ label: z.string(), value: z.string() })),
           settlement: z.string().optional(),
-          source: z.string().url().optional(), // defaults to the gateway source
+          ...seenOn,
         }),
       )
       .optional(),
-    verified_date: z.string(),
-    source: z.string().url(),
     notes: z.string().optional(),
     // Bank Negara Malaysia regulatee lists (src/lib/bnm.ts). Set ONLY when an
     // official source ties this brand to the BNM-listed company (its own site,
@@ -102,7 +92,7 @@ const gateways = defineCollection({
         checked: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
       })
       .optional(),
-  }),
+  }).transform(({ fees, ...gateway }, ctx) => ({ ...gateway, ...mergeRateCards(fees, ctx) })),
 });
 
 // Blog posts (spec 15): editorial layer over the same gateway data. Fee claims

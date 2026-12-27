@@ -3,13 +3,15 @@ name: Ampersand Pay
 website: https://ampersandpay.com
 tagline: "KL acquirer for retail, e-commerce and unattended payments"
 fees:
-  fpx: "Contact sales"
-  card: "Contact sales"
-  card_intl: "Contact sales"
-  ewallet: "Contact sales"
-  duitnowqr: "Contact sales"
-  setup: "Contact sales"
-  monthly: "Contact sales"
+  - source: "https://ampersandpay.com/solutions/mc/"
+    checked: "2026-10-20"
+    fpx: "Contact sales"
+    card: "Contact sales"
+    card_intl: "Contact sales"
+    ewallet: "Contact sales"
+    duitnowqr: "Contact sales"
+    setup: "Contact sales"
+    monthly: "Contact sales"
 settlement: "T+1 or T+2"
 min_txn: "—"
 channels: [fpx, card, ewallet, duitnowqr]
@@ -33,8 +35,6 @@ features:
   api: true
   recurring: true
 popularity: 38
-verified_date: "2026-10-20"
-source: "https://ampersandpay.com/solutions/mc/"
 bnm:
   roles: [merchant-acquirer]
   entity: "Ampersand Pay Sdn Bhd"

@@ -22,7 +22,7 @@ openrouter.ai/models. Static Astro site on Cloudflare Pages.
 - Deploy: push `master` → GitHub Actions → `wrangler pages deploy dist`
 
 ## Hard rules
-- **Fees are sourced.** Every gateway carries `source` + `verified_date`. Never fabricate a fee — use `"Contact sales"` (negotiated/unpublished) or `"—"` (not offered).
+- **Fees are sourced.** Every fee sits on a rate card with its `source` page and the day it was `checked`; the schema rejects one without them. Never fabricate a fee — use `"Contact sales"` (negotiated/unpublished) or `"—"` (not offered).
 - **Content pages stay static.** Auth is client-side via `@clerk/clerk-js` (CDN hotload), NOT `@clerk/astro`.
 - **Secrets live in `.env`** (gitignored). Never commit keys. Local dev uses Clerk `pk_test`; production `pk_live` comes from the GitHub secret. No Clerk `sk_*` is used anywhere (auth is client-side only). Security posture: `.safe-code/context/security.md`.
 - **Add a gateway = one `.md`** in `src/content/gateways/` (Zod-validated). No code change needed.

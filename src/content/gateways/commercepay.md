@@ -4,14 +4,16 @@ website: https://www.commercepay.asia
 tagline: "BNM-licensed acquirer with no setup or monthly fees"
 logo: /logos/commercepay.svg
 fees:
-  fpx: "Contact sales"
-  card: "Contact sales"
-  card_intl: "Contact sales"
-  ewallet: "Contact sales"
-  duitnowqr: "Contact sales"
-  bnpl: "From 3.5% (0% IPP)"
-  setup: "RM0"
-  monthly: "RM0"
+  - source: "https://www.commercepay.asia/faq"
+    checked: "2026-10-20"
+    fpx: "Contact sales"
+    card: "Contact sales"
+    card_intl: "Contact sales"
+    ewallet: "Contact sales"
+    duitnowqr: "Contact sales"
+    bnpl: "From 3.5% (0% IPP)"
+    setup: "RM0"
+    monthly: "RM0"
 settlement: "T+1 to T+2 (1-2 business days)"
 min_txn: "—"
 category: gateway
@@ -50,8 +52,7 @@ plans:
       - { label: "36 months", value: "9.70% MDR" }
     settlement: "T+1 (full amount, any tenure)"
     source: "https://www.commercepay.asia/credit-card-ipp"
-verified_date: "2026-10-20"
-source: "https://www.commercepay.asia/faq"
+    checked: "2026-10-20"
 bnm:
   roles: [merchant-acquirer]
   entity: "Commerce DotAsia Payments Sdn Bhd"

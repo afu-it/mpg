@@ -5,12 +5,14 @@ dev_docs: https://app.lekirpay.com/doc/payment/normal
 logo: /logos/lekirpay.png
 tagline: "SME payment platform with FPX from RM0.80 per transaction"
 fees:
-  fpx: "RM0.80 + RM0.10"
-  card: "2.7%"
-  ewallet: "—"
-  duitnowqr: "—"
-  setup: "RM0"
-  monthly: "RM0"
+  - source: "https://lekirpay.com"
+    checked: "2026-07-17"
+    fpx: "RM0.80 + RM0.10"
+    card: "2.7%"
+    ewallet: "—"
+    duitnowqr: "—"
+    setup: "RM0"
+    monthly: "RM0"
 settlement: "T+0 (FPX same-day; cards bi-weekly)"
 min_txn: "—"
 channels: [fpx, card]
@@ -27,14 +29,14 @@ plans:
     rows:
       - { label: "FPX", value: "RM0.80 per transaction + RM0.10 settlement fee" }
     source: "https://lekirpay.com"
+    checked: "2026-07-17"
   - name: "Enterprise"
     eligibility: "RM299 sign-up + RM199/year"
     rows:
       - { label: "FPX", value: "RM0.80 per transaction + RM0.10 settlement fee" }
       - { label: "Cards", value: "2.7%" }
     source: "https://lekirpay.com"
-verified_date: "2026-07-17"
-source: "https://lekirpay.com"
+    checked: "2026-07-17"
 notes: "Re-verified 2026-07-17: same-day FPX settlement (T+0) published; card acceptance (2.7%, bi-weekly settlement) requires the Enterprises plan (RM299 sign-up + RM199/yr). Cyberjaya company (1381659-X) styling itself a commoditised payment platform for SMEs. Published: FPX RM0.80 per transaction plus RM0.10 settlement fee (effectively RM0.90 all-in, among the cheapest published FPX rates), cards 2.7%; Start Up plan free, Enterprise RM299 sign-up + RM199/year. Payment forms and QR, recurring billing supported, DuitNow Online Banking marked coming soon. API docs and live merchant portal (app.lekirpay.com); GiveWP donation plugin on WordPress.org. Settlement timing not published."
 instant_settlement:
   detail: "Same-day (T+0) payout advertised for FPX; cards settle every two weeks."

@@ -30,6 +30,7 @@
     "oxlint": "1.99.0",
     "playwright-core": "1.66.1",
     "typescript": "^6.0.3",
-    "vitest": "^4.1.9"
+    "vitest": "^4.1.9",
+    "yaml": "2.9.0"
   }
 }

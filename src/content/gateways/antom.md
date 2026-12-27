@@ -3,13 +3,15 @@ name: Antom
 website: https://www.antom.com/my
 tagline: "Ant International's global acquiring platform, with Malaysian rails"
 fees:
-  fpx: "Contact sales"
-  card: "Contact sales"
-  card_intl: "Contact sales"
-  ewallet: "Contact sales"
-  duitnowqr: "—"
-  setup: "Contact sales"
-  monthly: "Contact sales"
+  - source: "https://www.antom.com/my/"
+    checked: "2026-10-20"
+    fpx: "Contact sales"
+    card: "Contact sales"
+    card_intl: "Contact sales"
+    ewallet: "Contact sales"
+    duitnowqr: "—"
+    setup: "Contact sales"
+    monthly: "Contact sales"
 settlement: "T+4 (negotiable)"
 min_txn: "—"
 channels: [fpx, card, ewallet]
@@ -31,8 +33,6 @@ plugins:
   - WooCommerce
 dev_docs: "https://docs.antom.com/"
 popularity: 40
-verified_date: "2026-10-20"
-source: "https://www.antom.com/my/"
 notes: "Ant International's merchant payments brand (2C2P is a sister brand under the same group). No Malaysian rate card is published anywhere; all fees are quoted. Default settlement T+4 working days (W+4/M+4 cycles supported, shorter negotiable). FPX per-transaction limits RM1 to RM30,000, real-time debit, partial refunds within 180 days (docs, 2026-10-20). Alipay+ reaches ~2 billion wallet users (Alipay, GCash, Kakao Pay, PayPay and more). Official Antom MCP server open-sourced at github.com/ant-intl/global-antom-mcp. KL Global Development Centre opened at TRX in July 2026."
 ---
 

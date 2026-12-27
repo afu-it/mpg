@@ -7,14 +7,16 @@ category: platform
 built_on: bayarcash
 logo: /logos/bcl.svg
 fees:
-  fpx: "RM1.00"
-  card: "1.50%"
-  card_intl: "3.50%"
-  ewallet: "1.50%"
-  duitnowqr: "1.60%"
-  bnpl: "1.50%"
-  setup: "RM0"
-  monthly: "RM0"
+  - source: "https://main.bcl.my/pricing/"
+    checked: "2026-10-20"
+    fpx: "RM1.00"
+    card: "1.50%"
+    card_intl: "3.50%"
+    ewallet: "1.50%"
+    duitnowqr: "1.60%"
+    bnpl: "1.50%"
+    setup: "RM0"
+    monthly: "RM0"
 settlement: "T+2"
 min_txn: "—"
 channels: [fpx, card, ewallet, duitnowqr, bnpl]
@@ -45,6 +47,7 @@ plans:
       - { label: "Add-ons", value: "Paid separately" }
     settlement: "T+2"
     source: "https://main.bcl.my/pricing/"
+    checked: "2026-10-20"
   - name: "Package Niaga"
     eligibility: "RM888/year"
     rows:
@@ -53,6 +56,7 @@ plans:
       - { label: "Free .com domain", value: "Included" }
     settlement: "T+2"
     source: "https://main.bcl.my/pricing/"
+    checked: "2026-10-20"
   - name: "Package Niaga Pro"
     eligibility: "RM1,888/year"
     rows:
@@ -61,8 +65,7 @@ plans:
       - { label: "Priority support", value: "Included" }
     settlement: "T+2"
     source: "https://main.bcl.my/pricing/"
-verified_date: "2026-10-20"
-source: "https://main.bcl.my/pricing/"
+    checked: "2026-10-20"
 notes: "BCL now publishes a full per-method rate card (pricing page, 2026-10-20), all settled T+2 working days by Bayarcash, with no payout on Saturday or Sunday. FPX B2C RM1.00 (RM0.70 on Package Niaga Pro), FPX B2B RM2.00, FPX Line of Credit RM1.00 + 1.00%. Direct Debit RM1.00 per enrolment, maintenance or termination and RM1.50 per deduction. Malaysian credit card 1.50%, overseas credit card 3.50%, MyDebit 1.00%. DuitNow QR and cross-border QR 1.60%. TNG, GrabPay, Boost and ShopeePay 1.50% each. Boost PayFlex, PayLater by Grab and SPayLater 1.50% each. FPX and DuitNow QR are ready as standard; cards, e-wallets and BNPL need a separate application. Packages are billed yearly (Niaga RM888, Niaga Pro RM1,888); the early-bird label is gone. No setup or monthly fee; fees apply only to successful payments. No-code platform built on top of Bayarcash."
 ---
 
