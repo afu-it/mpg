@@ -60,8 +60,7 @@
 ```bash
 npm install
 npm run dev        # dev server
-npm test           # vitest (fee parsing, ranking, content rules)
-npx astro check    # types + content schema
+npm run check      # lint, tests, types + content schema
 npm run build      # static build (EN + BM pages)
 npm run preview    # preview the built site
 ```

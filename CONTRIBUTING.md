@@ -22,7 +22,7 @@ PRs that add unsourced numbers will not be merged, no matter how plausible.
 
 1. **Fork** this repo and create a branch.
 2. Make your change (see recipes below).
-3. Run the checks: `npm test` and `npx astro check` must both pass.
+3. Run `npm run check` (lint, tests, types). It must pass.
 4. Open a **pull request** describing what changed and linking the official
    source for any data change.
 

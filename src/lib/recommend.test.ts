@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { recommend, recommendOrClosest, type Needs } from "./recommend";
+import { recommend, recommendOrClosest } from "./recommend";
 import type { ApiGateway } from "./api";
 
 // minimal ApiGateway fixture factory (only fields recommend() reads)

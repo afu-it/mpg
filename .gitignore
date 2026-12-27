@@ -18,6 +18,9 @@ Thumbs.db
 # cloudflare
 .wrangler/
 
+# codegraph index
+.codegraph/
+
 # safe-code local-only issue tracker
 /.safe-code/context/current-issues.md
 

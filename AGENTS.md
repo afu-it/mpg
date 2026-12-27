@@ -18,7 +18,7 @@ openrouter.ai/models. Static Astro site on Cloudflare Pages.
 ## Commands
 - Dev: `CHOKIDAR_USEPOLLING=true npm run dev -- --port 4321` (polling required on the NTFS mount). `astro dev` daemonizes — manage with `astro dev stop` / `status` / `logs`; kill stray daemons with `pkill -f "astro dev"`.
 - Build: `npm run build` · Preview: `npm run preview`
-- Test: `npm test` (Vitest — fee parsing) · Type/content check: `npx astro check`
+- Check (run it often): `npm run check` = lint (`oxlint`) + tests (`vitest`) + types and content schema (`astro check`)
 - Deploy: push `master` → GitHub Actions → `wrangler pages deploy dist`
 
 ## Hard rules

@@ -84,7 +84,7 @@ const W = {
     noMonthly: "no monthly fee",
     setup: (v: string) => `setup fee ${v}`,
     monthly: (v: string) => `platform fee ${v}`,
-    settle: (s: string) => (/^T\+/.test(s) ? `${s} settlement` : `settlement ${s}`),
+    settle: (s: string) => (s.startsWith("T+") ? `${s} settlement` : `settlement ${s}`),
     titleFees: (b: string, y: string, list: string) => `${b} fees ${y}: ${list}`,
     titleFallback: [
       (b: string) => `${withMy(b)} fees, features and setup | MPG`,

@@ -10,7 +10,10 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "check": "npm run lint && npm test && npm run types",
+    "lint": "oxlint --deny-warnings",
     "test": "vitest run",
+    "types": "astro check --minimumSeverity warning",
     "astro": "astro"
   },
   "dependencies": {
@@ -24,6 +27,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",
+    "oxlint": "1.99.0",
     "typescript": "^6.0.3",
     "vitest": "^4.1.9"
   }
