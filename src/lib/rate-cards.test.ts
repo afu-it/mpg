@@ -44,6 +44,10 @@ describe("rate cards", () => {
     expect(read(rates, { verified_date: "2026-11-22", source: pricing.source }).success).toBe(false);
   });
 
+  it("refuse a fee with a part that the cost would leave out", () => {
+    expect(faults([{ ...pricing, ...rates, fpx: "RM1.20 + 90 sen", monthly: "RM50 per user" }])).toEqual(["fees.0.fpx", "fees.0.monthly"]);
+  });
+
   it("refuse a missing fee, a misspelt one, and one given twice", () => {
     const { card, ...withoutCard } = rates;
     expect(faults([{ ...pricing, ...withoutCard }])).toEqual(["fees.card"]);

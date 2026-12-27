@@ -2,56 +2,90 @@ export interface FeeShape {
   pct: number;
   fixed: number;
   floor: number;
+  cap: number;
   known: boolean;
   indicative: boolean;
 }
 
-const UNKNOWN: FeeShape = { pct: 0, fixed: 0, floor: 0, known: false, indicative: false };
+const UNKNOWN: FeeShape = { pct: 0, fixed: 0, floor: 0, cap: Infinity, known: false, indicative: false };
 
 export const REF_TICKET = 100;
 
 export const CHANNEL_WEIGHTS = { fpx: 0.5, card: 0.3, ewallet: 0.2 } as const;
 
+const UNPUBLISHED = /^(?:—|Contact sales|Interchange\+\+)?$/i;
+
+const NUMBER = String.raw`\d+(?:,\d{3})*(?:\.\d+)?`;
+const RATE = String.raw`${NUMBER}\s*%(?:\s*[-–—]\s*${NUMBER}\s*%)?`;
+const SUM = String.raw`(?:${RATE}|(?:RM|USD)\s*${NUMBER})(?:\s*\+\s*(?:${RATE}|(?:RM|USD)\s*${NUMBER}))*`;
+const CASE = String.raw`(?:\s+(?:credit|debit)\b|\s*\((?:B2[BC]|[^()\d])+\))`;
+
+const FEE_PER_SALE = new RegExp(
+  [
+    String.raw`^(?:from\s+)?(?<sum>${SUM})`,
+    String.raw`(?:\s*(?:/|or)\s*RM\s*(?<orAtLeast>${NUMBER}))?`,
+    String.raw`(?:\s*\(min RM\s*(?<min>${NUMBER})\))?`,
+    String.raw`(?:\s*\(max RM\s*(?<max>${NUMBER})\))?`,
+    String.raw`${CASE}*(?:\s*\(${NUMBER}%\s[^()%]+\))?`,
+    String.raw`(?:\s*[/,]\s*${SUM}${CASE}+)*$`,
+  ].join(""),
+  "i",
+);
+
+const NOTE = String.raw`\s*\((?:RM\s*${NUMBER} waived|normally RM\s*${NUMBER}|waived if GTV > RM\s*${NUMBER}|(?:1st year|year \d|[^()\d])+)\)`;
+
+const FIXED_FEE = new RegExp(
+  [
+    String.raw`^(?:from\s+)?(?:Free|RM\s*(?<charge>${NUMBER}))(?:/month|(?<yearly>/(?:year|yr)))?(?:\s+promo)?`,
+    String.raw`(?<waived>\s*\(waived(?: during promo)?\))?(?:${NOTE})*`,
+    String.raw`(?:\s*[;–-]\s*(?:up to\s+)?RM\s*${NUMBER}(?:/year)?(?:${NOTE})*)*$`,
+  ].join(""),
+  "i",
+);
+
+const amount = (text: string) => Number(text.replaceAll(",", ""));
+const total = (amounts: number[]) => amounts.reduce((sum, each) => sum + each, 0);
+
+function middleRate(rate: string): number {
+  const ends = rate.split(/[-–—]/).map((end) => amount(end.replace("%", "")));
+  return total(ends) / ends.length;
+}
+
 export function parseFeeShape(value: string): FeeShape {
-  if (!value) return { ...UNKNOWN };
-  let s = value.trim();
-  if (!s) return { ...UNKNOWN };
+  const text = value.replace("*", "").trim();
+  if (UNPUBLISHED.test(text)) return UNKNOWN;
 
-  const indicative = /\*/.test(s);
-  s = s.replace(/\*/g, " ").trim();
+  const fee = FEE_PER_SALE.exec(text)?.groups;
+  const parts = fee?.sum.split("+").map((part) => part.trim()) ?? [];
+  const rates = parts.filter((part) => part.endsWith("%"));
+  const floor = fee?.orAtLeast ?? fee?.min;
+  if (!fee || (!rates.length && (floor ?? fee.max))) throw new Error(`cannot work out a cost from all of "${value}"`);
+  if (parts.some((part) => /^USD/i.test(part))) return UNKNOWN;
 
-  if (/contact|quote|n\/a/i.test(s) || s === "—" || s === "-") return { ...UNKNOWN };
+  return {
+    pct: total(rates.map(middleRate)),
+    fixed: total(parts.filter((part) => !rates.includes(part)).map((part) => amount(part.replace(/^RM/i, "")))),
+    floor: amount(floor ?? "0"),
+    cap: fee.max ? amount(fee.max) : Infinity,
+    known: true,
+    indicative: value.includes("*"),
+  };
+}
 
-  let pct = 0;
-  const range = s.match(/([\d.]+)\s*%\s*[-–—]\s*([\d.]+)\s*%/);
-  if (range) {
-    pct = (parseFloat(range[1]) + parseFloat(range[2])) / 2;
-  } else {
-    const pctMatch = s.match(/([\d.]+)\s*%/);
-    if (pctMatch) pct = parseFloat(pctMatch[1]);
-  }
+export function fixedCost(value: string): number {
+  const text = value.replace("*", "").trim();
+  if (UNPUBLISHED.test(text)) return Infinity;
 
-  let fixed = 0;
-  let floor = 0;
-
-  if (pct > 0) {
-    const additive = s.match(/\+\s*RM\s*([\d.]+)/i) || s.match(/RM\s*([\d.]+)\s*\+/i);
-    const floorMatch = s.match(/(?:\/|\bor\b|\bmin\b)\s*RM\s*([\d.]+)/i);
-    if (additive) fixed = parseFloat(additive[1]);
-    else if (floorMatch) floor = parseFloat(floorMatch[1]);
-  } else {
-    const rm = s.match(/RM\s*([\d.]+)/i);
-    if (!rm) return { ...UNKNOWN };
-    fixed = parseFloat(rm[1]);
-  }
-
-  return { pct, fixed, floor, known: true, indicative };
+  const fee = FIXED_FEE.exec(text)?.groups;
+  if (!fee) throw new Error(`cannot work out a cost from all of "${value}"`);
+  if (fee.waived) return 0;
+  return amount(fee.charge ?? "0") / (fee.yearly ? 12 : 1);
 }
 
 export function effectiveCost(shape: FeeShape, ticket: number): number {
   if (!shape.known) return Infinity;
   const pctCost = (ticket * shape.pct) / 100;
-  return Math.max(pctCost, shape.floor) + shape.fixed;
+  return Math.min(Math.max(pctCost, shape.floor), shape.cap) + shape.fixed;
 }
 
 export function effectiveCostAt(value: string, ticket: number): number {

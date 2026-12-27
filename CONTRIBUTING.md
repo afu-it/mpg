@@ -44,6 +44,9 @@ fees:
     ewallet: "1.5%"
 ```
 
+If the check says it "cannot work out a cost from all of" a fee, do not shorten the
+fee. Teach `src/lib/fees.ts` the new part, with a test.
+
 Add the change to `FEE_CHANGES` in `src/lib/fee-changes.ts`, dated like `checked`.
 Always add a new entry; never edit an old one.
 Then run `npm run check`. It fails on a change you did not log, and on every

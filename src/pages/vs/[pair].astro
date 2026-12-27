@@ -5,7 +5,7 @@ import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import Logo from "../../components/Logo.astro";
 import FeeCell from "../../components/FeeCell.astro";
-import { parseFeeShape, effectiveCost } from "../../lib/fees";
+import { effectiveCostAt, fixedCost, REF_TICKET } from "../../lib/fees";
 import { toApiGateway, type GatewayEntryLike } from "../../lib/api";
 import { vsPairs, buildVsPage } from "../../lib/seo-pages";
 import { breadcrumbLd } from "../../lib/jsonld";
@@ -38,9 +38,8 @@ function rowCost(key: string, v: string): number {
     const m = String(v).match(/RM(\d+(?:\.\d+)?)/);
     return m ? parseFloat(m[1]) : Infinity;
   }
-  const shape = parseFeeShape(String(v));
-  if (shape.indicative) return Infinity;
-  return effectiveCost(shape, 100);
+  if (v.includes("*")) return Infinity;
+  return key === "setup" ? fixedCost(v) : effectiveCostAt(v, REF_TICKET);
 }
 function winnerOf(r: { key: string; a: string; b: string }): "a" | "b" | null {
   if (!LOWER_BETTER.has(r.key)) return null;

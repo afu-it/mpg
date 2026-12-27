@@ -15,6 +15,7 @@ A static Astro site at malaysiapg.com.my that compares the fees of Malaysian pay
 | Mistake | What stops it |
 | --- | --- |
 | A fee without the page it came from and the day it was checked | The schema, `src/lib/rate-cards.ts` |
+| A part of a fee, such as a second charge or a maximum, that the cost leaves out | `src/lib/fees.ts` refuses the fee, in the schema and so in the build, and `src/lib/fee-parts.test.ts` |
 | An old fee left in a sentence, a guide or the Malay page | `src/lib/prose-figures.test.ts` |
 | A changed fee that the change log does not mention | `src/lib/fee-log.test.ts` |
 | The number of gateways typed by hand | `src/lib/typed-counts.test.ts` |

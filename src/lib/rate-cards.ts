@@ -1,14 +1,27 @@
 import { z } from "zod";
+import { fixedCost, parseFeeShape } from "./fees";
+
+const feeReadBy = (read: (fee: string) => unknown) =>
+  z.string().superRefine((fee, ctx) => {
+    try {
+      read(fee);
+    } catch (error) {
+      ctx.addIssue({ code: "custom", message: (error as Error).message });
+    }
+  });
+
+const perSale = feeReadBy(parseFeeShape);
+const fixed = feeReadBy(fixedCost);
 
 const publishedRates = z.strictObject({
-  fpx: z.string(),
-  card: z.string(),
-  card_intl: z.string().optional(),
-  ewallet: z.string(),
-  duitnowqr: z.string(),
-  bnpl: z.string().optional(),
-  setup: z.string(),
-  monthly: z.string(),
+  fpx: perSale,
+  card: perSale,
+  card_intl: perSale.optional(),
+  ewallet: perSale,
+  duitnowqr: perSale,
+  bnpl: perSale.optional(),
+  setup: fixed,
+  monthly: fixed,
 });
 
 export const seenOn = { source: z.url(), checked: z.iso.date() };

@@ -1,4 +1,4 @@
-import { effectiveCostAt, gatewayCost, parseFeeShape } from "../lib/fees";
+import { effectiveCostAt, fixedCost, gatewayCost, parseFeeShape } from "../lib/fees";
 import { splitName } from "../lib/name";
 import { FPX_BANKS } from "../lib/fpx-banks";
 import { accessInfo } from "../lib/access";
@@ -217,6 +217,7 @@ if (dataEl && root) {
 
   const categoryLabel = (g: GW) => T.cat[g.category] ?? T.cat.gateway;
   const accessLabel = (g: GW) => accessInfo(g.category, pageLocale()).short;
+  const costOf = (key: string, v: string) => (TICKET_FEES.has(key) ? effectiveCostAt(v, 100) : fixedCost(v));
   const feeText = (v: string) => (v === "Contact sales" ? T.contactSales : v);
 
   const ROWS: Row[] = [
@@ -400,7 +401,7 @@ if (dataEl && root) {
 
       let bestVal = Infinity;
       if (row.kind === "fee") {
-        const nums = gws.map((g) => effectiveCostAt(g.fees[row.key] ?? "—", 100)).filter((n) => Number.isFinite(n));
+        const nums = gws.map((g) => costOf(row.key, g.fees[row.key] ?? "—")).filter((n) => Number.isFinite(n));
         if (nums.length >= 2 && !(nums.length === gws.length && nums.every((n) => n === nums[0]))) bestVal = Math.min(...nums);
       }
 
@@ -408,15 +409,14 @@ if (dataEl && root) {
         const td = el("td", "border-l border-line px-3 py-2 text-center");
         if (row.kind === "fee") {
           const v = g.fees[row.key] ?? "—";
-          const shape = parseFeeShape(v);
-          if (TICKET_FEES.has(row.key) && shape.known && shape.pct > 0) {
+          if (TICKET_FEES.has(row.key) && parseFeeShape(v).pct > 0) {
             td.appendChild(el("div", "", feeText(v)));
             td.appendChild(el("div", "text-[11px] text-muted", `≈ RM${effectiveCostAt(v, 100).toFixed(2)}`));
           } else {
             td.textContent = feeText(v);
           }
           if (muted(v)) td.classList.add("text-muted");
-          if (Number.isFinite(bestVal) && effectiveCostAt(v, 100) === bestVal) {
+          if (Number.isFinite(bestVal) && costOf(row.key, v) === bestVal) {
             td.classList.add("font-semibold", "text-accent");
             td.title = T.lowest;
           }
