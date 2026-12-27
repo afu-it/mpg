@@ -44,8 +44,9 @@ fees:
     ewallet: "1.5%"
 ```
 
-Then run `npm run check`. It lists every sentence, English and Malay, that still has
-the old number. Mention the change in your PR description.
+Add the change to `FEE_CHANGES` in `src/lib/fee-changes.ts`, dated like `checked`.
+Then run `npm run check`. It fails on a change you did not log, and on every
+sentence, English or Malay, that still has the old number. Mention the change in your PR description.
 
 ### Add a missing Malaysian gateway
 
