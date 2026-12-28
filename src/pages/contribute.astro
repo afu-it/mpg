@@ -1,7 +1,4 @@
 ---
-// Open-for-contribution page (spec 11, reworked by spec 19): the repo is now
-// PUBLIC, so the primary path is fork + PR on GitHub. The Clerk-gated
-// application form stays as a fallback for people without GitHub.
 export const prerender = true;
 
 import Base from "../layouts/Base.astro";
@@ -181,7 +178,6 @@ const steps = T.steps.map((s, i) => ({ n: String(i + 1), ...s }));
     <section class="mt-8">
       <h2 class="mb-3 text-xs font-medium uppercase tracking-widest text-muted">{T.noGithub}</h2>
 
-      <!-- signed out: sign-up gate -->
       <div id="apply-gate" class="rounded-md border border-line bg-panel p-5 text-center">
         <p class="text-sm text-muted">
           {T.gate}
@@ -195,7 +191,6 @@ const steps = T.steps.map((s, i) => ({ n: String(i + 1), ...s }));
         </button>
       </div>
 
-      <!-- signed in: application form -> prefilled email -->
       <form id="apply-form" hidden class="space-y-4 rounded-md border border-line bg-panel p-5">
         <p class="text-sm text-muted">
           {T.sendingAs} <span id="apply-email" class="text-fg"></span>. {T.opensMail}

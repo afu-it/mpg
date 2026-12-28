@@ -1,25 +1,23 @@
-// Fee-change log (spec 12 item 4): human-curated, sourced observations from
-// fee audits. APPEND a new entry whenever an audit finds a provider changed,
-// published or de-published an official figure; never edit history. Every
-// entry must reflect a fact verified against the provider's official pages on
-// the observed date (the gateway file carries the source URL). No guesses.
-
 export type ChangeKind = "increase" | "decrease" | "published" | "unpublished" | "correction" | "listing";
 
 export interface FeeChange {
-  /** date our audit verified the change on official pages (YYYY-MM-DD) */
   observed: string;
-  /** gateway slug (matches /gateway/<slug>) or null for directory-level news */
   slug: string | null;
   name: string;
   kind: ChangeKind;
-  /** one-sentence, data-true description; no em-dashes */
   what: string;
-  /** the same sentence in plain Bahasa Malaysia (shown on /ms/ pages); no em-dashes */
   whatMs: string;
 }
 
 export const FEE_CHANGES: FeeChange[] = [
+  {
+    observed: "2026-12-28",
+    slug: "hitpay",
+    name: "HitPay",
+    kind: "unpublished",
+    what: "The Maybank QRPay rate (2.1%) is no longer listed on the official pricing page; all other rates are unchanged.",
+    whatMs: "Kadar Maybank QRPay (2.1%) tidak lagi disenaraikan di halaman harga rasmi; semua kadar lain tidak berubah.",
+  },
   {
     observed: "2026-11-22",
     slug: "hitpay",

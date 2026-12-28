@@ -6,14 +6,16 @@ logo_round: true
 tagline: "Zero-risk BNPL: the merchant is paid upfront in full"
 logo: /logos/moby.svg
 fees:
-  fpx: "RM2.00"
-  card: "0.99%"
-  card_intl: "3.5%"
-  ewallet: "1.5%"
-  duitnowqr: "0.8% + RM0.10"
-  bnpl: "1.5% - 6%"
-  setup: "Contact sales"
-  monthly: "RM149/month (SME, billed annually)"
+  - source: "https://moby.my/pricing/"
+    checked: "2026-10-20"
+    fpx: "RM2.00"
+    card: "0.99%"
+    card_intl: "3.5%"
+    ewallet: "1.5%"
+    duitnowqr: "0.8% + RM0.10"
+    bnpl: "1.5% - 6%"
+    setup: "Contact sales"
+    monthly: "RM149/month (SME, billed annually)"
 settlement: "Contact sales"
 min_txn: "—"
 category: bnpl
@@ -31,6 +33,7 @@ plans:
       - { label: "BNPL", value: "Up to 4 instalments" }
       - { label: "Moby Credits", value: "10,000/year" }
     source: "https://moby.my/pricing/"
+    checked: "2026-10-20"
   - name: "Enterprise"
     eligibility: "Multi-store and high volume"
     rows:
@@ -38,13 +41,13 @@ plans:
       - { label: "BNPL", value: "Up to 6 instalments" }
       - { label: "Moby Credits", value: "50,000/year" }
     source: "https://moby.my/pricing/"
+    checked: "2026-10-20"
   - name: "Custom"
     eligibility: "On request"
     rows:
       - { label: "Pricing", value: "Contact sales" }
     source: "https://moby.my/pricing/"
-verified_date: "2026-10-20"
-source: "https://moby.my/pricing/"
+    checked: "2026-10-20"
 notes: "Full rate card published at /pricing/ (re-verified 2026-10-20): FPX as published RM2.00 B2C / RM0.70 B2B (unusual direction but that is what the site states) plus 1.2% CCA; debit and credit cards 0.99%; foreign card 3.5%; e-wallets 1.5% (Grab, TnG, Boost, Shopee, Alipay, WeChat); DuitNow QR 0.8% + RM0.10/txn; BNPL 3% to 6% for 2, 3, 4 or 6 instalments and 1.5% for pay in full, plus processing fees; credit-card instalments 2.5% to 7.5% plus processing fees; cashback 1% acceptance fee per converted sale. Requires a plan subscription: SME RM149/month (RM1,788 billed annually, up to 4 BNPL instalments, 10,000 Moby Credits/year) or Enterprise RM199/month (RM2,388 billed annually, up to 6 instalments, 50,000 credits/year); both include one free POS terminal (extra RM50/month per device). Plan prices rose from RM99 / RM149 since the 2026-07-17 check. Merchants with RM1M+ revenue are directed to sales. MOBY offers both conventional and Shariah-compliant (Moby Islamic) BNPL."
 ---
 

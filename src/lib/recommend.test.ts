@@ -1,8 +1,7 @@
 import { describe, it, expect } from "vitest";
-import { recommend, recommendOrClosest, type Needs } from "./recommend";
+import { recommend, recommendOrClosest } from "./recommend";
 import type { ApiGateway } from "./api";
 
-// minimal ApiGateway fixture factory (only fields recommend() reads)
 function gw(p: Partial<ApiGateway> & { slug: string }): ApiGateway {
   return {
     slug: p.slug,
@@ -45,7 +44,7 @@ describe("recommend", () => {
     const slugs = r.map((m) => m.gateway.slug);
     expect(slugs).toContain("chip");
     expect(slugs).toContain("billplz");
-    expect(slugs).not.toContain("cimb"); // no fpx
+    expect(slugs).not.toContain("cimb");
     expect(slugs).not.toContain("atome");
   });
 
@@ -84,7 +83,6 @@ describe("recommendOrClosest", () => {
   });
 
   it("relaxes the access filter first when nothing matches", () => {
-    // bank + needs e-wallet channel → no bank has ewallet here, so access gets relaxed
     const out = recommendOrClosest(all, { access: "account", channels: ["fpx"] });
     expect(out.relaxed).toContain("access type");
     expect(out.matches.length).toBeGreaterThan(0);

@@ -1,5 +1,4 @@
-// Side-by-side gateway comparison. Fully client-side over embedded JSON.
-import { effectiveCostAt, gatewayCost, parseFeeShape } from "../lib/fees";
+import { effectiveCostAt, fixedCost, gatewayCost, parseFeeShape } from "../lib/fees";
 import { splitName } from "../lib/name";
 import { FPX_BANKS } from "../lib/fpx-banks";
 import { accessInfo } from "../lib/access";
@@ -136,7 +135,6 @@ interface GW {
   category: "gateway" | "bank" | "ewallet" | "bnpl" | "infrastructure" | "platform";
   website: string;
   settlement: string;
-  /** English settlement text, parsed for payout speed (display text may be BM) */
   settlementEn?: string;
   min_txn: string;
   channels: string[];
@@ -154,13 +152,11 @@ const dataEl = document.getElementById("gw-data");
 const root = document.getElementById("compare-root");
 if (dataEl && root) {
   const ALL: GW[] = JSON.parse(dataEl.textContent || "[]");
-  // method / plugin name -> official mark url (names without a mark stay as text)
   const BRAND: Record<string, { url: string; light: boolean }> = JSON.parse(document.getElementById("brand-icons")?.textContent || "{}");
   const byId = new Map(ALL.map((g) => [g.id, g]));
   const MAX = 7;
   let selected: string[] = [];
 
-  // ---- url state ----
   function readUrl() {
     const ids = new URLSearchParams(location.search).get("ids");
     selected = ids
@@ -174,7 +170,6 @@ if (dataEl && root) {
     history.replaceState({}, "", u);
   }
 
-  // ---- helpers ----
   function el(tag: string, className = "", text = ""): HTMLElement {
     const e = document.createElement(tag);
     if (className) e.className = className;
@@ -218,13 +213,11 @@ if (dataEl && root) {
     | { label: string; kind: "list"; get: (g: GW) => string[] }
   );
 
-  // per-transaction fee rows get a "≈ RMx.xx" cost annotation on a RM100 ticket
-  // (setup/monthly are one-off or recurring charges, so a ticket cost is meaningless)
   const TICKET_FEES = new Set(["fpx", "card", "card_intl", "ewallet", "duitnowqr", "bnpl"]);
 
   const categoryLabel = (g: GW) => T.cat[g.category] ?? T.cat.gateway;
   const accessLabel = (g: GW) => accessInfo(g.category, pageLocale()).short;
-  // "Contact sales" is a placeholder, so it reads in the page language
+  const costOf = (key: string, v: string) => (TICKET_FEES.has(key) ? effectiveCostAt(v, 100) : fixedCost(v));
   const feeText = (v: string) => (v === "Contact sales" ? T.contactSales : v);
 
   const ROWS: Row[] = [
@@ -276,7 +269,6 @@ if (dataEl && root) {
     return !v || v === "—" || v === "Contact sales";
   }
 
-  // comparable value of a row for one gateway; "show differences only" hides rows where all match
   function rowKey(row: Row, g: GW): string {
     if (row.kind === "fee") return g.fees[row.key] ?? "—";
     if (row.kind === "bool") return String(row.get(g));
@@ -284,7 +276,6 @@ if (dataEl && root) {
     return row.get(g);
   }
 
-  // payout speed in days from strings like "T+1 (next business day)"; NaN when unpublished
   function settleDays(s: string): number {
     const t = s.toLowerCase();
     if (/instant|same.?day|real.?time|t\s*\+?\s*0\b/.test(t)) return 0;
@@ -292,7 +283,6 @@ if (dataEl && root) {
     return m ? Number(m[1]) : NaN;
   }
 
-  // the lowest value wins; ties share the badge, and nobody wins when everyone is equal
   function winners(vals: number[]): boolean[] {
     const nums = vals.filter((n) => Number.isFinite(n));
     if (nums.length < 2) return vals.map(() => false);
@@ -310,7 +300,6 @@ if (dataEl && root) {
   });
   document.getElementById("compare-add")?.addEventListener("click", () => openPicker());
 
-  // ---- render ----
   function render() {
     root!.innerHTML = "";
     const gws = selected.map((id) => byId.get(id)!).filter(Boolean);
@@ -330,16 +319,12 @@ if (dataEl && root) {
       return;
     }
 
-    // columns keep a fixed width so a short shortlist stays compact instead of spreading across the page
     const table = el("table", "w-auto min-w-[560px] border-collapse text-sm");
 
-    // header
     const thead = el("thead");
     const htr = el("tr");
-    // corner cell sticks with the label column; narrower on phones (spec 14)
     htr.appendChild(el("th", "sticky left-0 z-10 w-28 border-b border-line bg-surface px-3 pb-4 text-left align-bottom text-xs font-normal text-muted sm:w-40", T.estHead));
     headRow = htr;
-    // header stays compact: name + blended cost; per-row winners are highlighted in the table itself
     const costs = gws.map((g) => gatewayCost(g.fees));
     const cheapest = winners(costs.map((c) => (c.rankable ? c.cost : NaN)));
     headCells = [];
@@ -361,9 +346,7 @@ if (dataEl && root) {
           costs[gi].rankable ? `RM${costs[gi].cost.toFixed(2)}` : T.onRequest,
         ),
       );
-      // fixed-height line so every column's price sits on the same baseline
       wrap.appendChild(el("p", "h-4 text-[10px] font-medium uppercase tracking-widest text-accent", cheapest[gi] ? T.cheapest : ""));
-      // remove control shows on hover/focus on desktop so seven ✕ marks don't clutter the header; always visible on touch
       const rm = el("button", "absolute -top-1 right-0 grid size-6 place-items-center rounded-full text-muted hover:bg-raised hover:text-white focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100", "✕");
       rm.setAttribute("aria-label", T.remove(splitName(g.name).base));
       rm.title = T.removeTitle;
@@ -377,7 +360,6 @@ if (dataEl && root) {
       htr.appendChild(th);
       headCells.push({ th, g, price: costs[gi].rankable ? `RM${costs[gi].cost.toFixed(2)}` : T.onRequest });
     });
-    // header-only add slot: body rows stop at the last provider, so no empty striped column
     if (gws.length < MAX) {
       const th = el("th", "w-32 px-3 pb-4 pt-2 align-top");
       const add = el("button", "mt-6 rounded-md border border-dashed border-line px-3 py-2 text-sm text-muted hover:border-accent hover:text-accent", T.add);
@@ -388,9 +370,7 @@ if (dataEl && root) {
     thead.appendChild(htr);
     table.appendChild(thead);
 
-    // body
     const tbody = el("tbody");
-    // shared expand state: toggling any list cell expands every provider column at once
     let listExpanded = false;
     const listDraws: Array<() => void> = [];
     const cols = gws.length;
@@ -404,11 +384,9 @@ if (dataEl && root) {
       if (row.group !== group) {
         group = row.group;
         i = 0;
-        // group headings are a filled band across the table so they read as section boxes, not rows
         const gtr = el("tr");
         const gth = el("th", "border-y border-line bg-raised px-3 py-2 text-left");
         (gth as HTMLTableCellElement).colSpan = cols + 1;
-        // label sticks to the left edge while the table scrolls sideways on phones
         gth.appendChild(el("span", "sticky left-3 text-xs font-semibold uppercase tracking-widest text-white", T.groups[group]));
         gtr.appendChild(gth);
         tbody.appendChild(gtr);
@@ -417,15 +395,13 @@ if (dataEl && root) {
       const tr = el("tr", i % 2 ? "" : "bg-panel");
       const label = el("th", "sticky left-0 z-10 max-w-28 whitespace-normal px-3 py-2 text-left font-normal text-muted sm:max-w-none " + (i % 2 ? "bg-surface" : "bg-panel"));
       label.textContent = row.label;
-      if (row.kind === "fee" && row.key === "duitnowqr") label.style.color = "#e61f65"; // DuitNow brand
-      if (row.kind === "fee" && row.key === "fpx") label.style.color = "#6f83cc"; // FPX navy (lightened for dark)
+      if (row.kind === "fee" && row.key === "duitnowqr") label.style.color = "#e61f65";
+      if (row.kind === "fee" && row.key === "fpx") label.style.color = "#6f83cc";
       tr.appendChild(label);
 
-      // precompute best (lowest) fee for fee rows
       let bestVal = Infinity;
       if (row.kind === "fee") {
-        const nums = gws.map((g) => effectiveCostAt(g.fees[row.key] ?? "—", 100)).filter((n) => Number.isFinite(n));
-        // a tie across every provider has no winner, so nothing is highlighted
+        const nums = gws.map((g) => costOf(row.key, g.fees[row.key] ?? "—")).filter((n) => Number.isFinite(n));
         if (nums.length >= 2 && !(nums.length === gws.length && nums.every((n) => n === nums[0]))) bestVal = Math.min(...nums);
       }
 
@@ -433,16 +409,14 @@ if (dataEl && root) {
         const td = el("td", "border-l border-line px-3 py-2 text-center");
         if (row.kind === "fee") {
           const v = g.fees[row.key] ?? "—";
-          const shape = parseFeeShape(v);
-          // %-based fees get a ringgit annotation so they compare against flat "RMx" rates
-          if (TICKET_FEES.has(row.key) && shape.known && shape.pct > 0) {
+          if (TICKET_FEES.has(row.key) && parseFeeShape(v).pct > 0) {
             td.appendChild(el("div", "", feeText(v)));
             td.appendChild(el("div", "text-[11px] text-muted", `≈ RM${effectiveCostAt(v, 100).toFixed(2)}`));
           } else {
             td.textContent = feeText(v);
           }
           if (muted(v)) td.classList.add("text-muted");
-          if (Number.isFinite(bestVal) && effectiveCostAt(v, 100) === bestVal) {
+          if (Number.isFinite(bestVal) && costOf(row.key, v) === bestVal) {
             td.classList.add("font-semibold", "text-accent");
             td.title = T.lowest;
           }
@@ -464,8 +438,6 @@ if (dataEl && root) {
             td.textContent = "—";
             td.classList.add("text-muted");
           } else {
-            // marks first (compact), text-only names after; products sharing one mark
-            // (Boost + Boost PayFlex) show it once, with every name in the tooltip
             const LIMIT = 8;
             const marks = new Map<string, string[]>();
             items.filter((m) => BRAND[m]).forEach((m) => marks.set(BRAND[m].url, [...(marks.get(BRAND[m].url) ?? []), m]));
@@ -475,13 +447,11 @@ if (dataEl && root) {
             ];
             const wrap = el("div", "mx-auto flex max-w-[10.5rem] flex-wrap items-center justify-center gap-1.5");
             const mark = (names: string[], url: string) => {
-              // marks sit bare on the row; dark marks get a white outline that follows their shape
               const light = BRAND[names[0]].light;
               const tile = el(
                 "span",
                 "group/mark relative inline-flex h-7 min-w-7 items-center justify-center rounded px-1 outline-none focus-visible:ring-1 focus-visible:ring-accent",
               );
-              // instant styled tooltip (native title is slow and plain); keyboard users get it on focus
               tile.tabIndex = 0;
               tile.appendChild(
                 el(
@@ -495,13 +465,10 @@ if (dataEl && root) {
               img.alt = names.join(", ");
               img.loading = "lazy";
               img.className = "h-5 w-auto object-contain";
-              // equal visual weight: wide wordmarks (FPX, WHMCS) shrink in height so their
-              // area matches a square 20px mark instead of stretching to 3-4x its width
               img.addEventListener("load", () => {
                 const ratio = img.naturalWidth / img.naturalHeight;
                 if (ratio > 1.2) img.style.height = `${Math.max(10, Math.min(20, Math.sqrt(560 / ratio)))}px`;
               }, { once: true });
-              // four hard (0-blur) offsets build a crisp, solid 1px outline that follows the mark's shape
               if (light) img.style.filter = "drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff)";
               tile.appendChild(img);
               return tile;
@@ -554,7 +521,6 @@ if (dataEl && root) {
     syncBar();
   }
 
-  // ---- slim sticky header: keeps the gateway names in view once the cards scroll away ----
   let headRow: HTMLElement | null = null;
   let headCells: Array<{ th: HTMLElement; g: GW; price: string }> = [];
   const siteHeader = document.querySelector<HTMLElement>("body > header, header.sticky");
@@ -603,7 +569,6 @@ if (dataEl && root) {
   addEventListener("resize", queueBar);
   root.addEventListener("scroll", queueBar, { passive: true });
 
-  // ---- picker modal ----
   function openPicker() {
     const overlay = el("div", "fixed inset-0 z-50 flex items-start justify-center bg-black/60 p-4 pt-20");
     const panel = el("div", "flex max-h-[80vh] w-full max-w-lg flex-col overflow-hidden rounded-lg border border-line bg-raised");
@@ -620,7 +585,6 @@ if (dataEl && root) {
     search.className = "m-3 mb-2 rounded-md border border-line bg-panel px-3 py-2 text-sm text-fg placeholder:text-muted focus:border-accent";
     panel.appendChild(search);
 
-    // filters: provider type, channels it must support, and a cheapest-first sort
     const TYPES: Array<[string, string]> = [
       ["all", T.types.all],
       ["gateway", T.types.gateway],
@@ -693,7 +657,6 @@ if (dataEl && root) {
           [...need].every((c) => g.channels.includes(c)),
       );
       if (cheapestFirst) {
-        // unranked providers (no comparable published rates) sink to the bottom
         const key = (g: GW) => {
           const c = gatewayCost(g.fees);
           return c.rankable ? c.cost : Infinity;
@@ -747,7 +710,6 @@ if (dataEl && root) {
     search.focus();
   }
 
-  // init
   readUrl();
   render();
   window.addEventListener("popstate", () => {

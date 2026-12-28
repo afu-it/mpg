@@ -1,6 +1,6 @@
 ---
 import { getCollection } from "astro:content";
-import { gatewayCost, effectiveCostAt, REF_TICKET } from "../lib/fees";
+import { gatewayCost, effectiveCostAt, fixedCost, REF_TICKET } from "../lib/fees";
 import { splitName, stripParens } from "../lib/name";
 import Logo from "./Logo.astro";
 import FeeCell from "./FeeCell.astro";
@@ -57,16 +57,11 @@ const T = tr(locale, {
   },
 });
 
-// Each gateway gets a blended effective cost (RM on a RM100 transaction) and a
-// `rankable` flag. Only gateways that publish official rates for a comparable
-// channel set are ranked by fee; the rest ("Pricing on request") sort below.
 const entries = (await getCollection("gateways")).map((g) => ({
   g,
   ...gatewayCost(g.data.fees, REF_TICKET),
 }));
 
-// Default order = cheapest published effective cost first; un-rankable gateways
-// drop below, ordered by editorial popularity then name.
 entries.sort((a, b) => {
   if (a.rankable !== b.rankable) return a.rankable ? -1 : 1;
   if (a.rankable && b.rankable && a.cost !== b.cost) return a.cost - b.cost;
@@ -75,13 +70,10 @@ entries.sort((a, b) => {
 });
 const total = entries.length;
 const rankedCount = entries.filter((e) => e.rankable).length;
-// index of the ranked → "Pricing on request" boundary; a divider row renders here
-// (table.ts repositions/hides it as filters and sorts change)
 const firstOnRequest = entries.findIndex((e) => !e.rankable);
 
 const rm = (n: number) => `RM${n.toFixed(2)}`;
 
-// header cells: label + whether sortable + sort type
 const feeCols = [
   { key: "fpx", label: "FPX" },
   { key: "card", label: T.card },
@@ -90,7 +82,7 @@ const feeCols = [
   { key: "bnpl", label: "BNPL" },
 ] as const;
 
-const COLS = 3 + feeCols.length + 2; // gateway + est fee + fixed fee + fee cols + settlement + recurring
+const COLS = 3 + feeCols.length + 2;
 
 const th =
   "whitespace-nowrap px-2.5 py-2 text-left align-bottom font-medium text-muted";
@@ -190,8 +182,6 @@ const td = "whitespace-nowrap px-2.5 py-2 align-middle";
                 class="flex items-center gap-2.5 font-medium text-fg hover:text-accent"
               >
                 <Logo slug={g.id} name={g.data.name} compact />
-                {/* name, then the note (if any), then badges that may wrap, so the
-                    sticky first column stays narrow instead of growing to the longest row */}
                 <span class="flex min-w-0 flex-col gap-1">
                 <span class="font-bold leading-tight">{splitName(g.data.name).base}</span>
                 <span class="flex flex-wrap items-center gap-1">
@@ -216,7 +206,6 @@ const td = "whitespace-nowrap px-2.5 py-2 align-middle";
                   </span>
                 )}
                 {g.data.bnm && (() => {
-                  // compact marker only: the row is already a link, so the BNM list link lives on the detail page
                   const b = bnmBadge(g.data.bnm, locale);
                   return (
                     <span
@@ -255,9 +244,8 @@ const td = "whitespace-nowrap px-2.5 py-2 align-middle";
                 <span class="text-muted" title={T.onRequestTitle}>{T.onRequest}</span>
               )}
             </td>
-            <td class="gw-minor min-w-[8rem] max-w-[13rem] px-2.5 py-2 align-middle" data-sort-value={String(effectiveCostAt(g.data.fees.monthly, REF_TICKET))}>
+            <td class="gw-minor min-w-[8rem] max-w-[13rem] px-2.5 py-2 align-middle" data-sort-value={String(fixedCost(g.data.fees.monthly))}>
               <FeeCell value={stripParens(g.data.fees.setup)} />
-              {/* the recurring fee goes on its own line so long notes wrap instead of widening the column */}
               {g.data.fees.monthly !== g.data.fees.setup && (
                 <span class="mt-0.5 block text-xs leading-snug text-muted">/ {stripParens(g.data.fees.monthly)}</span>
               )}
@@ -321,14 +309,10 @@ const td = "whitespace-nowrap px-2.5 py-2 align-middle";
   .gw-scroll::-webkit-scrollbar-corner {
     background: transparent;
   }
-  /* vertical dividers between columns (desktop table only; mobile cards reset below) */
   @media (min-width: 768px) {
     #gw-table td + td {
       border-left: 1px solid var(--color-line);
     }
-    /* zebra rows, counted over visible gateway rows only so filters and the
-       divider band don't break the pattern; tds carry it so the sticky name
-       cell stripes too */
     #gw-table tbody tr:nth-child(even of :not([hidden]):not([data-divider])) td {
       background-color: color-mix(in oklab, var(--color-line) 35%, var(--color-surface));
     }
@@ -336,7 +320,6 @@ const td = "whitespace-nowrap px-2.5 py-2 align-middle";
       background-color: color-mix(in oklab, var(--color-line) 60%, var(--color-surface));
     }
   }
-  /* sort direction arrow driven by aria-sort on the parent <th> */
   th[aria-sort="ascending"] .sort-arrow::after {
     content: "↑";
   }
@@ -344,9 +327,6 @@ const td = "whitespace-nowrap px-2.5 py-2 align-middle";
     content: "↓";
   }
 
-  /* Mobile card list (spec 14): the SAME table DOM renders as cards below md,
-     so table.ts search/sort/filter/divider logic keeps working untouched.
-     The sort dropdown replaces column-header sorting on mobile. */
   @media (max-width: 767px) {
     #gw-table {
       display: block;
@@ -364,7 +344,6 @@ const td = "whitespace-nowrap px-2.5 py-2 align-middle";
       padding: 0.75rem 0.875rem;
       border-bottom: 1px solid color-mix(in oklab, var(--color-line) 60%, transparent);
     }
-    /* full-width break between the name/fee header line and the chips */
     #gw-table tbody tr::after {
       content: "";
       order: 0;
@@ -375,7 +354,6 @@ const td = "whitespace-nowrap px-2.5 py-2 align-middle";
       padding: 0;
       white-space: normal;
     }
-    /* name cell: no sticky on cards */
     #gw-table tbody td:first-child {
       position: static;
       background: transparent;
@@ -383,14 +361,12 @@ const td = "whitespace-nowrap px-2.5 py-2 align-middle";
       flex: 1 1 auto;
       min-width: 0;
     }
-    /* est fee: card header right side */
     #gw-table tbody td:nth-child(2) {
       order: -1;
       flex: 0 0 auto;
       margin-left: auto;
       text-align: right;
     }
-    /* labelled fee chips flow inline under the header line */
     #gw-table tbody td[data-label] {
       order: 1;
       display: inline-flex;
@@ -408,11 +384,9 @@ const td = "whitespace-nowrap px-2.5 py-2 align-middle";
       text-transform: uppercase;
       letter-spacing: 0.03em;
     }
-    /* low-value columns and empty fee cells vanish on mobile */
     #gw-table tbody td.gw-minor {
       display: none;
     }
-    /* divider band spans the card width */
     #gw-table tbody tr[data-divider] {
       display: block;
       padding: 0;

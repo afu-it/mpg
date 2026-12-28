@@ -27,14 +27,12 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const locale = getLocale(Astro);
 const ms = await gatewayMs(entry.id, locale);
-// BM body when a translation with prose exists, otherwise the English body
 const { Content } = await render(ms && ms.body?.trim() ? ms : entry);
 const d = entry.data;
 const tagline = ms?.data.tagline ?? d.tagline;
 const settlement = ms?.data.settlement ?? d.settlement;
 const minTxn = ms?.data.min_txn ?? d.min_txn;
 const notes = ms?.data.notes ?? d.notes;
-// plans: BM overlay matched by position, field by field, English as fallback
 const plans = (d.plans ?? []).map((p, i) => {
   const o = ms?.data.plans?.[i];
   return {
@@ -220,30 +218,20 @@ const features = [
 ];
 
 const access = accessInfo(d.category, locale);
-// platform entries name the gateway that really processes their payments
 const builtOn = d.category === "platform" && d.built_on
   ? (await getCollection("gateways")).find((g) => g.id === d.built_on)
   : undefined;
-// on a Bank Negara Malaysia regulatee list under its own legal name (src/lib/bnm.ts)
 const bnm = d.bnm ? bnmBadge(d.bnm, locale) : null;
-// Blended estimated fee on a RM100 transaction (matches the directory ranking).
 const est = gatewayCost(d.fees, REF_TICKET);
 
 const mcpLabel =
   d.mcp === "official" ? T.mcpOfficial : d.mcp === "community" ? T.mcpCommunity : T.noMcp;
 
-// AI-agent prompt + install command, generated from the gateway's setup-* skill.
-// The prompt is read by the AI agent, so it stays in English.
 const prompt = d.skill ? agentPrompt(d.name, d.skill) : null;
 const installCmd = d.skill ? skillInstallCommand(d.skill) : null;
 
-// head-to-head pages featuring this gateway (internal mesh for the /vs pages)
 const allApi = ((await getCollection("gateways")) as unknown as GatewayEntryLike[]).map(toApiGateway);
 
-// SERP title/description led by this gateway's own published fees (FPX, card,
-// e-wallet, setup/monthly, settlement), year from verified_date; brand base name
-// only (notes like "(by Razorpay)" stay out). Lengths are checked for every
-// gateway in both locales by src/lib/gateway-seo.test.ts.
 const seoInput = {
   brand: nameBase,
   tagline,
@@ -257,12 +245,10 @@ const pageDesc = gatewaySeoDescription(seoInput, locale);
 const myVs = vsPairs(allApi).filter((p) => p.a.slug === entry.id || p.b.slug === entry.id);
 const hasAlternativesPage = alternativesTargets(allApi).some((g) => g.slug === entry.id);
 
-// ranking context, same order as the directory and homepage (cheapest first)
 const ranked = allApi
   .filter((g) => g.rankable && g.est_fee_rm100 != null && g.category !== "platform")
   .sort((a, b) => a.est_fee_rm100! - b.est_fee_rm100!);
 const rank = ranked.findIndex((g) => g.slug === entry.id) + 1;
-// "compare with": the cheapest ranked gateways other than this one
 const alternatives = ranked.filter((g) => g.slug !== entry.id).slice(0, 3);
 const vsSlugWith = (other: string) => myVs.find((p) => p.a.slug === other || p.b.slug === other)?.slug;
 const summaryTiles = [
@@ -271,7 +257,6 @@ const summaryTiles = [
   { label: T.setup, value: d.fees.setup },
   { label: T.settlement, value: settlement },
 ];
-// provenance notes read better as a list than as one dense paragraph
 const noteItems = (notes ?? "")
   .split(/(?<=\.)\s+(?=[A-Z0-9(])|;\s+/)
   .map((t) => t.trim())
@@ -373,7 +358,6 @@ const detailLd = [
     </a>
   </header>
 
-  <!-- supported channels -->
   <div class="mt-6 flex flex-wrap gap-2">
     {
       d.channels.map((c) => (
@@ -384,7 +368,6 @@ const detailLd = [
     }
   </div>
 
-  <!-- how you access it: integrate vs apply for a merchant account -->
   <p class="mt-4 text-sm text-muted">
     <span class="font-medium text-accent">{access.short}</span>
     <span class="px-1.5">·</span>
@@ -403,7 +386,6 @@ const detailLd = [
     </p>
   )}
 
-  <!-- at a glance: where it ranks + the four numbers people check first -->
   <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-stretch">
     <div class="flex shrink-0 flex-col justify-center rounded-lg border border-line bg-panel px-5 py-3">
       {
@@ -437,10 +419,8 @@ const detailLd = [
     </dl>
   </div>
 
-  <!-- desktop: data column left, capabilities rail right; mobile: single stack -->
   <div class="mt-14 lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
     <div class="min-w-0">
-      <!-- the one number visitors come for, as the page's centrepiece -->
       <section>
         {
           est.rankable ? (
@@ -456,7 +436,6 @@ const detailLd = [
         </p>
       </section>
 
-      <!-- fee lines: quiet list, no container -->
       <section class="mt-10">
         <table class="w-full text-sm">
           <tbody class="divide-y divide-line border-y border-line">
@@ -476,8 +455,6 @@ const detailLd = [
         </table>
       </section>
 
-      <!-- published plans/tiers (spec 17): shown side by side so nobody has to
-           dig through the provider's own site -->
       {
         plans.length > 0 && (
           <section class="mt-12">
@@ -503,7 +480,7 @@ const detailLd = [
                   </dl>
                   <p class="mt-2 text-xs text-muted">
                     <a
-                      href={p.source ?? d.source}
+                      href={p.source}
                       target="_blank"
                       rel="noopener noreferrer"
                       class="underline-offset-2 hover:text-fg hover:underline"
@@ -518,12 +495,10 @@ const detailLd = [
         )
       }
 
-      <!-- long-form body -->
       <section class="prose-mpg mt-12 max-w-2xl space-y-4 leading-relaxed text-fg">
         <Content />
       </section>
 
-      <!-- keep readers moving: cheapest alternatives, each with a head-to-head when one exists -->
       {
         alternatives.length > 0 && (
           <section class="mt-14">
@@ -554,7 +529,6 @@ const detailLd = [
     </div>
 
     <aside data-rail class="mt-12 space-y-10 lg:sticky lg:top-20 lg:mt-0 lg:self-start">
-      <!-- actions stay in reach while the long column scrolls -->
       <div class="flex flex-col gap-2">
         <a
           href={d.website}
@@ -572,7 +546,6 @@ const detailLd = [
         </a>
       </div>
 
-      <!-- features -->
       <section>
         <h2 class="mb-3 text-xs font-medium uppercase tracking-wide text-muted">{T.features}</h2>
         <ul class="space-y-2.5 text-sm">
@@ -587,7 +560,6 @@ const detailLd = [
         </ul>
       </section>
 
-      <!-- developer experience -->
       <section>
     <h2 class="mb-3 text-sm font-medium uppercase tracking-wide text-muted">
       {T.devExp}
@@ -684,7 +656,6 @@ const detailLd = [
     }
   </section>
 
-      <!-- other payment methods: folded like the banks list (spec 16) -->
       {
         d.methods && d.methods.length > 0 && (
           <section>
@@ -707,9 +678,6 @@ const detailLd = [
     )
   }
 
-  <!-- supported banks: collapsed by default (spec 16 slice F) — most FPX
-       gateways share the same national set, so the wall of 18 chips folds away.
-       Content stays in the DOM (indexed). -->
   {
     (d.channels.includes("fpx") || (d.banks && d.banks.length > 0)) && (
       <section>
@@ -750,7 +718,6 @@ const detailLd = [
     </aside>
   </div>
 
-  <!-- meta / provenance: one compact block (spec 16 slice F) -->
   <footer class="mt-10 border-t border-line pt-4 text-xs text-muted">
     {
       myVs.length > 0 && (
@@ -813,9 +780,14 @@ const detailLd = [
     }
     <p class="mt-4">
       {T.lastVerified} {locale === "ms" ? formatDate(d.verified_date, locale) : d.verified_date} ·{" "}
-      <a href={d.source} target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">
-        {T.officialSource}
-      </a>
+      {d.sources.map(({ source }, i) => (
+        <>
+          {i > 0 && " · "}
+          <a href={source} target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">
+            {T.officialSource}
+          </a>
+        </>
+      ))}
       {d.skill && (
         <>
           {" "}·{" "}
@@ -851,7 +823,6 @@ const detailLd = [
 <script>
   import "../../scripts/copy.ts";
 
-  // the rail only sticks while it fits on screen; a long bank list would otherwise be cut off
   const rail = document.querySelector<HTMLElement>("aside[data-rail]");
   if (rail) {
     const fit = () => rail.classList.toggle("lg:sticky", rail.offsetHeight <= innerHeight - 96);

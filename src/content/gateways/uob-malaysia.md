@@ -4,13 +4,15 @@ website: https://www.uob.com.my
 tagline: "UOB merchant services with hosted checkout and tokenisation"
 category: bank
 fees:
-  fpx: "—"
-  card: "Contact sales"
-  card_intl: "Contact sales"
-  ewallet: "—"
-  duitnowqr: "RM0"
-  setup: "Contact sales"
-  monthly: "Contact sales"
+  - source: "https://www.uob.com.my/personal/cards/merchant-services.page"
+    checked: "2026-10-20"
+    fpx: "—"
+    card: "Contact sales"
+    card_intl: "Contact sales"
+    ewallet: "—"
+    duitnowqr: "RM0"
+    setup: "Contact sales"
+    monthly: "Contact sales"
 settlement: "Contact sales"
 min_txn: "—"
 channels: [card, duitnowqr]
@@ -36,8 +38,7 @@ plans:
       - { label: "DuitNow QR (credit card)", value: "0.25% until 31 December 2026" }
     settlement: "Credited immediately"
     source: "https://www.uob.com.my/business/transact/payments/duitnow-qr.page"
-verified_date: "2026-10-20"
-source: "https://www.uob.com.my/personal/cards/merchant-services.page"
+    checked: "2026-10-20"
 bnm:
   roles: [bank]
   entity: "United Overseas Bank (Malaysia) Berhad"

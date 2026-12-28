@@ -1,4 +1,3 @@
-// Client behaviour for the /choose wizard: step navigation, collect Needs, render shortlist.
 import { recommendOrClosest, relaxedLabelMs, type Needs, type Channel } from "../lib/recommend";
 import type { ApiGateway } from "../lib/api";
 import { pageLocale, tr, href } from "../i18n/client";

@@ -172,7 +172,6 @@ const L = tr(locale, {
 });
 const { groups, types, extras } = L;
 const PROFILE_CHIP = L.chips;
-// full profile heading for the chip's title attr; BM twin when the profile carries one
 const profileTitle = (p: (typeof PROFILES)[number]): string =>
   locale === "ms" && "h1Ms" in p && typeof p.h1Ms === "string" ? p.h1Ms : p.h1;
 const chip =

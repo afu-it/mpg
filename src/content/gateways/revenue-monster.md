@@ -4,13 +4,15 @@ website: https://revenuemonster.my
 tagline: "Unified payment, loyalty and SuperApp solutions for businesses"
 logo: /logos/revenue-monster.svg
 fees:
-  fpx: "Contact sales"
-  card: "Contact sales"
-  ewallet: "Contact sales"
-  duitnowqr: "Contact sales"
-  bnpl: "Contact sales"
-  setup: "RM499 (one-time)"
-  monthly: "—"
+  - source: "https://revenuemonster.my/pricing"
+    checked: "2026-10-20"
+    fpx: "Contact sales"
+    card: "Contact sales"
+    ewallet: "Contact sales"
+    duitnowqr: "Contact sales"
+    bnpl: "Contact sales"
+    setup: "RM499 (one-time)"
+    monthly: "—"
 settlement: "T+2"
 min_txn: "—"
 category: gateway
@@ -34,13 +36,13 @@ plans:
       - { label: "Extra settlement account", value: "RM99 one-time per account" }
     settlement: "Typically T+2 business days"
     source: "https://revenuemonster.my/pricing"
+    checked: "2026-10-20"
   - name: "Corporate+ Plan"
     eligibility: "High-volume merchants"
     rows:
       - { label: "All fees", value: "Personalised pricing, contact sales" }
     source: "https://revenuemonster.my/pricing"
-verified_date: "2026-10-20"
-source: "https://revenuemonster.my/pricing"
+    checked: "2026-10-20"
 bnm:
   roles: [merchant-acquirer]
   entity: "Revenue Monster Sdn Bhd"

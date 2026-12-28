@@ -1,20 +1,16 @@
-// Blog registry (spec 15): topic clusters (pillar pages) + the author entity.
-// Pillar pages are literal routes under src/pages/blog/ so they win over the
-// dynamic [slug] post route; a cluster goes `live` only when its pillar page
-// file ships, so the footer never links a 404.
 import type { Locale } from "../i18n/locale";
 
 export interface BlogCluster {
   slug: string;
-  name: string; // short label (footer, chips)
-  nameMs: string; // the same label in Bahasa Malaysia
-  title: string; // pillar <title>, SERP window 30-65 (test-enforced)
-  description: string; // pillar meta description, SERP window 110-160 (test-enforced)
-  blurb: string; // one-liner shown on the blog hub
-  titleMs: string; // the same three in Bahasa Malaysia (same SERP windows)
+  name: string;
+  nameMs: string;
+  title: string;
+  description: string;
+  blurb: string;
+  titleMs: string;
   descriptionMs: string;
   blurbMs: string;
-  live: boolean; // pillar page exists at /blog/<slug>/
+  live: boolean;
 }
 
 export const CLUSTERS: BlogCluster[] = [
@@ -80,7 +76,6 @@ export function clusterBySlug(slug: string): BlogCluster | undefined {
   return CLUSTERS.find((c) => c.slug === slug);
 }
 
-/** a cluster's reader-facing text in the page language */
 export function clusterText(c: BlogCluster, locale: Locale) {
   return locale === "ms"
     ? { name: c.nameMs, title: c.titleMs, description: c.descriptionMs, blurb: c.blurbMs }

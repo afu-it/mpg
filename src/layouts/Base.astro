@@ -4,14 +4,13 @@ import { getCollection } from "astro:content";
 import { organizationLd } from "../lib/jsonld";
 import { getLocale, localizePath, stripLocale, tr } from "../i18n/locale";
 import { CLUSTERS, blogPath } from "../lib/blog";
-// preload the text face so the LCP headline doesn't wait on the CSS → font chain
 import interWoff2 from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 
 interface Props {
   title?: string;
   description?: string;
-  full?: boolean; // full-bleed layout (index with sidebar)
-  ogImage?: string; // site-relative 1200x630 social image (blog posts)
+  full?: boolean;
+  ogImage?: string;
   ogImageAlt?: string;
 }
 
@@ -103,8 +102,6 @@ const {
 } = Astro.props;
 const l = (path: string) => localizePath(path, locale);
 
-// footer date = most recent fee verification across the directory (data-true,
-// and Google reads it as the page's freshness signal)
 const updated = (await getCollection("gateways"))
   .map((g) => g.data.verified_date)
   .sort()
@@ -122,13 +119,10 @@ const canonical = new URL(canonicalPath, Astro.site);
 const enUrl = new URL(basePath, Astro.site);
 const msUrl = new URL(localizePath(basePath, "ms"), Astro.site);
 
-// sitewide Organization entity (same @id as the homepage graph, so they merge);
-// the homepage already emits it inside its WebSite graph — skip the duplicate
 const orgLd =
   canonicalPath === "/" ? null : JSON.stringify(organizationLd(String(Astro.site ?? Astro.url.origin)));
 
 
-// footer topic pillars (spec 15): only clusters whose pillar page has shipped
 const livePillars = CLUSTERS.filter((c) => c.live);
 ---
 
@@ -159,7 +153,6 @@ const livePillars = CLUSTERS.filter((c) => c.live);
     {import.meta.env.PROD && (
       <script is:inline set:html={`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","z0t04pywub");`} />
     )}
-    <!-- every page exists in both languages: reciprocal hreflang, x-default = en -->
     <link rel="alternate" hreflang="en" href={enUrl} />
     <link rel="alternate" hreflang="ms" href={msUrl} />
     <link rel="alternate" hreflang="x-default" href={enUrl} />
@@ -176,7 +169,6 @@ const livePillars = CLUSTERS.filter((c) => c.live);
     </div>
     <header class="sticky top-0 z-20 border-b border-line bg-surface">
       <div class="flex h-14 w-full items-center px-4 sm:px-6">
-        <!-- mobile nav drawer trigger (spec 14) -->
         <button
           type="button"
           id="nav-open"
@@ -190,13 +182,11 @@ const livePillars = CLUSTERS.filter((c) => c.live);
           </svg>
         </button>
         <a href={l("/")} class="flex items-center gap-2 font-semibold tracking-tight text-fg">
-          <!-- dark theme uses the white mark; the coloured /logo.svg is reserved for the future light mode -->
           <img src="/logo-white.svg" alt={T.logoAlt} width="22" height="22" class="h-[22px] w-[22px] object-contain" />
           <span class="sm:hidden">MPG</span>
           <span class="hidden sm:inline">Malaysia Payment Gateway</span>
         </a>
         <nav class="ml-auto flex items-center gap-2 text-sm">
-          <!-- language switch: same page in the other language; data-l10n="off" keeps the middleware off these links -->
           <div role="group" aria-label={T.langSwitch} class="mr-1 flex items-center rounded-full border border-line p-0.5 text-xs font-medium">
             <a
               data-l10n="off"
@@ -219,9 +209,6 @@ const livePillars = CLUSTERS.filter((c) => c.live);
           <a href={l("/compare/")} class="hidden rounded-md px-2.5 py-1.5 text-muted hover:bg-panel hover:text-fg sm:inline-block">{T.compare}</a>
           <a href={l("/blog/")} class="hidden rounded-md px-2.5 py-1.5 text-muted hover:bg-panel hover:text-fg sm:inline-block">{T.guides}</a>
           <a href={l("/learn/")} class="hidden rounded-md px-2.5 py-1.5 text-muted hover:bg-panel hover:text-fg sm:inline-block">{T.learn}</a>
-          <!-- the Sign up button is server-rendered so it never blinks in on each page load;
-               auth.ts wires it to Clerk, or swaps in the UserButton when signed in. The inline
-               script hides it on first paint for visitors who were signed in last time. -->
           {
             import.meta.env.PUBLIC_CLERK_PUBLISHABLE_KEY && (
               <div id="clerk-auth" class="flex items-center gap-2">
@@ -245,7 +232,6 @@ const livePillars = CLUSTERS.filter((c) => c.live);
       </div>
     </header>
 
-    <!-- mobile nav drawer (spec 14): left slide-in, scrim + Esc + X to close -->
     <div id="nav-scrim" hidden class="fixed inset-0 z-30 bg-black/50 sm:hidden" aria-hidden="true"></div>
     <aside
       id="nav-drawer"

@@ -1,7 +1,4 @@
 ---
-// Programmatic SEO: one pre-rendered page per curated need profile (spec 10).
-// All ranking flows through recommend() via seo-pages.ts, so the shortlist can
-// never contradict /gateways, /choose, or the JSON API.
 export const prerender = true;
 
 import { getCollection } from "astro:content";
@@ -80,7 +77,6 @@ const copy = profileCopy(def, locale);
 
 const entries = (await getCollection("gateways")) as unknown as GatewayEntryLike[];
 const gateways = entries.map(toApiGateway);
-// citable "as of" date = the newest official verification across the directory
 const asOf = gateways.map((g) => g.verified_date).sort().at(-1);
 const page = buildProfilePage(gateways, def, 8, asOf && locale === "ms" ? formatDate(asOf, locale) : asOf, locale);
 const site = (Astro.site?.href ?? "https://malaysiapg.com.my/").replace(/\/$/, "");
@@ -97,7 +93,6 @@ const shortlist = [...page.ranked, ...page.onRequest];
 const compareIds = shortlist.slice(0, 4).map((m) => m.gateway.slug).join(",");
 const otherProfiles = PROFILES.filter((p) => p.slug !== def.slug);
 const relaxedText = (locale === "ms" ? page.relaxed.map(relaxedLabelMs) : page.relaxed).join(", ");
-// BM taglines come from the gateways-ms overlay when one exists
 const taglines = new Map<string, string>();
 for (const m of shortlist)
   taglines.set(m.gateway.slug, (await gatewayMs(m.gateway.slug, locale))?.data.tagline ?? m.gateway.tagline);

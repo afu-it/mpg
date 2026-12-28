@@ -17,8 +17,6 @@ describe("FEE_CHANGES log", () => {
   });
 
   it("never invents a numeric fee without a qualifier of official sourcing context", () => {
-    // guard: every entry stating a number must be an observation, which the
-    // audit trail (LOG 2026-07-02) backs; spot-check the shape stays one sentence-ish
     for (const c of FEE_CHANGES) {
       expect(c.what.split(". ").length).toBeLessThanOrEqual(3);
     }

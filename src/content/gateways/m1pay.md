@@ -3,13 +3,15 @@ name: M1Pay
 website: https://www.m1pay.com.my
 tagline: "Malaysian payment gateway by MobilityOne: FPX, cards, e-wallets, DuitNow QR"
 fees:
-  fpx: "RM0.80"
-  card: "1.8%"
-  card_intl: "2.8%"
-  ewallet: "1% - 1.2%"
-  duitnowqr: "Contact sales"
-  setup: "Contact sales"
-  monthly: "Contact sales"
+  - source: "https://www.m1pay.com.my/assets/documents/Form-A1M1Pay.pdf"
+    checked: "2026-10-20"
+    fpx: "RM0.80"
+    card: "1.8%"
+    card_intl: "2.8%"
+    ewallet: "1% - 1.2%"
+    duitnowqr: "Contact sales"
+    setup: "Contact sales"
+    monthly: "Contact sales"
 settlement: "T+1 (FPX, DuitNow QR, MyDebit) / T+2 (cards, e-wallets)"
 min_txn: "—"
 channels: [fpx, card, ewallet, duitnowqr]
@@ -25,8 +27,6 @@ features:
 webhooks: true
 dev_docs: "https://www.m1pay.com.my/#/docs"
 popularity: 18
-verified_date: "2026-10-20"
-source: "https://www.m1pay.com.my/assets/documents/Form-A1M1Pay.pdf"
 bnm:
   roles: [merchant-acquirer, emoney-issuer]
   entity: "MobilityOne Sdn Bhd"

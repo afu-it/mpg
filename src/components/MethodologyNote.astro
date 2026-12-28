@@ -1,11 +1,8 @@
 ---
-// One shared fine-print line (spec 16 slice D) so methodology captions stop
-// repeating in slightly different shapes across pages. Full explanation lives
-// on /about ("How the ranking works").
 import { getLocale } from "../i18n/locale";
 interface Props {
-  star?: boolean; // include the third-party * sentence
-  bnm?: boolean; // explain the BNM marker (directory table only)
+  star?: boolean;
+  bnm?: boolean;
 }
 const { star = true, bnm = false } = Astro.props;
 const ms = getLocale(Astro) === "ms";

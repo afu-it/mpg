@@ -5,7 +5,6 @@ import { BNM_ROLES, BNM_LIST_URL, bnmBadge, bnmRoleLabel, type BnmRole } from ".
 
 const GATEWAYS_DIR = join(__dirname, "../content/gateways");
 
-// the `bnm:` block of each gateway's frontmatter (indented lines under it)
 function bnmBlocks(): { file: string; block: string }[] {
   return readdirSync(GATEWAYS_DIR)
     .filter((f) => f.endsWith(".md"))

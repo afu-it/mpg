@@ -94,13 +94,11 @@ const setupFlow = T.setupFlow;
 
 const gateways = await getCollection("gateways");
 
-// Gateways that map to a setup-* skill, most widely-used first (editorial popularity).
 const withSkill = gateways
   .filter((g) => g.data.skill)
   .sort((a, b) => b.data.popularity - a.data.popularity)
   .map((g) => ({ name: g.data.name, slug: g.id, skill: g.data.skill! }));
 
-// MCP groupings, derived live from the data.
 const mcpOfficial = gateways
   .filter((g) => g.data.mcp === "official")
   .map((g) => g.data.name)
@@ -140,13 +138,11 @@ const articleLd = JSON.stringify(techArticleLd(site, localizePath("/learn/ai-age
     }
   </header>
 
-  <!-- setup flow diagram -->
   <FlowDiagram
     steps={setupFlow}
     caption={T.caption}
   />
 
-  <!-- 1. how it works -->
   <section class="mt-8 max-w-2xl">
     <h2 class="mb-3 text-xs font-medium uppercase tracking-wide text-muted">
       {T.howItWorks}
@@ -189,7 +185,6 @@ const articleLd = JSON.stringify(techArticleLd(site, localizePath("/learn/ai-age
     }
   </section>
 
-  <!-- 2. available skills -->
   <section class="mt-8">
     <h2 class="mb-1 text-sm font-medium uppercase tracking-wide text-muted">
       {T.skillsH}
@@ -229,7 +224,6 @@ const articleLd = JSON.stringify(techArticleLd(site, localizePath("/learn/ai-age
     </ul>
   </section>
 
-  <!-- 3. MCP / API explainer -->
   <section class="mt-10 max-w-2xl">
     <h2 class="mb-3 text-xs font-medium uppercase tracking-wide text-muted">
       {T.mcpH}

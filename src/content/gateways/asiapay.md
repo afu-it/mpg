@@ -4,14 +4,16 @@ website: https://www.asiapay.com.my
 tagline: "Enterprise gateway for cards, FPX, e-wallets, BNPL"
 logo: /logos/asiapay.svg
 fees:
-  fpx: "Contact sales"
-  card: "Contact sales"
-  card_intl: "Contact sales"
-  ewallet: "Contact sales"
-  duitnowqr: "Contact sales"
-  bnpl: "Contact sales"
-  setup: "Contact sales"
-  monthly: "Contact sales"
+  - source: "https://www.asiapay.com.my/"
+    checked: "2026-10-20"
+    fpx: "Contact sales"
+    card: "Contact sales"
+    card_intl: "Contact sales"
+    ewallet: "Contact sales"
+    duitnowqr: "Contact sales"
+    bnpl: "Contact sales"
+    setup: "Contact sales"
+    monthly: "Contact sales"
 settlement: "T+1–T+2 *"
 min_txn: "—"
 category: gateway
@@ -27,8 +29,6 @@ plugins:
   - WHMCS
 dev_docs: "https://developer.asiapay.com/"
 popularity: 28
-verified_date: "2026-10-20"
-source: "https://www.asiapay.com.my/"
 bnm:
   roles: [merchant-acquirer]
   entity: "AsiaPay (Malaysia) Sdn Bhd"

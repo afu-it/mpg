@@ -3,12 +3,10 @@ import {
   parseFeeShape,
   effectiveCost,
   effectiveCostAt,
+  fixedCost,
   gatewayCost,
 } from "./fees";
 
-// parseFeeShape turns a human fee string into structured components:
-//   { pct, fixed, floor, known, indicative }
-// so cost can be computed correctly instead of averaging RM and % together.
 describe("parseFeeShape", () => {
   it("parses a flat ringgit fee as a fixed amount, not a percentage", () => {
     expect(parseFeeShape("RM1.00")).toMatchObject({ pct: 0, fixed: 1, floor: 0, known: true });
@@ -67,8 +65,6 @@ describe("parseFeeShape", () => {
   });
 });
 
-// effectiveCost(shape, ticket): real ringgit cost for a transaction of `ticket` size.
-//   cost = max(ticket*pct/100, floor) + fixed
 describe("effectiveCost", () => {
   it("a flat RM1 fee costs RM1 regardless of ticket", () => {
     expect(effectiveCost(parseFeeShape("RM1.00"), 100)).toBeCloseTo(1);
@@ -89,11 +85,27 @@ describe("effectiveCost", () => {
   });
 
   it("applies a whichever-greater floor on small tickets", () => {
-    // 1.5% of RM50 = RM0.75, floor RM1.00 wins
     expect(effectiveCost(parseFeeShape("1.5% / RM1.00"), 50)).toBeCloseTo(1);
-    // 1.5% of RM100 = RM1.50 beats the floor
     expect(effectiveCost(parseFeeShape("1.5% / RM1.00"), 100)).toBeCloseTo(1.5);
   });
+
+  it("adds up two flat amounts: Xendit's 'RM1.20 + RM0.90' is RM2.10", () => {
+    expect(effectiveCostAt("RM1.20 + RM0.90", 100)).toBeCloseTo(2.1);
+  });
+
+  it("stops at the maximum: Fiuu's FPX is RM1.20, then 1%, then RM2.00", () => {
+    const fiuu = "1% / RM1.20 (max RM2.00)";
+    expect([100, 150, 500].map((sale) => effectiveCostAt(fiuu, sale))).toEqual([1.2, 1.5, 2]);
+  });
+
+  it("has no cost for a fee that is partly in another currency", () => {
+    expect(effectiveCostAt("5.00% + USD0.30 (Basic)", 100)).toBe(Infinity);
+  });
+
+  it.each(["RM1.20 + 90 sen", "RM1.20 + MYR0.90", "1% (plus RM0.50)", "1.5%, capped at RM5", "RM1.00 / RM2.00", "2% per month"])(
+    "refuses '%s' instead of counting a part of it",
+    (fee) => expect(() => effectiveCostAt(fee, 100)).toThrow(fee),
+  );
 
   it("returns Infinity for unknown fees", () => {
     expect(effectiveCost(parseFeeShape("Contact sales"), 100)).toBe(Infinity);
@@ -105,20 +117,43 @@ describe("effectiveCost", () => {
   });
 });
 
-// gatewayCost: blended, weighted (FPX .5 / card .3 / e-wallet .2) RM cost on RM100,
-// with eligibility gating so single-channel / indicative-only gateways are NOT ranked.
+describe("fixedCost", () => {
+  it("compares a yearly fee with a monthly one", () => {
+    expect(fixedCost("RM499/yr")).toBeCloseTo(41.58);
+    expect(fixedCost("RM149/month (SME, billed annually)")).toBe(149);
+    expect(fixedCost("RM29 (waived if GTV > RM8,000)")).toBe(29);
+  });
+
+  it("counts the first plan named, and nothing while the fee is waived", () => {
+    expect(fixedCost("Free (Basic); RM300–RM3,000/year (higher tiers)")).toBe(0);
+    expect(fixedCost("RM0 (RM999 waived)")).toBe(0);
+    expect(fixedCost("RM499 (waived)")).toBe(0);
+    expect(fixedCost("RM199 promo (normally RM500)")).toBe(199);
+  });
+
+  it("reads thousands", () => {
+    expect(fixedCost("RM1,500")).toBe(1500);
+  });
+
+  it("has no cost when the provider publishes none", () => {
+    expect(fixedCost("Contact sales")).toBe(Infinity);
+  });
+
+  it.each(["RM50 per user", "RM99/week", "RM10 + RM5", "RM100 (plus RM20 a month)"])("refuses '%s'", (fee) =>
+    expect(() => fixedCost(fee)).toThrow(fee),
+  );
+});
+
 describe("gatewayCost", () => {
   it("ranks a fully-published gateway (CHIP) by blended RM100 cost", () => {
     const r = gatewayCost({ fpx: "RM1.00", card: "2%", ewallet: "1.40%" });
     expect(r.rankable).toBe(true);
-    // (1.0*.5 + 2.0*.3 + 1.4*.2) = 1.38
     expect(r.cost).toBeCloseTo(1.38);
   });
 
   it("ranks Stripe as expensive once add-ons count (not dead last by transparency)", () => {
     const r = gatewayCost({ fpx: "3% + RM1.00", card: "3% + RM1.00", ewallet: "3%" });
     expect(r.rankable).toBe(true);
-    // (4.0*.5 + 4.0*.3 + 3.0*.2) = 3.8
     expect(r.cost).toBeCloseTo(3.8);
   });
 
@@ -146,8 +181,6 @@ describe("gatewayCost", () => {
   it("ranks an FPX + card gateway even without e-wallet (Bayarcash)", () => {
     const r = gatewayCost({ fpx: "RM1.00", card: "RM1.00 + 1%", ewallet: "—" });
     expect(r.rankable).toBe(true);
-    // fpx RM1.00 -> 1.0 ; card 'RM1.00 + 1%' on RM100 -> 1.0 + 1.0 = 2.0
-    // weights present renormalised: (1.0*.5 + 2.0*.3)/(.8) = 1.1/.8 = 1.375
     expect(r.cost).toBeCloseTo(1.375);
   });
 });

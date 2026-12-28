@@ -6,14 +6,16 @@ logo_round: true
 tagline: "Flat-rate FPX collection with fast, guaranteed payouts"
 logo: /logos/billplz.svg
 fees:
-  fpx: "RM1.25"
-  card: "1.8%"
-  card_intl: "3.8%"
-  ewallet: "1.5%"
-  duitnowqr: "1.5%"
-  bnpl: "6%"
-  setup: "RM0"
-  monthly: "RM0"
+  - source: "https://main.billplz.com/pricing"
+    checked: "2026-10-20"
+    fpx: "RM1.25"
+    card: "1.8%"
+    card_intl: "3.8%"
+    ewallet: "1.5%"
+    duitnowqr: "1.5%"
+    bnpl: "6%"
+    setup: "RM0"
+    monthly: "RM0"
 settlement: "T+1 (T+2 cards)"
 min_txn: "—"
 channels: [fpx, card, ewallet, duitnowqr, bnpl]
@@ -51,6 +53,7 @@ plans:
       - { label: "BNPL (Atome, 3-month)", value: "6%" }
     settlement: "FPX next business day, cards T+2"
     source: "https://main.billplz.com/pricing"
+    checked: "2026-10-20"
   - name: "Standard"
     eligibility: "RM999/year"
     rows:
@@ -61,6 +64,7 @@ plans:
       - { label: "BNPL (Atome, 3-month)", value: "6%" }
     settlement: "FPX next business day, cards T+2"
     source: "https://main.billplz.com/pricing"
+    checked: "2026-10-20"
   - name: "Enterprise"
     eligibility: "Custom pricing, on request"
     rows:
@@ -68,8 +72,7 @@ plans:
       - { label: "Includes", value: "Dedicated account management, recurring payments" }
     settlement: "Real-time payouts (24/7)"
     source: "https://main.billplz.com/pricing"
-verified_date: "2026-10-20"
-source: "https://main.billplz.com/pricing"
+    checked: "2026-10-20"
 notes: "Re-verified 2026-10-20: the pricing page now lists only Atome (6%, 3-month, payouts Wednesday and Friday) under instalments; the PayLater by Grab 6.5% rate is no longer published (Grab is still listed on the payment-methods page, rate unpublished). New Card Auto-Deduct (recurring card charging, separate application): Basic 2.3% + RM1.25 MYR / 4.2% + RM1.25 non-MYR, Standard 2% + RM0.75 / 4% + RM0.75. Wallet payout next day. DuitNow Transfer payment orders RM1.25 (Basic) / RM0.75 (Standard), real-time. Shopify adds 0.3%. Standard plan (RM999/yr) lowers FPX to RM0.75 B2C / RM2.00 B2B and cards to 1.5%/3.5%. Basic (free) plan rates: B2C FPX RM1.25, B2B FPX RM3.00. Card (MYR) 1.8%, non-MYR 3.8% (T+2 payout). E-wallet 1.5%. BNPL (Atome) 6%. FPX payout next business day, guaranteed."
 instant_settlement:
   detail: "Real-time payout, 24/7, on the Enterprise plan only. Other plans: FPX next business day, cards two business days."

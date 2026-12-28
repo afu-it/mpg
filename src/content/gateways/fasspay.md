@@ -4,13 +4,15 @@ website: https://fasspay.com
 dev_docs: https://developers.softspace.com.my/
 tagline: "Soft Space gateway for cards, e-wallets and DuitNow QR"
 fees:
-  fpx: "—"
-  card: "From 1.2%"
-  card_intl: "Contact sales"
-  ewallet: "From 1%"
-  duitnowqr: "From 1%"
-  setup: "Contact sales"
-  monthly: "Contact sales"
+  - source: "https://fasspay.com/productsandservices"
+    checked: "2026-10-20"
+    fpx: "—"
+    card: "From 1.2%"
+    card_intl: "Contact sales"
+    ewallet: "From 1%"
+    duitnowqr: "From 1%"
+    setup: "Contact sales"
+    monthly: "Contact sales"
 settlement: "Contact sales"
 min_txn: "—"
 channels: [card, ewallet, duitnowqr]
@@ -27,8 +29,6 @@ features:
   api: true
   recurring: true
 popularity: 28
-verified_date: "2026-10-20"
-source: "https://fasspay.com/productsandservices"
 bnm:
   roles: [merchant-acquirer, emoney-issuer]
   entity: "Fass Payment Solutions Sdn Bhd"

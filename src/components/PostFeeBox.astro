@@ -1,7 +1,4 @@
 ---
-// Live fee table for blog posts: renders current directory data for the
-// gateway slugs a post declares in frontmatter, so blog numbers can never
-// drift from /gateways. Same engine as the site ranking (toApiGateway).
 import { getCollection } from "astro:content";
 import { toApiGateway, type GatewayEntryLike } from "../lib/api";
 import Logo from "./Logo.astro";
@@ -40,7 +37,6 @@ const T = tr(locale, {
       `Data terkini dari direktori kami, disemak dengan sumber rasmi pada ${d}. Angka bertanda * datang dari pihak ketiga. "Hubungi jualan" bermaksud gateway itu tidak siarkan kadar tersebut.`,
   },
 });
-// fee cells keep their figures; only the "Contact sales" placeholder is translated
 const fee = (v: string | undefined) => (locale === "ms" && v === "Contact sales" ? "Hubungi jualan" : v);
 
 

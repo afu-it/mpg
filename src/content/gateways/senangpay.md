@@ -5,14 +5,16 @@ tagline: "SME gateway with recurring billing & tokenisation"
 logo: /logos/senangpay.svg
 logo_round: true
 fees:
-  fpx: "1.5% / RM1.00"
-  card: "2.5% / RM0.65"
-  card_intl: "Contact sales"
-  ewallet: "1.5% / RM0.65"
-  duitnowqr: "Contact sales"
-  bnpl: "2.0%–6.0%"
-  setup: "Contact sales"
-  monthly: "from RM199/year"
+  - source: "https://senangpay.com/pricing/"
+    checked: "2026-10-20"
+    fpx: "1.5% / RM1.00"
+    card: "2.5% / RM0.65"
+    card_intl: "Contact sales"
+    ewallet: "1.5% / RM0.65"
+    duitnowqr: "Contact sales"
+    bnpl: "2.0%–6.0%"
+    setup: "Contact sales"
+    monthly: "from RM199/year"
 settlement: "Contact sales"
 min_txn: "—"
 channels: [fpx, card, ewallet, bnpl]
@@ -46,6 +48,7 @@ plans:
       - { label: "E-wallet", value: "RM0.65 or 1.5%, whichever is higher" }
       - { label: "Cards", value: "Limited access" }
     source: "https://senangpay.com/pricing/"
+    checked: "2026-10-20"
   - name: "Advance"
     eligibility: "RM349/year"
     rows:
@@ -54,20 +57,21 @@ plans:
       - { label: "E-wallet", value: "RM0.65 or 1.5%, whichever is higher" }
       - { label: "0% IPP", value: "Available at extra cost" }
     source: "https://senangpay.com/pricing/"
+    checked: "2026-10-20"
   - name: "Enterprise"
     eligibility: "Large enterprises, custom annual fee"
     rows:
       - { label: "Rates", value: "Lowest transaction rate, contact sales" }
     settlement: "Faster settlement"
     source: "https://senangpay.com/pricing/"
-verified_date: "2026-10-20"
-source: "https://senangpay.com/pricing/"
+    checked: "2026-10-20"
 bnm:
   roles: [merchant-acquirer, emoney-issuer]
   entity: "Simplepay Gateway Sdn Bhd"
   checked: "2026-10-21"
   evidence: "https://senangpay.com/privacy-policy/"
 notes: "Official pricing: FPX RM1 or 1.5% whichever higher; local cards RM0.65 or 2.5%; e-wallets RM0.65 or 1.5%; BNPL SPayLater 2.0% / Atome 5.5% / PayLater by Grab 6.0%. Plans: Starter RM199/yr, Advance RM349/yr, Enterprise custom (promo prices run seasonally). Foreign-card rates and any setup fee are quoted per package; settlement timing not published (faster settlement is an Enterprise perk). Re-verified 2026-10-20: rates unchanged; the pricing page says JCB cards and Boost/ShopBack are not yet available on the new senangPay-DOKU platform (to be added later), and the Raya RAMADAN26 promo banner is still shown."
+not_fees: ["RM100 minimum settlement"]
 ---
 
 senangPay is an SME-focused gateway that combines hosted checkout, payment forms

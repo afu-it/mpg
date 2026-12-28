@@ -4,12 +4,14 @@ website: https://product.shopeepay.com
 logo: /logos/shopeepay-gateway.png
 tagline: "Direct ShopeePay wallet acceptance with subscription APIs"
 fees:
-  fpx: "—"
-  card: "—"
-  ewallet: "Contact sales"
-  duitnowqr: "—"
-  setup: "Contact sales"
-  monthly: "Contact sales"
+  - source: "https://product.shopeepay.com"
+    checked: "2026-10-20"
+    fpx: "—"
+    card: "—"
+    ewallet: "Contact sales"
+    duitnowqr: "—"
+    setup: "Contact sales"
+    monthly: "Contact sales"
 settlement: "Contact sales"
 min_txn: "—"
 category: ewallet
@@ -20,8 +22,6 @@ features:
   recurring: true
 dev_docs: https://product.shopeepay.com/integration/api/customer-presented-mode
 popularity: 50
-verified_date: "2026-10-20"
-source: "https://product.shopeepay.com"
 bnm:
   roles: [merchant-acquirer, emoney-issuer]
   entity: "ShopeePay Malaysia Sdn Bhd"

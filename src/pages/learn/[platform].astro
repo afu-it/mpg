@@ -1,8 +1,4 @@
 ---
-// Platform guides (spec 12 slice H): gateways with an official plugin for a
-// given e-commerce platform, ranked by the site's usual estimated cost.
-// Data-derived from each gateway's plugins[] field; add a platform by adding
-// an entry to PLATFORMS below.
 export const prerender = true;
 
 import { getCollection } from "astro:content";
@@ -34,7 +30,6 @@ const onRequest = withPlugin
   .sort((a, b) => b.popularity - a.popularity || a.name.localeCompare(b.name));
 const top = ranked[0];
 const runnersUp = ranked.slice(1, 3);
-// gateways on this platform that cover both FPX and e-wallets (the usual Malaysian checkout ask)
 const fpxAndWallet = withPlugin.filter((g) => g.channels.includes("fpx") && g.channels.includes("ewallet"));
 const and = (items: string[], word: string) =>
   items.length <= 1 ? items.join("") : `${items.slice(0, -1).join(", ")} ${word} ${items.at(-1)}`;
@@ -97,10 +92,8 @@ const T = tr(locale, {
     checklist: "Senarai semak sebelum lancar",
   },
 });
-// English keeps the ISO date it always showed; BM reads it in Malay month names
 const asOfShown = asOf && locale === "ms" ? formatDate(asOf, locale) : asOf;
 
-// data-built FAQ (same FAQPage pattern as /best/ pages); never a hardcoded fee
 const faqs: Array<{ q: string; a: string }> = [];
 if (top) faqs.push({ q: T.faqCheapQ, a: T.faqCheapA(asOfShown ?? "", top.name, top.est_fee_rm100!.toFixed(2)) });
 if (withPlugin.length) faqs.push({ q: T.faqWhichQ, a: T.faqWhichA });

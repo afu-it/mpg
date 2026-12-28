@@ -5,12 +5,14 @@ dev_docs: https://miniprogram.tngdigital.com.my/docs/miniprogram_tngd/mpdev/rekq
 tagline: "Merchant acceptance for the largest Malaysian e-wallet"
 category: ewallet
 fees:
-  fpx: "—"
-  card: "—"
-  ewallet: "0.5%"
-  duitnowqr: "Contact sales"
-  setup: "RM0"
-  monthly: "Contact sales"
+  - source: "https://merchantsupport.tngdigital.com.my/hc/en-us/articles/15599821031321-How-much-is-the-MDR"
+    checked: "2026-10-20"
+    fpx: "—"
+    card: "—"
+    ewallet: "0.5%"
+    duitnowqr: "Contact sales"
+    setup: "RM0"
+    monthly: "Contact sales"
 settlement: "T+1"
 min_txn: "—"
 channels: [ewallet, duitnowqr]
@@ -22,8 +24,6 @@ features:
   api: true
   recurring: false
 popularity: 70
-verified_date: "2026-10-20"
-source: "https://merchantsupport.tngdigital.com.my/hc/en-us/articles/15599821031321-How-much-is-the-MDR"
 bnm:
   roles: [merchant-acquirer, emoney-issuer]
   entity: "TNG Digital Sdn Bhd"

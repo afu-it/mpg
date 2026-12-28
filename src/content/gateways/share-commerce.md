@@ -3,14 +3,16 @@ name: Share Commerce
 website: https://share-commerce.com
 tagline: "One-stop e-payment platform for merchants and financial institutions"
 fees:
-  fpx: "Contact sales"
-  card: "Contact sales"
-  card_intl: "Contact sales"
-  ewallet: "Contact sales"
-  duitnowqr: "Contact sales"
-  bnpl: "Contact sales"
-  setup: "Contact sales"
-  monthly: "Contact sales"
+  - source: "https://share-commerce.com/"
+    checked: "2026-10-20"
+    fpx: "Contact sales"
+    card: "Contact sales"
+    card_intl: "Contact sales"
+    ewallet: "Contact sales"
+    duitnowqr: "Contact sales"
+    bnpl: "Contact sales"
+    setup: "Contact sales"
+    monthly: "Contact sales"
 settlement: "Contact sales"
 min_txn: "—"
 channels: [fpx, card, ewallet, duitnowqr, bnpl]
@@ -36,8 +38,6 @@ plugins:
   - EasyStore
 dev_docs: "https://devdocs.share-commerce.com/"
 popularity: 28
-verified_date: "2026-10-20"
-source: "https://share-commerce.com/"
 bnm:
   roles: [merchant-acquirer]
   entity: "Share Commerce Sdn Bhd"

@@ -1,8 +1,4 @@
 ---
-// Gateways an individual can join without SSM business registration (reader
-// request 2026-10-21). Static sibling of /best/fastest-settlement/. Lists only
-// gateways whose own page says so (gateway.no_ssm, quoted verbatim with source);
-// everything else is "not stated", never "no".
 export const prerender = true;
 
 import { getCollection } from "astro:content";
@@ -76,7 +72,6 @@ const api = new Map(entries.map((e) => [e.id, toApiGateway(e)]));
 const listed = entries
   .filter((e) => e.data.no_ssm && api.get(e.id)!.category !== "infrastructure" && api.get(e.id)!.category !== "platform")
   .map((e) => ({ e, g: api.get(e.id)!, s: e.data.no_ssm! }))
-  // cheapest first where an estimate exists, then by market presence
   .sort(
     (a, b) =>
       (a.g.est_fee_rm100 ?? Infinity) - (b.g.est_fee_rm100 ?? Infinity) ||

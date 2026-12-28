@@ -9,7 +9,7 @@ const GATEWAYS_DIR = join(__dirname, "../content/gateways");
 interface PostFile {
   file: string;
   raw: string;
-  fm: string; // frontmatter block
+  fm: string;
   body: string;
 }
 

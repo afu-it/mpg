@@ -4,13 +4,15 @@ website: https://www.hlb.com.my
 tagline: "HLB's eCommerce gateway with waived DuitNow QR"
 category: bank
 fees:
-  fpx: "Contact sales"
-  card: "Contact sales"
-  card_intl: "Contact sales"
-  ewallet: "—"
-  duitnowqr: "RM0"
-  setup: "Contact sales"
-  monthly: "Contact sales"
+  - source: "https://www.hlb.com.my/en/business-banking/group-sme-banking/deposit/merchant-services/e-commerce-payment.html"
+    checked: "2026-10-20"
+    fpx: "Contact sales"
+    card: "Contact sales"
+    card_intl: "Contact sales"
+    ewallet: "—"
+    duitnowqr: "RM0"
+    setup: "Contact sales"
+    monthly: "Contact sales"
 settlement: "Contact sales"
 min_txn: "—"
 channels: [card, duitnowqr, fpx]
@@ -25,8 +27,6 @@ features:
   api: true
   recurring: true
 popularity: 48
-verified_date: "2026-10-20"
-source: "https://www.hlb.com.my/en/business-banking/group-sme-banking/deposit/merchant-services/e-commerce-payment.html"
 bnm:
   roles: [bank]
   entity: "Hong Leong Bank Berhad"

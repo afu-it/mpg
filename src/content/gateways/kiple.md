@@ -4,13 +4,15 @@ website: https://kiple.com
 tagline: "Malaysian payment gateway with e-wallet and POS"
 logo: /logos/kiple.svg
 fees:
-  fpx: "RM1.00 (B2C), RM1.50 (B2B)"
-  card: "1.5% credit / 1.0% debit (local)"
-  card_intl: "3.20%"
-  ewallet: "1.5%–1.8%"
-  duitnowqr: "1.2%"
-  setup: "RM199 promo (normally RM500)"
-  monthly: "RM29 (waived if GTV > RM8,000)"
+  - source: "https://kiple.com/sme/"
+    checked: "2026-10-20"
+    fpx: "RM1.00 (B2C), RM1.50 (B2B)"
+    card: "1.5% credit / 1.0% debit (local)"
+    card_intl: "3.20%"
+    ewallet: "1.5%–1.8%"
+    duitnowqr: "1.2%"
+    setup: "RM199 promo (normally RM500)"
+    monthly: "RM29 (waived if GTV > RM8,000)"
 settlement: "Contact sales"
 min_txn: "—"
 category: gateway
@@ -41,6 +43,7 @@ plans:
       - { label: "DuitNow QR", value: "1.50%" }
       - { label: "E-wallets", value: "1.7% - 2.0%" }
     source: "https://kiple.com/sme/"
+    checked: "2026-10-20"
   - name: "Standard Package"
     eligibility: "RM199 promo one-time (normally RM500) + RM29/month (waived above RM8,000 GTV)"
     rows:
@@ -50,8 +53,7 @@ plans:
       - { label: "DuitNow QR", value: "1.20%" }
       - { label: "E-wallets", value: "1.50% - 1.80%" }
     source: "https://kiple.com/sme/"
-verified_date: "2026-10-20"
-source: "https://kiple.com/sme/"
+    checked: "2026-10-20"
 bnm:
   roles: [merchant-acquirer, emoney-issuer]
   entity: "Kiplepay Sdn Bhd (formerly known as Webonline Dot Com Sdn Bhd)"

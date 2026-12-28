@@ -6,12 +6,14 @@ tagline: "Maybank's bank-direct gateway: online banking, cards and DuitNow QR"
 logo_round: true
 category: bank
 fees:
-  fpx: "Contact sales"
-  card: "Contact sales"
-  ewallet: "—"
-  duitnowqr: "RM0"
-  setup: "RM0"
-  monthly: "Contact sales"
+  - source: "https://m2upay.maybank2u.com.my/assets/faq/index.html"
+    checked: "2026-07-17"
+    fpx: "Contact sales"
+    card: "Contact sales"
+    ewallet: "—"
+    duitnowqr: "RM0"
+    setup: "RM0"
+    monthly: "Contact sales"
 settlement: "Next business day"
 min_txn: "—"
 channels: [fpx, card, duitnowqr]
@@ -28,8 +30,6 @@ features:
   recurring: false
 webhooks: true
 popularity: 50
-verified_date: "2026-07-17"
-source: "https://m2upay.maybank2u.com.my/assets/faq/index.html"
 bnm:
   roles: [bank]
   entity: "Malayan Banking Berhad"

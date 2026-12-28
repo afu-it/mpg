@@ -13,7 +13,6 @@ import {
 } from "./seo-pages";
 import type { ApiGateway } from "./api";
 
-// minimal ApiGateway fixture factory (same pattern as recommend.test.ts)
 function gw(p: Partial<ApiGateway> & { slug: string }): ApiGateway {
   return {
     slug: p.slug,
@@ -132,7 +131,6 @@ describe("buildProfilePage", () => {
     expect(page.answerLine).toContain("As of 2026-07-02");
     expect(page.answerLine).toContain("cheap");
     expect(page.answerLine).toContain("RM1.10");
-    // no date, no answerLine (backwards compatible)
     expect(buildProfilePage(all, def).answerLine).toBeUndefined();
   });
 
@@ -150,7 +148,6 @@ describe("buildProfilePage", () => {
     const page = buildProfilePage(all, def);
     expect(page.ranked).toEqual([]);
     expect(page.faqs.some((f) => f.q.includes("cheapest"))).toBe(false);
-    // BNPL list ordered by popularity when nothing publishes rates
     expect(page.onRequest.map((m) => m.gateway.slug)).toEqual(["abnpl", "bbnpl"]);
   });
 
@@ -240,7 +237,7 @@ describe("buildVsPage", () => {
   });
 
   it("calls out channel differences both ways", () => {
-    const page = buildVsPage(pair); // cheap has ewallet, mid does not
+    const page = buildVsPage(pair);
     expect(page.verdicts.join(" ")).toContain("cheap also supports e-wallets");
   });
 
@@ -284,7 +281,7 @@ describe("alternativesTargets + buildAlternativesPage", () => {
     const targets = alternativesTargets(many);
     expect(targets.length).toBe(12);
     expect(targets.every((g) => g.category === "gateway")).toBe(true);
-    expect(targets[0].slug).toBe("quote"); // popularity 100
+    expect(targets[0].slug).toBe("quote");
   });
 
   it("page excludes the target, ranks cheapest first, dates the answer", () => {
@@ -335,9 +332,7 @@ describe("buildProfilePage data-built answers (SEO round 2026-10)", () => {
   it("cheapest page costs the same rates at each sale size", () => {
     const page = buildProfilePage(pool, cheapest);
     expect(page.byTicket.map((b) => b.ticket)).toEqual([20, 100, 500]);
-    // RM100 always agrees with the ranked list
     expect(page.byTicket[1].top.slug).toBe(page.ranked[0].gateway.slug);
-    // a flat RM1 FPX fee loses to 0.5% on RM20 (RM0.10) and wins on RM500 (RM2.50)
     expect(page.byTicket[0].top.slug).toBe("pct");
     expect(page.byTicket[2].top.slug).toBe("flat");
   });
@@ -349,7 +344,6 @@ describe("buildProfilePage data-built answers (SEO round 2026-10)", () => {
       expect(page.description.length).toBeGreaterThanOrEqual(110);
       expect(page.description.length).toBeLessThanOrEqual(160);
     }
-    // profiles without answerMeta keep their static copy
     expect(buildProfilePage(pool, PROFILES[0]).description).toBe(PROFILES[0].description);
   });
 

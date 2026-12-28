@@ -4,13 +4,15 @@ website: https://www.pbebank.com
 tagline: "Public Bank's bank-run online card gateway"
 category: bank
 fees:
-  fpx: "—"
-  card: "Contact sales"
-  card_intl: "Contact sales"
-  ewallet: "Contact sales"
-  duitnowqr: "Contact sales"
-  setup: "Contact sales"
-  monthly: "Contact sales"
+  - source: "https://apply.pbebank.com/MOSOnboardApp"
+    checked: "2026-10-20"
+    fpx: "—"
+    card: "Contact sales"
+    card_intl: "Contact sales"
+    ewallet: "Contact sales"
+    duitnowqr: "Contact sales"
+    setup: "Contact sales"
+    monthly: "Contact sales"
 settlement: "Contact sales"
 min_txn: "—"
 channels: [card, ewallet]
@@ -27,8 +29,6 @@ features:
   recurring: true
 webhooks: false
 popularity: 45
-verified_date: "2026-10-20"
-source: "https://apply.pbebank.com/MOSOnboardApp"
 bnm:
   roles: [bank]
   entity: "Public Bank Berhad"

@@ -1,16 +1,8 @@
-// Shared JSON-LD builders. Every url/item value carries a trailing slash so
-// structured data always matches the canonical and sitemap URL form.
-
 export interface Crumb {
   name: string;
-  /** site-relative path with trailing slash; omit on the current (last) crumb */
   path?: string;
 }
 
-/**
- * Compact sitewide Organization node. Uses the same @id as the homepage's
- * WebSite/Organization graph so Google merges them into one entity (spec 12).
- */
 export function organizationLd(site: string): object {
   const base = site.replace(/\/$/, "");
   return {
@@ -24,7 +16,6 @@ export function organizationLd(site: string): object {
   };
 }
 
-/** TechArticle for the /learn guides; dateModified = newest fee verification. */
 export function techArticleLd(
   site: string,
   path: string,

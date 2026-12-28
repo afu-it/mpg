@@ -1,8 +1,4 @@
 ---
-// Blog post pages (spec 15). Prose is evergreen markdown; the dated answer box
-// and fee table render LIVE directory data for the gateways a post declares,
-// so published numbers can never drift from /gateways. Literal pillar routes
-// (fees-pricing.astro, ...) take precedence over this dynamic route.
 export const prerender = true;
 
 import { getCollection, render } from "astro:content";
@@ -26,8 +22,6 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const d = entry.data;
 const locale = getLocale(Astro);
-// BM overlay (src/content/posts-ms/<id>.md): text only; dates, gateways and
-// sources stay on the English entry. Missing file or empty body -> English.
 const ms = await postMsEntry(entry.id, locale);
 const title = ms?.data.title ?? d.title;
 const description = ms?.data.description ?? d.description;
@@ -35,7 +29,6 @@ const faq = ms && ms.data.faq.length > 0 ? ms.data.faq : d.faq;
 const imageAlt = ms?.data.imageAlt ?? d.imageAlt;
 const shown = ms?.body?.trim() ? ms : entry;
 const { Content, headings } = await render(shown);
-// table of contents: the post's own section headings
 const toc = headings.filter((h) => h.depth === 2);
 const words = (shown.body ?? "").split(/\s+/).filter(Boolean).length;
 const mins = Math.max(1, Math.round(words / 220));
@@ -99,14 +92,12 @@ const T = tr(locale, {
   },
 });
 const showDate = (iso: string) => (locale === "ms" ? formatDate(iso, locale) : iso);
-// fee cells keep their figures; only the "Contact sales" placeholder is translated
 const fee = (v: string | undefined) => (locale === "ms" && v === "Contact sales" ? "Hubungi jualan" : v);
 
 const site = (Astro.site?.href ?? "https://malaysiapg.com.my/").replace(/\/$/, "");
 const path = `/blog/${entry.id}/`;
 const cluster = clusterBySlug(d.cluster);
 
-// dated quick-answer lines (GEO): generated from live data at build time
 const all = (await getCollection("gateways")) as unknown as GatewayEntryLike[];
 const featured = d.gateways
   .map((s) => all.find((e) => e.id === s))

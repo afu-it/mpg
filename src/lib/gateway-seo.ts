@@ -1,22 +1,12 @@
-/**
- * SERP title + meta description for a gateway detail page (/gateway/<slug>/),
- * built from the gateway's own published fees so the search snippet shows the
- * numbers people search for ("<brand> fees", "<brand> charges").
- *
- * Pure: no Astro imports, so the Vitest suite can run it over every gateway file.
- * Only real published values are used: a value must contain a digit and must not
- * be "Contact sales", "—" or an indicative third-party rate (marked "*").
- * Targets: title 30-65 chars, description 110-160 chars, in both locales.
- */
 import type { Locale } from "../i18n/locale";
 
 export interface GatewaySeoInput {
-  brand: string; // display base name, no parenthetical note (splitName().base)
-  tagline: string; // localized tagline
-  settlement: string; // localized settlement text
-  verified_date: string; // ISO date, the year goes in the title
+  brand: string;
+  tagline: string;
+  settlement: string;
+  verified_date: string;
   fees: { fpx: string; card: string; ewallet: string; setup: string; monthly: string };
-  others: number; // how many other gateways the site compares against
+  others: number;
 }
 
 export const TITLE_MIN = 30;
@@ -26,7 +16,6 @@ export const DESC_MAX = 160;
 
 const dashes = (s: string) => s.replace(/\s*[–—]\s*/g, (m) => (m.trim() === m ? "-" : " - "));
 
-/** A published value: has a digit, is not on request, not an indicative "*" rate. */
 export function isPublished(v: string | undefined): v is string {
   if (!v) return false;
   const t = v.trim();
@@ -34,7 +23,6 @@ export function isPublished(v: string | undefined): v is string {
   return !/contact sales|hubungi jualan/i.test(t);
 }
 
-/** Per-transaction fee, cut to its headline figure: no parenthetical notes, first clause only. */
 function shortRate(v: string, locale: Locale): string {
   let s = v.replace(/\s*\([^)]*\)/g, "").split(/[,;]/)[0].trim();
   s = dashes(s).replace(/^From /, "from ");
@@ -47,7 +35,6 @@ function shortRate(v: string, locale: Locale): string {
   return s;
 }
 
-/** Setup/annual fee: only clean values (a parenthetical like "(waived)" changes the meaning, so skip those). */
 function cleanFixed(v: string, locale: Locale): string | null {
   if (!isPublished(v) || v.includes("(")) return null;
   let s = dashes(v.trim());
@@ -68,7 +55,6 @@ function shortSettlement(v: string): string | null {
   return s.length && s.length <= 30 ? s : null;
 }
 
-// settlement can be words ("Same-day", "Next business day"), so no digit check here
 function isPublishedText(v: string | undefined): v is string {
   if (!v) return false;
   const t = v.trim();
@@ -84,7 +70,7 @@ const W = {
     noMonthly: "no monthly fee",
     setup: (v: string) => `setup fee ${v}`,
     monthly: (v: string) => `platform fee ${v}`,
-    settle: (s: string) => (/^T\+/.test(s) ? `${s} settlement` : `settlement ${s}`),
+    settle: (s: string) => (s.startsWith("T+") ? `${s} settlement` : `settlement ${s}`),
     titleFees: (b: string, y: string, list: string) => `${b} fees ${y}: ${list}`,
     titleFallback: [
       (b: string) => `${withMy(b)} fees, features and setup | MPG`,
@@ -134,7 +120,6 @@ const W = {
   },
 } as const;
 
-// "<brand> Malaysia", without doubling it for names like "UOB Malaysia"
 const withMy = (b: string) => (/\bMalaysia$/.test(b) ? b : `${b} Malaysia`);
 const sentence = (s: string) => {
   const t = s.trim().replace(/[.\s]+$/, "");
@@ -149,7 +134,6 @@ const closest = (c: string[], min: number, max: number) =>
     return off(s) < off(best) ? s : best;
   });
 
-/** Per-transaction channels with a published fee, in SERP priority order. */
 function channels(i: GatewaySeoInput, locale: Locale): string[] {
   const w = W[locale];
   const out: string[] = [];
@@ -159,7 +143,6 @@ function channels(i: GatewaySeoInput, locale: Locale): string[] {
   return out;
 }
 
-/** Setup/monthly fee phrases ("no setup or monthly fee" when both are a plain RM0). */
 function fixedFees(i: GatewaySeoInput, locale: Locale): string[] {
   const w = W[locale];
   const setup = cleanFixed(i.fees.setup, locale);
@@ -179,12 +162,11 @@ export function gatewaySeoTitle(i: GatewaySeoInput, locale: Locale): string {
   for (let k = ch.length; k >= 1; k--) {
     const list = ch.slice(0, k).join(", ");
     candidates.push(`${w.titleFees(i.brand, year, list)} | MPG`);
-    candidates.push(`${w.titleFees(withMy(i.brand), year, list)} | MPG`); // pads a short title
+    candidates.push(`${w.titleFees(withMy(i.brand), year, list)} | MPG`);
     candidates.push(w.titleFees(i.brand, year, list));
   }
   for (const f of w.titleFallback) candidates.push(f(i.brand));
   candidates.splice(0, candidates.length, ...new Set(candidates));
-  // prefer more channels; within a channel count, the short-brand form unless it is under the minimum
   return candidates.find(inTitle) ?? closest(candidates, TITLE_MIN, TITLE_MAX);
 }
 
@@ -197,19 +179,16 @@ export function gatewaySeoDescription(i: GatewaySeoInput, locale: Locale): strin
   const candidates: string[] = [];
 
   if (ch.length) {
-    // FPX, card, e-wallet, setup/monthly, settlement; shorten by dropping from the end
     const parts = [...ch, ...fixedFees(i, locale), ...(settle ? [w.settle(settle)] : [])];
     const tails = w.tails(i.others);
     const bodies: string[] = [];
     for (let k = parts.length; k >= 1; k--) bodies.push(sentence(w.descLead(i.brand, year) + parts.slice(0, k).join(", ")));
     for (const b of bodies) for (const t of tails) candidates.push(`${b} ${t}`);
-    // too short even with every figure: add the tagline as context
     for (const b of bodies) for (const t of tails) candidates.push(`${b} ${tagline} ${t}`);
   } else {
     const anyOnRequest = Object.values(i.fees).some((v) => /contact sales/i.test(v));
     const extras = [
       ...(anyOnRequest ? [w.onRequest] : []),
-      // skip "no setup fee" when the tagline already says it
       ...(/setup/i.test(i.tagline) ? [] : fixedFees(i, locale)),
       ...(settle ? [w.settle(settle)] : []),
     ];

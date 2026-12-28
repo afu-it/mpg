@@ -5,13 +5,15 @@ dev_docs: https://apidocs.ahapay.my/
 tagline: "Scan-to-pay BNPL; merchant paid upfront, zero risk"
 logo: /logos/ahapay.svg
 fees:
-  fpx: "—"
-  card: "—"
-  ewallet: "—"
-  duitnowqr: "—"
-  bnpl: "6%"
-  setup: "RM0"
-  monthly: "RM0"
+  - source: "https://ahapay.my/merchants"
+    checked: "2026-10-20"
+    fpx: "—"
+    card: "—"
+    ewallet: "—"
+    duitnowqr: "—"
+    bnpl: "6%"
+    setup: "RM0"
+    monthly: "RM0"
 settlement: "Contact sales"
 min_txn: "RM50"
 category: bnpl
@@ -21,8 +23,6 @@ features:
   api: true
   recurring: false
 popularity: 10
-verified_date: "2026-10-20"
-source: "https://ahapay.my/merchants"
 notes: "Re-verified 2026-10-20 on the official merchants FAQ: AhaPay charges only an MDR of 6% per transaction, and from 1 June 2026 an 8% SST applies on the MDR amount (official worked example: RM2,000 sale less 6% MDR and 8% SST on the MDR pays out RM1,870.40). The bnpl value is the merchant MDR before SST. No setup or monthly fee is mentioned. Customer purchase limits run from RM50 up to RM3,500 and vary by merchant; payouts follow an agreed schedule."
 ---
 

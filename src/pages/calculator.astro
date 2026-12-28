@@ -1,6 +1,4 @@
 ---
-// Fee calculator (spec 12 item 5): user-entered ticket size against every
-// gateway's officially published rates, through the same fees.ts engine.
 export const prerender = true;
 
 import { getCollection } from "astro:content";
@@ -35,7 +33,7 @@ const T = tr(locale, {
     thCost: "Est. cost / sale",
     thPct: "Effective %",
     howH: "How the estimate works",
-    how: 'Each cost is max(amount × rate, minimum fee) plus any flat add-on the provider publishes, exactly as on the rest of this site. The blended view weights FPX 50%, card 30% and e-wallet 20%, and only includes gateways whose official rates cover enough channels to compare honestly. Third-party or indicative rates (marked * in the directory) and "Contact sales" providers are excluded rather than guessed. Estimates are not quotes: confirm current pricing with the provider.',
+    how: 'Each cost is amount × rate, never below the published minimum fee or above the published maximum, plus any flat add-on the provider publishes, exactly as on the rest of this site. The blended view weights FPX 50%, card 30% and e-wallet 20%, and only includes gateways whose official rates cover enough channels to compare honestly. Third-party or indicative rates (marked * in the directory) and "Contact sales" providers are excluded rather than guessed. Estimates are not quotes: confirm current pricing with the provider.',
     table: "Browse the full table",
     choose: "Help me choose",
     mdr: "What is MDR?",
@@ -63,7 +61,7 @@ const T = tr(locale, {
     thCost: "Anggaran caj / jualan",
     thPct: "% sebenar",
     howH: "Cara anggaran ini dikira",
-    how: 'Setiap caj dikira sebagai max(jumlah × kadar, caj minimum) campur apa-apa caj tetap tambahan yang gateway siarkan, sama seperti di seluruh laman ini. Pilihan Campuran kira FPX 50%, kad 30% dan e-wallet 20%, dan hanya masukkan gateway yang kadar rasminya meliputi cukup cara bayaran untuk dibanding dengan adil. Kadar pihak ketiga atau anggaran (ditanda * dalam direktori) dan gateway "Hubungi jualan" tidak dimasukkan, kami tak teka angkanya. Anggaran ini bukan sebut harga: sahkan harga terkini dengan gateway.',
+    how: 'Setiap caj dikira sebagai jumlah × kadar, tidak kurang daripada caj minimum dan tidak lebih daripada caj maksimum gateway itu, campur apa-apa caj tetap tambahan yang disiarkan, sama seperti di seluruh laman ini. Pilihan Campuran kira FPX 50%, kad 30% dan e-wallet 20%, dan hanya masukkan gateway yang kadar rasminya meliputi cukup cara bayaran untuk dibanding dengan adil. Kadar pihak ketiga atau anggaran (ditanda * dalam direktori) dan gateway "Hubungi jualan" tidak dimasukkan, kami tak teka angkanya. Anggaran ini bukan sebut harga: sahkan harga terkini dengan gateway.',
     table: "Lihat jadual penuh",
     choose: "Bantu saya pilih",
     mdr: "Apa itu MDR (caj transaksi)?",
@@ -71,7 +69,6 @@ const T = tr(locale, {
 });
 
 const entries = (await getCollection("gateways")) as unknown as GatewayEntryLike[];
-// logo files, same lookup as components/Logo.astro (svg preferred over raster)
 const logoFiles = import.meta.glob<{ default: ImageMetadata }>("/src/assets/logos/*.{svg,png,webp}", { eager: true });
 const logoBySlug: Record<string, string> = {};
 for (const [path, mod] of Object.entries(logoFiles)) {
@@ -81,7 +78,6 @@ for (const [path, mod] of Object.entries(logoFiles)) {
 const roundSlugs = new Set(
   (await getCollection("gateways")).filter((g) => g.data.logo_round).map((g) => g.id),
 );
-// slim embed: the client only needs fee strings + identity
 const data = entries.map((e) => {
   const g = toApiGateway(e);
   return {

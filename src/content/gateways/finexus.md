@@ -4,13 +4,15 @@ website: https://www.finexusgroup.com
 dev_docs: https://sandbox.finexusgroup.com/myxaas/docs/get-started/
 tagline: "Kayaaku card and DuitNow QR acquiring with no setup fees"
 fees:
-  fpx: "—"
-  card: "Contact sales"
-  card_intl: "Contact sales"
-  ewallet: "—"
-  duitnowqr: "Contact sales"
-  setup: "RM0"
-  monthly: "RM0"
+  - source: "https://www.finexusgroup.com/businesses/payments"
+    checked: "2026-10-20"
+    fpx: "—"
+    card: "Contact sales"
+    card_intl: "Contact sales"
+    ewallet: "—"
+    duitnowqr: "Contact sales"
+    setup: "RM0"
+    monthly: "RM0"
 settlement: "T+2"
 min_txn: "—"
 channels: [card, duitnowqr]
@@ -26,8 +28,6 @@ features:
   api: true
   recurring: true
 popularity: 38
-verified_date: "2026-10-20"
-source: "https://www.finexusgroup.com/businesses/payments"
 bnm:
   roles: [merchant-acquirer, emoney-issuer]
   entity: "FINEXUS Cards Sdn Bhd (formerly known as MAA Cards Sdn Bhd)"

@@ -6,14 +6,16 @@ tagline: "World's first Shariah-compliant payment gateway"
 logo: /logos/payhalal.svg
 logo_round: true
 fees:
-  fpx: "2.00% or RM1.50 (Basic)"
-  card: "3.00% credit / 2.60% debit (Basic)"
-  card_intl: "5.00% + USD0.30 (Basic)"
-  ewallet: "1.50%"
-  duitnowqr: "1.50%"
-  bnpl: "6.50%"
-  setup: "Free (Basic); up to RM1,500 (higher tiers)"
-  monthly: "Free (Basic); RM300–RM3,000/year (higher tiers)"
+  - source: "https://payhalal.my/home_v3/pricing/"
+    checked: "2026-10-20"
+    fpx: "2.00% or RM1.50 (Basic)"
+    card: "3.00% credit / 2.60% debit (Basic)"
+    card_intl: "5.00% + USD0.30 (Basic)"
+    ewallet: "1.50%"
+    duitnowqr: "1.50%"
+    bnpl: "6.50%"
+    setup: "Free (Basic); up to RM1,500 (higher tiers)"
+    monthly: "Free (Basic); RM300–RM3,000/year (higher tiers)"
 settlement: "Contact sales"
 min_txn: "—"
 category: gateway
@@ -32,6 +34,7 @@ plans:
       - { label: "E-wallets", value: "1.50%" }
       - { label: "BNPL", value: "6.50%" }
     source: "https://payhalal.my/home_v3/pricing/"
+    checked: "2026-10-20"
   - name: "Plus"
     eligibility: "RM350 setup + RM300/year"
     rows:
@@ -40,6 +43,7 @@ plans:
       - { label: "E-wallets", value: "1.50%" }
       - { label: "BNPL", value: "6.50%" }
     source: "https://payhalal.my/home_v3/pricing/"
+    checked: "2026-10-20"
   - name: "Pro"
     eligibility: "RM1,000 setup + RM600/year"
     rows:
@@ -48,6 +52,7 @@ plans:
       - { label: "E-wallets", value: "1.50%" }
       - { label: "BNPL", value: "6.50%" }
     source: "https://payhalal.my/home_v3/pricing/"
+    checked: "2026-10-20"
   - name: "Advanced"
     eligibility: "RM1,500 setup + RM3,000/year, high volume"
     rows:
@@ -56,8 +61,7 @@ plans:
       - { label: "E-wallets", value: "1.50%" }
       - { label: "BNPL", value: "6.50%" }
     source: "https://payhalal.my/home_v3/pricing/"
-verified_date: "2026-10-20"
-source: "https://payhalal.my/home_v3/pricing/"
+    checked: "2026-10-20"
 bnm:
   roles: [merchant-acquirer]
   entity: "Souqa Fintech Sdn Bhd"

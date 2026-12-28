@@ -5,13 +5,15 @@ tagline: "All-in-one payment platform for Malaysian businesses"
 logo: /logos/ringgitpay.svg
 logo_round: true
 fees:
-  fpx: "From RM1.00"
-  card: "Contact sales"
-  card_intl: "Contact sales"
-  ewallet: "Contact sales"
-  duitnowqr: "Contact sales"
-  setup: "RM0"
-  monthly: "Contact sales"
+  - source: "https://ringgitpay.biz/pricing/"
+    checked: "2026-10-20"
+    fpx: "From RM1.00"
+    card: "Contact sales"
+    card_intl: "Contact sales"
+    ewallet: "Contact sales"
+    duitnowqr: "Contact sales"
+    setup: "RM0"
+    monthly: "Contact sales"
 settlement: "Contact sales"
 min_txn: "—"
 category: gateway
@@ -23,8 +25,6 @@ features:
 plugins:
   - WooCommerce
 popularity: 14
-verified_date: "2026-10-20"
-source: "https://ringgitpay.biz/pricing/"
 bnm:
   roles: [merchant-acquirer]
   entity: "RinggitPay Sdn. Bhd."

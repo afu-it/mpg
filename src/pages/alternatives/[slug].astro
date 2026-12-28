@@ -1,7 +1,4 @@
 ---
-// "Alternatives to X" pages (spec 12 item 7): one per big-brand gateway,
-// derived from popularity (alternativesTargets), ranked via recommend()
-// through buildAlternativesPage. Same engine, same honesty rules.
 export const prerender = true;
 
 import { getCollection } from "astro:content";
@@ -56,7 +53,6 @@ const T = tr(locale, {
     altOf: (n: string) => `Pilihan lain selain ${n}`,
   },
 });
-// taglines in the page language (BM overlay when present)
 const taglines = new Map(
   await Promise.all(
     page.ranked.map(async (m) => [m.gateway.slug, await gatewayTagline({ id: m.gateway.slug, data: m.gateway }, locale)] as const),

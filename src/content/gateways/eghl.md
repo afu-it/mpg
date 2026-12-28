@@ -4,14 +4,16 @@ website: https://my.nttdatapay.com/en/payment-services/adaptis-e-commerce
 tagline: "ASEAN payment gateway for cards, FPX, e-wallets and BNPL"
 logo: /logos/eghl.svg
 fees:
-  fpx: "1.6%–2.4% *"
-  card: "1.4%–2.4% *"
-  card_intl: "3% *"
-  ewallet: "1.2%–1.5% *"
-  duitnowqr: "1.5% *"
-  bnpl: "Contact sales"
-  setup: "from RM499 *"
-  monthly: "RM25/month *"
+  - source: "https://my.nttdatapay.com/en/payment-services/adaptis-e-commerce"
+    checked: "2026-10-20"
+    fpx: "1.6%–2.4% *"
+    card: "1.4%–2.4% *"
+    card_intl: "3% *"
+    ewallet: "1.2%–1.5% *"
+    duitnowqr: "1.5% *"
+    bnpl: "Contact sales"
+    setup: "from RM499 *"
+    monthly: "RM25/month *"
 settlement: "Weekly (W+4 business days)"
 min_txn: "—"
 category: gateway
@@ -41,8 +43,6 @@ plugins:
   - EasyStore
 dev_docs: "https://bitbucket.org/eghl/merchantapi"
 popularity: 82
-verified_date: "2026-10-20"
-source: "https://my.nttdatapay.com/en/payment-services/adaptis-e-commerce"
 bnm:
   roles: [merchant-acquirer]
   entity: "NTT DATA ePayments Sdn Bhd"

@@ -4,12 +4,14 @@ website: https://gkash.com
 tagline: "BNM-licensed open payment platform for SMEs"
 logo: /logos/gkash.svg
 fees:
-  fpx: "From 1.00%"
-  card: "From 1.80% (min RM0.60)"
-  ewallet: "From 1.00%"
-  duitnowqr: "Contact sales"
-  setup: "Contact sales"
-  monthly: "Contact sales"
+  - source: "https://gkash.com/faq_1/"
+    checked: "2026-10-20"
+    fpx: "From 1.00%"
+    card: "From 1.80% (min RM0.60)"
+    ewallet: "From 1.00%"
+    duitnowqr: "Contact sales"
+    setup: "Contact sales"
+    monthly: "Contact sales"
 settlement: "T+2"
 min_txn: "—"
 category: gateway
@@ -24,8 +26,6 @@ plugins:
   - OpenCart
 dev_docs: "https://doc.gkash.my/"
 popularity: 38
-verified_date: "2026-10-20"
-source: "https://gkash.com/faq_1/"
 bnm:
   roles: [merchant-acquirer, emoney-issuer]
   entity: "Gkash Sdn Bhd"

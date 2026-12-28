@@ -1,100 +1,97 @@
-/**
- * Fee math for the gateway directory.
- *
- * A fee string like "1.2% + RM1.00" or "RM1.00" or "1.5% / RM1.00" is parsed
- * into structured components, then turned into a real ringgit COST for a given
- * transaction size. This avoids the old trap of averaging a flat ringgit fee
- * and a percentage together as if they shared a unit.
- *
- *   cost(ticket) = max(ticket * pct/100, floor) + fixed
- *
- * Unknown ("Contact sales", "—") and indicative ("* ") values are handled
- * explicitly so they can be excluded from a trustworthy ranking.
- */
-
 export interface FeeShape {
-  /** percentage component, e.g. 2.0 for "2%". Range strings use the midpoint. */
   pct: number;
-  /** additive flat ringgit, e.g. the RM1.00 in "1.2% + RM1.00". */
   fixed: number;
-  /** minimum charge / "whichever greater" floor, e.g. RM1.00 in "1.5% / RM1.00". */
   floor: number;
-  /** false for "Contact sales", "—", "", or anything unparseable. */
+  cap: number;
   known: boolean;
-  /** true when the source string carries a trailing "*" (third-party/indicative). */
   indicative: boolean;
 }
 
-const UNKNOWN: FeeShape = { pct: 0, fixed: 0, floor: 0, known: false, indicative: false };
+const UNKNOWN: FeeShape = { pct: 0, fixed: 0, floor: 0, cap: Infinity, known: false, indicative: false };
 
-/** Representative ticket size (RM) used for the headline blended cost. */
 export const REF_TICKET = 100;
 
-/** Channel weights for the blended gateway cost (FPX-dominant Malaysian SME mix). */
 export const CHANNEL_WEIGHTS = { fpx: 0.5, card: 0.3, ewallet: 0.2 } as const;
 
-/** Parse a human fee string into structured {pct, fixed, floor, known, indicative}. */
-export function parseFeeShape(value: string): FeeShape {
-  if (!value) return { ...UNKNOWN };
-  let s = value.trim();
-  if (!s) return { ...UNKNOWN };
+const UNPUBLISHED = /^(?:—|Contact sales|Interchange\+\+)?$/i;
 
-  // indicative marker: trailing "*"
-  const indicative = /\*/.test(s);
-  s = s.replace(/\*/g, " ").trim();
+const NUMBER = String.raw`\d+(?:,\d{3})*(?:\.\d+)?`;
+const RATE = String.raw`${NUMBER}\s*%(?:\s*[-–—]\s*${NUMBER}\s*%)?`;
+const SUM = String.raw`(?:${RATE}|(?:RM|USD)\s*${NUMBER})(?:\s*\+\s*(?:${RATE}|(?:RM|USD)\s*${NUMBER}))*`;
+const CASE = String.raw`(?:\s+(?:credit|debit)\b|\s*\((?:B2[BC]|[^()\d])+\))`;
 
-  // not offered / unpublished / quote-only
-  if (/contact|quote|n\/a/i.test(s) || s === "—" || s === "-") return { ...UNKNOWN };
+const FEE_PER_SALE = new RegExp(
+  [
+    String.raw`^(?:from\s+)?(?<sum>${SUM})`,
+    String.raw`(?:\s*(?:/|or)\s*RM\s*(?<orAtLeast>${NUMBER}))?`,
+    String.raw`(?:\s*\(min RM\s*(?<min>${NUMBER})\))?`,
+    String.raw`(?:\s*\(max RM\s*(?<max>${NUMBER})\))?`,
+    String.raw`${CASE}*(?:\s*\(${NUMBER}%\s[^()%]+\))?`,
+    String.raw`(?:\s*[/,]\s*${SUM}${CASE}+)*$`,
+  ].join(""),
+  "i",
+);
 
-  // percentage: a range "a% – b%" uses the midpoint; else the first percentage.
-  let pct = 0;
-  const range = s.match(/([\d.]+)\s*%\s*[-–—]\s*([\d.]+)\s*%/);
-  if (range) {
-    pct = (parseFloat(range[1]) + parseFloat(range[2])) / 2;
-  } else {
-    const pctMatch = s.match(/([\d.]+)\s*%/);
-    if (pctMatch) pct = parseFloat(pctMatch[1]);
-  }
+const NOTE = String.raw`\s*\((?:RM\s*${NUMBER} waived|normally RM\s*${NUMBER}|waived if GTV > RM\s*${NUMBER}|(?:1st year|year \d|[^()\d])+)\)`;
 
-  let fixed = 0;
-  let floor = 0;
+const FIXED_FEE = new RegExp(
+  [
+    String.raw`^(?:from\s+)?(?:Free|RM\s*(?<charge>${NUMBER}))(?:/month|(?<yearly>/(?:year|yr)))?(?:\s+promo)?`,
+    String.raw`(?<waived>\s*\(waived(?: during promo)?\))?(?:${NOTE})*`,
+    String.raw`(?:\s*[;–-]\s*(?:up to\s+)?RM\s*${NUMBER}(?:/year)?(?:${NOTE})*)*$`,
+  ].join(""),
+  "i",
+);
 
-  if (pct > 0) {
-    // additive flat: "+ RMx" or "RMx +"
-    const additive = s.match(/\+\s*RM\s*([\d.]+)/i) || s.match(/RM\s*([\d.]+)\s*\+/i);
-    // floor ("whichever greater" / min): "/ RMx", "or RMx", "min RMx"
-    const floorMatch = s.match(/(?:\/|\bor\b|\bmin\b)\s*RM\s*([\d.]+)/i);
-    if (additive) fixed = parseFloat(additive[1]);
-    else if (floorMatch) floor = parseFloat(floorMatch[1]);
-  } else {
-    // no percentage -> a flat ringgit fee; take the FIRST RM amount (B2C / lower tier)
-    const rm = s.match(/RM\s*([\d.]+)/i);
-    if (!rm) return { ...UNKNOWN };
-    fixed = parseFloat(rm[1]);
-  }
+const amount = (text: string) => Number(text.replaceAll(",", ""));
+const total = (amounts: number[]) => amounts.reduce((sum, each) => sum + each, 0);
 
-  return { pct, fixed, floor, known: true, indicative };
+function middleRate(rate: string): number {
+  const ends = rate.split(/[-–—]/).map((end) => amount(end.replace("%", "")));
+  return total(ends) / ends.length;
 }
 
-/** Real ringgit cost of a single channel for a transaction of `ticket` size. */
+export function parseFeeShape(value: string): FeeShape {
+  const text = value.replace("*", "").trim();
+  if (UNPUBLISHED.test(text)) return UNKNOWN;
+
+  const fee = FEE_PER_SALE.exec(text)?.groups;
+  const parts = fee?.sum.split("+").map((part) => part.trim()) ?? [];
+  const rates = parts.filter((part) => part.endsWith("%"));
+  const floor = fee?.orAtLeast ?? fee?.min;
+  if (!fee || (!rates.length && (floor ?? fee.max))) throw new Error(`cannot work out a cost from all of "${value}"`);
+  if (parts.some((part) => /^USD/i.test(part))) return UNKNOWN;
+
+  return {
+    pct: total(rates.map(middleRate)),
+    fixed: total(parts.filter((part) => !rates.includes(part)).map((part) => amount(part.replace(/^RM/i, "")))),
+    floor: amount(floor ?? "0"),
+    cap: fee.max ? amount(fee.max) : Infinity,
+    known: true,
+    indicative: value.includes("*"),
+  };
+}
+
+export function fixedCost(value: string): number {
+  const text = value.replace("*", "").trim();
+  if (UNPUBLISHED.test(text)) return Infinity;
+
+  const fee = FIXED_FEE.exec(text)?.groups;
+  if (!fee) throw new Error(`cannot work out a cost from all of "${value}"`);
+  if (fee.waived) return 0;
+  return amount(fee.charge ?? "0") / (fee.yearly ? 12 : 1);
+}
+
 export function effectiveCost(shape: FeeShape, ticket: number): number {
   if (!shape.known) return Infinity;
   const pctCost = (ticket * shape.pct) / 100;
-  return Math.max(pctCost, shape.floor) + shape.fixed;
+  return Math.min(Math.max(pctCost, shape.floor), shape.cap) + shape.fixed;
 }
 
-/** Parse and compute the effective ringgit cost in one call. */
 export function effectiveCostAt(value: string, ticket: number): number {
   return effectiveCost(parseFeeShape(value), ticket);
 }
 
-/**
- * Blended, weighted ringgit cost for a gateway on a reference ticket, with
- * eligibility gating: a gateway is only `rankable` when it publishes official
- * (non-indicative) rates for FPX + at least one of card/e-wallet, OR for both
- * card and e-wallet. Single-channel, indicative-only, and "Contact sales"
- * gateways are not rankable (cost = Infinity) so they never lead a fee ranking.
- */
 export function gatewayCost(
   fees: { fpx?: string; card?: string; ewallet?: string },
   ticket: number = REF_TICKET,

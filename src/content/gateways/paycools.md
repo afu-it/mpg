@@ -3,13 +3,15 @@ name: PayCools
 website: https://www.paycools.com.my
 tagline: "BNM-registered Malaysian payment gateway with free setup"
 fees:
-  fpx: "Contact sales"
-  card: "Contact sales"
-  card_intl: "Contact sales"
-  ewallet: "Contact sales"
-  duitnowqr: "Contact sales"
-  setup: "RM0"
-  monthly: "Contact sales"
+  - source: "https://www.paycools.com.my"
+    checked: "2026-07-17"
+    fpx: "Contact sales"
+    card: "Contact sales"
+    card_intl: "Contact sales"
+    ewallet: "Contact sales"
+    duitnowqr: "Contact sales"
+    setup: "RM0"
+    monthly: "Contact sales"
 settlement: "Contact sales"
 min_txn: "—"
 channels: [fpx, card, ewallet, duitnowqr]
@@ -26,8 +28,6 @@ features:
 webhooks: true
 dev_docs: https://docs.paycools.com.my/
 popularity: 22
-verified_date: "2026-07-17"
-source: "https://www.paycools.com.my"
 bnm:
   roles: [merchant-acquirer]
   entity: "Micro Bluetech Sdn Bhd"

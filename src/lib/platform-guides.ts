@@ -1,6 +1,3 @@
-// Platform guide registry (spec 12 slice H): gateways with an official plugin
-// for an e-commerce platform. Add a platform by adding an entry here.
-
 export interface PlatformDef {
   slug: string;
   plugin: string; // exact value in gateway plugins[]
@@ -9,7 +6,6 @@ export interface PlatformDef {
   description: string;
   intro: string;
   note: string;
-  /** Bahasa Malaysia twins of the reader-facing copy (shown on /ms/ pages) */
   ms: { title: string; description: string; intro: string; note: string };
 }
 

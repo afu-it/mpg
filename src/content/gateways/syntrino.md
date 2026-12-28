@@ -3,12 +3,14 @@ name: Syntrino Solutions
 website: https://syntrinos.com
 tagline: "API gateway for FPX and Malaysian e-wallets"
 fees:
-  fpx: "Contact sales"
-  card: "—"
-  ewallet: "Contact sales"
-  duitnowqr: "—"
-  setup: "Contact sales"
-  monthly: "Contact sales"
+  - source: "https://syntrinos.com"
+    checked: "2026-10-21"
+    fpx: "Contact sales"
+    card: "—"
+    ewallet: "Contact sales"
+    duitnowqr: "—"
+    setup: "Contact sales"
+    monthly: "Contact sales"
 settlement: "Contact sales"
 min_txn: "—"
 category: gateway
@@ -23,13 +25,11 @@ features:
   api: true
   recurring: false
 popularity: 10
-verified_date: "2026-10-21"
 bnm:
   roles: [merchant-acquirer]
   entity: "Syntrino Solutions Sdn Bhd"
   checked: "2026-10-21"
   evidence: "https://syntrinos.com/service-agreement/"
-source: "https://syntrinos.com"
 notes: "Verified 2026-10-21 on https://syntrinos.com. The site lists FPX online banking and e-wallets ('Touch'n Go, GrabPay, Boost, and others') via developer APIs, with a merchant dashboard. No rates are published; fees, settlement and payout terms are set in schedules attached to each merchant agreement, so all fees are Contact sales. Card payments and DuitNow QR are not listed. Its service agreement (https://syntrinos.com/service-agreement/) states the company 'is regulated by the Central Bank of Malaysia (Bank Negara Malaysia) as a Non-Bank Merchant Acquiring Services provider'. Operated by Syntrino Solutions Sdn Bhd (201501023845 / 1149174-D), Kuala Lumpur."
 ---
 

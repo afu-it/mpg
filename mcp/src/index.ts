@@ -1,9 +1,3 @@
-// MPG MCP server — a standalone Cloudflare Worker (NOT the Astro app, which stays
-// static). It exposes the Malaysia-payment-gateway directory to AI coding agents
-// over the Model Context Protocol (Streamable HTTP at /mcp).
-//
-// Data source: the static JSON API the site already publishes
-// (GET <MPG_API_BASE>/api/gateways.json), cached per isolate. One source of truth.
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { McpAgent } from "agents/mcp";
 import { z } from "zod";
@@ -62,7 +56,6 @@ async function getDirectory(env: Env): Promise<ApiPayload> {
   return data;
 }
 
-// compact view for list/compare results
 function slim(g: ApiGateway) {
   return {
     slug: g.slug,

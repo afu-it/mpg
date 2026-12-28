@@ -4,13 +4,15 @@ website: https://www.rhbgroup.com/rhbpay
 tagline: "RHB Pay: RHB's bank-owned unified online payment gateway"
 category: bank
 fees:
-  fpx: "Contact sales"
-  card: "Contact sales"
-  card_intl: "Contact sales"
-  ewallet: "—"
-  duitnowqr: "—"
-  setup: "Contact sales"
-  monthly: "Contact sales"
+  - source: "https://www.rhbgroup.com/rhbpay"
+    checked: "2026-10-20"
+    fpx: "Contact sales"
+    card: "Contact sales"
+    card_intl: "Contact sales"
+    ewallet: "—"
+    duitnowqr: "—"
+    setup: "Contact sales"
+    monthly: "Contact sales"
 settlement: "Real-time or next day (depends on payment mode)"
 min_txn: "—"
 channels: [fpx, card]
@@ -23,8 +25,6 @@ features:
   api: true
   recurring: false
 popularity: 48
-verified_date: "2026-10-20"
-source: "https://www.rhbgroup.com/rhbpay"
 bnm:
   roles: [bank]
   entity: "RHB Bank Berhad"

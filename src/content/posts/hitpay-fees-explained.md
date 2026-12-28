@@ -15,11 +15,12 @@ faq:
   - q: "Does HitPay charge a monthly fee?"
     a: "No. There is no setup fee and no monthly fee. You pay per transaction, plus a small platform fee (0.2% to 0.5%) on some products such as payment links, invoicing and the Shopify app."
   - q: "What are HitPay's e-wallet rates?"
-    a: "They differ per wallet: Touch 'n Go eWallet 1.9%, GrabPay 2%, Boost 2.1%, Maybank QRPay 2.1% and ShopeePay 2.2%, per the official pricing page."
+    a: "They differ per wallet: Touch 'n Go eWallet 1.9%, GrabPay 2% and ShopeePay 2.2%, per the official pricing page."
   - q: "How fast does HitPay settle?"
-    a: "Payouts run T+2 business days for most channels; card payments start from T+3 because card processing runs through Stripe."
+    a: "FPX pays out in T+1 business day and cards from T+1. DuitNow QR and e-wallets take T+2 business days."
   - q: "Does HitPay support recurring payments?"
     a: "Yes. Recurring billing is built in, which is rare at this price point and makes HitPay a common pick for subscription businesses that also want FPX and DuitNow QR."
+not_fees: ["RM300 example sale", "RM4.60 cost of it", "RM9 cost of it elsewhere"]
 ---
 
 HitPay's pitch is "no monthly fee, everything included": FPX, cards, seven-plus
@@ -37,8 +38,7 @@ From the official Malaysian pricing page:
 - **DuitNow QR**: 1.2%.
 - **International cards**: 3% + RM1.00, plus 2% on foreign-currency
   transactions.
-- **E-wallets, per wallet**: Touch 'n Go 1.9%, GrabPay 2%, Boost 2.1%, Maybank
-  QRPay 2.1%, ShopeePay 2.2%.
+- **E-wallets, per wallet**: Touch 'n Go 1.9%, GrabPay 2%, ShopeePay 2.2%.
 - **BNPL**: SPayLater 2.2%, Atome 5.5% + RM1, PayLater by Grab 6.5%.
 
 ## The add-on people miss
@@ -48,8 +48,8 @@ on payment links, invoicing and the online store, and 0.5% on the Shopify app.
 It is small, but on thin margins it matters, and it is the difference between
 the headline rate and what lands in your reconciliation.
 
-Settlement runs **T+2** for most channels; cards start from **T+3** because
-HitPay's card processing runs on Stripe rails.
+Settlement runs **T+1** for FPX and from **T+1** for cards. DuitNow QR and
+e-wallets take **T+2**.
 
 ## Where HitPay actually wins
 

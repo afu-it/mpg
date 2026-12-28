@@ -4,13 +4,15 @@ website: https://www.business.hsbc.com.my/en-gb/solutions/hsbc-omni-collect
 tagline: "HSBC's omnichannel collection across cards, FPX, QR and e-wallets"
 category: bank
 fees:
-  fpx: "Contact sales"
-  card: "Contact sales"
-  card_intl: "Contact sales"
-  ewallet: "Contact sales"
-  duitnowqr: "Contact sales"
-  setup: "Contact sales"
-  monthly: "Contact sales"
+  - source: "https://www.business.hsbc.com.my/en-gb/solutions/hsbc-omni-collect"
+    checked: "2026-10-20"
+    fpx: "Contact sales"
+    card: "Contact sales"
+    card_intl: "Contact sales"
+    ewallet: "Contact sales"
+    duitnowqr: "Contact sales"
+    setup: "Contact sales"
+    monthly: "Contact sales"
 settlement: "Contact sales"
 min_txn: "—"
 channels: [fpx, card, ewallet, duitnowqr]
@@ -31,8 +33,6 @@ features:
   recurring: false
 dev_docs: "https://develop.hsbc.com/api-overview/digital-merchant-services"
 popularity: 42
-verified_date: "2026-10-20"
-source: "https://www.business.hsbc.com.my/en-gb/solutions/hsbc-omni-collect"
 bnm:
   roles: [bank]
   entity: "HSBC Bank Malaysia Berhad"

@@ -1,18 +1,14 @@
 ---
-// Renders a vertical ASCII flow diagram from a list of steps. Box widths and
-// connectors are generated programmatically so every border lines up regardless
-// of the label lengths. Set `emphasis` on a step to draw it as a double-line box
-// (used for the security / trust gate).
 export interface FlowStep {
   title: string;
   body?: string[];
-  via?: string; // label on the arrow leading into this step
+  via?: string;
   emphasis?: boolean;
 }
 interface Props {
   steps: FlowStep[];
   caption?: string;
-  width?: number; // inner width in characters
+  width?: number;
 }
 const { steps, caption, width = 52 } = Astro.props;
 const W = width;

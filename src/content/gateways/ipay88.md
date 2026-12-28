@@ -6,14 +6,16 @@ logo_round: true
 tagline: "Malaysia's pioneer iPay88 gateway, now NTT DATA Payment Services (ADAPTIS)"
 logo: /logos/ipay88.svg
 fees:
-  fpx: "Contact sales"
-  card: "Contact sales"
-  card_intl: "Contact sales"
-  ewallet: "Contact sales"
-  duitnowqr: "Contact sales"
-  bnpl: "Contact sales"
-  setup: "Contact sales"
-  monthly: "Contact sales"
+  - source: "https://my.nttdatapay.com/en/payment-services/adaptis-e-commerce"
+    checked: "2026-07-17"
+    fpx: "Contact sales"
+    card: "Contact sales"
+    card_intl: "Contact sales"
+    ewallet: "Contact sales"
+    duitnowqr: "Contact sales"
+    bnpl: "Contact sales"
+    setup: "Contact sales"
+    monthly: "Contact sales"
 settlement: "Contact sales"
 min_txn: "—"
 category: gateway
@@ -42,8 +44,6 @@ plugins:
   - Shopify
   - WHMCS
 popularity: 100
-verified_date: "2026-07-17"
-source: "https://my.nttdatapay.com/en/payment-services/adaptis-e-commerce"
 bnm:
   roles: [merchant-acquirer]
   entity: "NTT DATA eCommerce Solutions Sdn. Bhd. (formerly known as iPay88 (M) Sdn. Bhd.)"

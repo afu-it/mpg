@@ -3,14 +3,16 @@ name: Axaipay
 website: https://www.axaipay.com
 tagline: "BNM-registered acquirer, pay-per-sale with no monthly fee"
 fees:
-  fpx: "Contact sales"
-  card: "Contact sales"
-  card_intl: "Contact sales"
-  ewallet: "Contact sales"
-  duitnowqr: "Contact sales"
-  bnpl: "Contact sales"
-  setup: "RM0"
-  monthly: "RM0"
+  - source: "https://www.axaipay.com/online-payments"
+    checked: "2026-10-20"
+    fpx: "Contact sales"
+    card: "Contact sales"
+    card_intl: "Contact sales"
+    ewallet: "Contact sales"
+    duitnowqr: "Contact sales"
+    bnpl: "Contact sales"
+    setup: "RM0"
+    monthly: "RM0"
 settlement: "Contact sales"
 min_txn: "—"
 channels: [fpx, card, ewallet, duitnowqr, bnpl]
@@ -34,8 +36,6 @@ plugins:
   - VirtueMart
 dev_docs: "https://support.axaipay.com/support/solutions/folders/73000373064"
 popularity: 30
-verified_date: "2026-10-20"
-source: "https://www.axaipay.com/online-payments"
 bnm:
   roles: [merchant-acquirer]
   entity: "Axai Digital Sdn Bhd"

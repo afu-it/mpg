@@ -4,13 +4,15 @@ website: https://www.cimb.com.my/en/business/business-solutions/solutions/mercha
 tagline: "CIMB's bank-run gateway with published card rates"
 category: bank
 fees:
-  fpx: "Contact sales"
-  card: "1.50%-1.80%"
-  card_intl: "2.80%-3.00%"
-  ewallet: "Contact sales"
-  duitnowqr: "—"
-  setup: "Contact sales"
-  monthly: "Contact sales"
+  - source: "https://www.cimb.com.my/en/business/business-solutions/solutions/merchant-solutions.html"
+    checked: "2026-10-20"
+    fpx: "Contact sales"
+    card: "1.50%-1.80%"
+    card_intl: "2.80%-3.00%"
+    ewallet: "Contact sales"
+    duitnowqr: "—"
+    setup: "Contact sales"
+    monthly: "Contact sales"
 settlement: "Next business day"
 min_txn: "—"
 channels: [fpx, card, ewallet]
@@ -33,6 +35,7 @@ plans:
       - { label: "DuitNow QR (credit cards)", value: "0.35% (0% promotional rate)" }
     settlement: "Next business day (transactions before 8pm)"
     source: "https://www.cimb.com.my/en/business/business-solutions/solutions/merchant-solutions.html"
+    checked: "2026-10-20"
   - name: "e-Commerce"
     eligibility: "Online merchants"
     rows:
@@ -40,8 +43,7 @@ plans:
       - { label: "Via CIMB e-Commerce Partners", value: "1.50% - 1.80% domestic / 2.80% - 3.00% international" }
       - { label: "Direct connect (cards, FPX, JomPAY)", value: "Case-by-case" }
     source: "https://www.cimb.com.my/en/business/business-solutions/solutions/merchant-solutions.html"
-verified_date: "2026-10-20"
-source: "https://www.cimb.com.my/en/business/business-solutions/solutions/merchant-solutions.html"
+    checked: "2026-10-20"
 bnm:
   roles: [bank]
   entity: "CIMB Bank Berhad"

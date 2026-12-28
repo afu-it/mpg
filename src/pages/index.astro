@@ -53,8 +53,6 @@ const T = tr(locale, {
 const gateways = await getCollection("gateways");
 const total = gateways.length;
 
-// data teaser: the 5 cheapest ranked gateways, straight from the same engine
-// as /gateways — the homepage shows the product, not marketing sections
 const ranked = (gateways as unknown as GatewayEntryLike[])
   .map((e) => ({ e, api: toApiGateway(e) }))
   .filter((x) => x.api.rankable && x.api.est_fee_rm100 != null && x.api.category !== "platform")
@@ -69,7 +67,6 @@ const ranked = (gateways as unknown as GatewayEntryLike[])
   .sort((a, b) => a.api.est_fee_rm100! - b.api.est_fee_rm100!)
   .slice(0, 5);
 
-// second teaser: cheapest FPX fee on its own, for sellers who only need online banking
 const fixedRate = (fee: string | undefined) => /\d/.test(fee ?? "") && !/^\s*from\b/i.test(fee ?? "");
 const fpxRanked = (gateways as unknown as GatewayEntryLike[])
   .map((e) => ({ e, api: toApiGateway(e), cost: effectiveCostAt(e.data.fees.fpx ?? "", REF_TICKET) }))
@@ -81,7 +78,6 @@ const lists = [
   { title: T.cheapestFpx, sub: T.cheapestFpxSub, rows: fpxRanked.map(({ e, api, cost }) => ({ e, name: api.name, cost })) },
 ];
 
-// entity signals for Google (site is new; helps search + AI systems identify it)
 const siteUrl = String(Astro.site);
 const jsonLd = JSON.stringify({
   "@context": "https://schema.org",
@@ -118,7 +114,6 @@ const jsonLd = JSON.stringify({
   <link slot="head" rel="preload" href={manropeWoff2} as="font" type="font/woff2" crossorigin />
   <script is:inline type="application/ld+json" set:html={jsonLd} />
 
-  <!-- hero: one message, oversized type, nothing else competing; full-bleed ASCII wake behind it -->
   <div class="relative overflow-hidden">
   <canvas data-wake aria-hidden="true" class="pointer-events-none absolute inset-0 block h-full w-full text-muted opacity-60"></canvas>
   <section class="relative mx-auto w-full max-w-4xl px-4 pb-16 pt-10 text-center sm:px-6 md:pt-16">
@@ -149,7 +144,6 @@ const jsonLd = JSON.stringify({
   </section>
   </div>
 
-  <!-- the product itself, quietly: two cheapest lists side by side (all-rounders, FPX only) -->
   <section class="mx-auto w-full max-w-4xl px-4 pb-20 sm:px-6">
     <div class="grid gap-10 md:grid-cols-2">
       {
@@ -179,7 +173,6 @@ const jsonLd = JSON.stringify({
     </p>
   </section>
 
-  <!-- SEO definition block: kept verbatim for search + AI, folded so the page stays quiet -->
   <section class="mx-auto w-full max-w-2xl px-4 pb-24 sm:px-6">
     <details class="group">
       <summary class="flex cursor-pointer select-none items-center justify-center gap-2 text-sm text-muted hover:text-fg [&::-webkit-details-marker]:hidden">

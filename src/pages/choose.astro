@@ -99,7 +99,6 @@ const card = "block rounded-md border border-line bg-panel p-4 cursor-pointer ho
     <p class="mt-4 text-muted">{T.lead}</p>
 
     <form id="choose-form" class="mt-8 space-y-4">
-      <!-- Step 1: integration style -->
       <fieldset data-step="0" class="space-y-3">
         <legend class="mb-1 text-base font-medium text-fg">{T.qIntegration}</legend>
         {
@@ -109,7 +108,6 @@ const card = "block rounded-md border border-line bg-panel p-4 cursor-pointer ho
         }
       </fieldset>
 
-      <!-- Step 2: channels (multi) -->
       <fieldset data-step="1" hidden class="space-y-3">
         <legend class="mb-1 text-base font-medium text-fg">{T.qChannels}</legend>
         {
@@ -119,7 +117,6 @@ const card = "block rounded-md border border-line bg-panel p-4 cursor-pointer ho
         }
       </fieldset>
 
-      <!-- Step 3: recurring -->
       <fieldset data-step="2" hidden class="space-y-3">
         <legend class="mb-1 text-base font-medium text-fg">{T.qRecurring}</legend>
         {
@@ -129,7 +126,6 @@ const card = "block rounded-md border border-line bg-panel p-4 cursor-pointer ho
         }
       </fieldset>
 
-      <!-- Step 4: access type -->
       <fieldset data-step="3" hidden class="space-y-3">
         <legend class="mb-1 text-base font-medium text-fg">{T.qAccess}</legend>
         {
@@ -147,7 +143,6 @@ const card = "block rounded-md border border-line bg-panel p-4 cursor-pointer ho
 
     <div id="choose-results" hidden class="mt-8"></div>
 
-    <!-- SEO copy kept verbatim, folded so the wizard stays the page (spec 16 rollout) -->
     <section class="mt-12 border-t border-line pt-6">
       <details class="group">
         <summary class="flex cursor-pointer select-none items-center gap-2 text-sm text-muted hover:text-fg [&::-webkit-details-marker]:hidden">

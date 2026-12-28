@@ -1,5 +1,4 @@
 ---
-// Filter sidebar, wired up by src/scripts/table.ts.
 import { getLocale, tr } from "../i18n/locale";
 const T = tr(getLocale(Astro), {
   en: {
@@ -39,31 +38,21 @@ const features = [
   { key: "no_code", label: T.no_code },
   { key: "recurring", label: T.recurring },
 ];
-// developer group (2026-07-17, owner request): stays visible so devs can
-// instantly list gateways with an API or an MCP server
 const developer = [
   { key: "api", label: "API" },
   { key: "mcp", label: T.mcp },
 ];
 
-// regulation group (2026-10-21, owner request): gateways whose own company is on
-// Bank Negara's register; matched through data-bnm like the other features
 const regulation = [{ key: "bnm", label: T.bnm }];
 
-// sign-up & payout group (2026-10-21, reader requests): individuals without SSM
-// registration, and real-time / same-day payout; both set only from a quoted
-// official page (data-no_ssm / data-instant)
 const signup = [
   { key: "no_ssm", label: T.no_ssm },
   { key: "instant", label: T.instant },
 ];
 
 const heading = "mb-2 text-xs font-semibold uppercase tracking-wide text-muted";
-// collapsed-by-default groups (spec 16 slice C): plain <details>, so table.ts
-// selectors and the filter inputs' DOM stay untouched
 const summary =
   "flex cursor-pointer select-none items-center justify-between text-xs font-semibold uppercase tracking-wide text-muted [&::-webkit-details-marker]:hidden";
-// py-3 below md keeps each row a >=44px touch target inside the mobile drawer
 const row =
   "flex cursor-pointer select-none items-center gap-2.5 rounded-md px-2 py-3 text-sm text-fg hover:bg-panel md:py-1.5";
 const input = "size-3.5 accent-accent";

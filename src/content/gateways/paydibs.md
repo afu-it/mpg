@@ -4,13 +4,15 @@ website: https://paydibs.com
 tagline: "Malaysian local payment gateway for online and in-store"
 logo: /logos/paydibs.svg
 fees:
-  fpx: "Contact sales"
-  card: "Contact sales"
-  ewallet: "Contact sales"
-  duitnowqr: "Contact sales"
-  bnpl: "Contact sales"
-  setup: "Contact sales"
-  monthly: "Contact sales"
+  - source: "https://paydibs.com/payment-gateway-stack/"
+    checked: "2026-10-20"
+    fpx: "Contact sales"
+    card: "Contact sales"
+    ewallet: "Contact sales"
+    duitnowqr: "Contact sales"
+    bnpl: "Contact sales"
+    setup: "Contact sales"
+    monthly: "Contact sales"
 settlement: "Contact sales"
 min_txn: "—"
 category: gateway
@@ -24,8 +26,6 @@ plugins:
   - WooCommerce
 dev_docs: "https://v3api-docs.paydibs.com/docs/introduction"
 popularity: 42
-verified_date: "2026-10-20"
-source: "https://paydibs.com/payment-gateway-stack/"
 bnm:
   roles: [merchant-acquirer]
   entity: "Paydibs Sdn Bhd"

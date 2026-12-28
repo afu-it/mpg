@@ -5,12 +5,14 @@ dev_docs: https://docs.kineticpay.my/
 logo: /logos/kineticpay.png
 tagline: "Collection forms and FPX payments with fraud screening"
 fees:
-  fpx: "1% + RM1.50"
-  card: "Contact sales"
-  ewallet: "—"
-  duitnowqr: "—"
-  setup: "Contact sales"
-  monthly: "Contact sales"
+  - source: "https://kineticpay.my/"
+    checked: "2026-10-20"
+    fpx: "1% + RM1.50"
+    card: "Contact sales"
+    ewallet: "—"
+    duitnowqr: "—"
+    setup: "Contact sales"
+    monthly: "Contact sales"
 settlement: "T+1 (next working day)"
 min_txn: "—"
 channels: [fpx, card]
@@ -30,13 +32,13 @@ plans:
       - { label: "Includes", value: "Unlimited collection forms, FB/TikTok Pixel, GA4" }
     settlement: "Next working day"
     source: "https://kineticpay.my/"
+    checked: "2026-10-20"
   - name: "Credit Card + FPX"
     eligibility: "Rate on request"
     rows:
       - { label: "Card + FPX", value: "Undisclosed % + RM1.50 per successful transaction" }
     source: "https://kineticpay.my/"
-verified_date: "2026-10-20"
-source: "https://kineticpay.my/"
+    checked: "2026-10-20"
 notes: "Re-verified 2026-10-20: card plan still advertised only as x% + RM1.50 (percentage undisclosed), so card stays Contact sales; e-wallet, international card and BNPL plan still Coming Soon. Earlier check 2026-07-17: no setup/annual figure published anywhere (site says pay only for successful transactions). Collection-form platform + gateway: unlimited payment forms/links, buyer fraud screening (worldwide/custom bans, mandatory buyer profiling at checkout), Facebook/TikTok Pixel + GA4 conversion tracking built in. Published FPX rate 1% + RM1.50; card plan advertised as x% + RM1.50 with the percentage undisclosed. E-wallet, BNPL and international cards listed as coming soon. Pay-per-successful-transaction, no hidden fees claimed. Previously marked restricted in this directory (2026-06-26 discovery round); site now openly onboards merchants via manage.kineticpay.my."
 ---
 

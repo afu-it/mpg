@@ -1,5 +1,3 @@
-// Static JSON API: GET /api/gateways.json — the whole directory, machine-readable.
-// Prerendered to dist/api/gateways.json at build time (no server, stays static).
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
 import { buildApiPayload, type GatewayEntryLike } from "../../lib/api";

@@ -1,7 +1,3 @@
-// Programmatic SEO pages (spec 10): pure registries + page builders for
-// /best/<profile> and /vs/<a>-vs-<b>. All ranking goes through recommend()
-// and the ApiGateway shape, so these pages can never contradict the table,
-// API, wizard, or MCP tools. No DOM, no fee math of its own.
 import type { ApiGateway } from "./api";
 import { recommend, recommendOrClosest, CHANNEL_LABEL, type Channel, type Match, type Needs } from "./recommend";
 import type { Locale } from "../i18n/locale";
@@ -9,11 +5,6 @@ import { splitName } from "./name";
 import { formatDate } from "../i18n/locale";
 import { CHANNEL_WEIGHTS, REF_TICKET, effectiveCost, gatewayCost, parseFeeShape } from "./fees";
 
-// ---------------------------------------------------------------------------
-// Need-profile pages (/best/<profile>)
-// ---------------------------------------------------------------------------
-
-/** reader-facing copy of a profile page, one per language */
 export interface ProfileCopy {
   h1: string;
   title: string;
@@ -25,46 +16,25 @@ export interface ProfileCopy {
 export interface ProfileDef {
   slug: string;
   needs: Needs;
-  /** extra filter: only gateways that ship e-commerce plugins */
   pluginsOnly?: boolean;
   h1: string;
   title: string;
   description: string;
   intro: string;
-  /** noun used in generated FAQ copy, e.g. "payment gateway with FPX" */
   faqNoun: string;
-  /**
-   * Skip the "What is the cheapest…" FAQ. Set on the generic profile so it
-   * does not cannibalise /best/cheapest-payment-gateway-malaysia (spec 12).
-   */
   noCheapestFaq?: boolean;
-  /**
-   * Generic page only: show the top published-rate pick for each of these
-   * other profiles ("best for FPX: X"), so "best" is answered per need and the
-   * page does not duplicate the cheapest list (SEO round 2026-10).
-   */
   byNeed?: Array<{ slug: string; label: string; labelMs: string }>;
-  /** cheapest published-rate provider at each of these sale sizes (RM) */
   tickets?: number[];
-  /**
-   * Build the meta description from the data (top pick, its RM100 cost, the
-   * next two). Falls back to `description` when the result leaves 110-160 chars.
-   */
   answerMeta?: {
     en: (top: string, rm: string, next: string) => string;
     ms: (top: string, rm: string, next: string) => string;
   };
-  /** add the "how is the RM100 cost worked out" FAQ */
   costFaq?: boolean;
-  /** add the lowest published DuitNow QR rates FAQ */
   qrFaq?: boolean;
-  /** add the webhooks / plugins / MCP coverage FAQ */
   devFaq?: boolean;
-  /** the same copy in Bahasa Malaysia (shown on /ms/best/...) */
   ms: ProfileCopy;
 }
 
-/** the profile's h1/title/description/intro/faqNoun in the page language */
 export function profileCopy(def: ProfileDef, locale: Locale = "en"): ProfileCopy {
   if (locale === "ms") return def.ms;
   const { h1, title, description, intro, faqNoun } = def;
@@ -311,9 +281,6 @@ export const PROFILES: ProfileDef[] = [
       faqNoun: "payment gateway dengan plugin kedai online",
     },
   },
-  // Business-type profiles (2026-07-17, owner request): who-you-are framing
-  // over the same recommend() engine. Physical = in-person QR/wallet
-  // acceptance; digital = links-first selling; SaaS = recurring + API.
   {
     slug: "payment-gateway-physical-store",
     needs: { channels: ["duitnowqr", "ewallet"], noCode: true },
@@ -371,8 +338,6 @@ export const PROFILES: ProfileDef[] = [
   },
 ];
 
-// trailing slash matches the served URL form; Cloudflare Pages 308-redirects
-// the slashless variant, which costs a hop and splits incoming-link counts
 export function profilePath(slug: string): string {
   return `/best/${slug}/`;
 }
@@ -384,44 +349,26 @@ export interface Faq {
 
 export interface ProfilePage {
   def: ProfileDef;
-  /** def's copy in the language the page was built for */
   copy: ProfileCopy;
-  /** matches with published comparable rates, cheapest first */
   ranked: Match[];
-  /** matching but quote-based providers, by market presence */
   onRequest: Match[];
-  /** matching providers before the limit was applied */
   totalMatches: number;
-  /** constraints recommendOrClosest() had to drop (normally empty) */
   relaxed: string[];
   faqs: Faq[];
-  /**
-   * Citable dated answer sentence ("As of <date>, X is the cheapest…"),
-   * present when a ranked top exists and an as-of date was supplied (spec 12).
-   */
   answerLine?: string;
-  /** meta description: data-built when `answerMeta` fits 110-160 chars, else the copy's */
   description: string;
-  /** top published-rate pick per need (generic page, `byNeed`) */
   byNeed: Array<{ slug: string; label: string; top: ApiGateway }>;
-  /** cheapest published-rate provider per sale size (`tickets`) */
   byTicket: Array<{ ticket: number; top: ApiGateway; cost: number }>;
 }
 
 const fmtRM = (v: number) => `RM${v.toFixed(2)}`;
 const base = (g: ApiGateway) => splitName(g.name).base;
 
-/** first published-rate match for a profile's needs (same pool rules as the page) */
 function topPick(gateways: ApiGateway[], def: ProfileDef): ApiGateway | undefined {
   const pool = def.pluginsOnly ? gateways.filter((g) => g.plugins.length > 0) : gateways;
   return recommend(pool, def.needs, Number.POSITIVE_INFINITY).find((m) => m.gateway.rankable)?.gateway;
 }
 
-/**
- * Cheapest published-rate gateway at each sale size, using the site's own
- * blended cost (fees.ts). RM100 reuses the ranked order so it always agrees
- * with the list on the page.
- */
 function cheapestByTicket(
   rankable: ApiGateway[],
   tickets: number[],
@@ -443,7 +390,6 @@ function cheapestByTicket(
   return out;
 }
 
-/** lowest published (non-indicative) DuitNow QR rates on a RM100 sale */
 function lowestQr(gateways: ApiGateway[], n = 4): ApiGateway[] {
   return gateways
     .map((g) => ({ g, shape: parseFeeShape(g.fees.duitnowqr ?? "") }))
@@ -453,7 +399,6 @@ function lowestQr(gateways: ApiGateway[], n = 4): ApiGateway[] {
     .map((x) => x.g);
 }
 
-/** "A, B and C" / "A, B dan C" */
 function joinList(items: string[], and: string): string {
   if (items.length <= 1) return items.join("");
   return `${items.slice(0, -1).join(", ")} ${and} ${items.at(-1)}`;
@@ -461,10 +406,6 @@ function joinList(items: string[], and: string): string {
 
 const pct = (w: number) => Math.round(w * 100);
 
-/**
- * `asOf` is interpolated as given, so a BM page passes an already formatted
- * date; `locale` picks the language of the FAQ and answer-line prose.
- */
 export function buildProfilePage(
   gateways: ApiGateway[],
   def: ProfileDef,
@@ -497,20 +438,17 @@ export function buildProfilePage(
     ? cheapestByTicket(all.filter((m) => m.gateway.rankable).map((m) => m.gateway), def.tickets)
     : [];
 
-  // data-built meta description, only when it lands inside the SERP window
   let description = copy.description;
   if (def.answerMeta && top && top.est_fee_rm100 != null) {
     const names = next.map(base);
     const tail = names.length ? (ms ? `, diikuti ${joinList(names, "dan")}` : `, then ${joinList(names, "and")}`) : "";
     const make = ms ? def.answerMeta.ms : def.answerMeta.en;
-    // with the runners-up first, then without them, else keep the static copy
     const built = [make(base(top), fmtRM(top.est_fee_rm100), tail), make(base(top), fmtRM(top.est_fee_rm100), "")].find(
       (d) => d.length >= 110 && d.length <= 160,
     );
     if (built) description = built;
   }
 
-  // names from `list` that fail this page's needs, so readers know why they are missing below
   const outside = (list: ApiGateway[], lang: Locale): string => {
     const out = list.filter((g) => !all.some((m) => m.gateway.slug === g.slug)).map(base);
     if (!out.length) return "";
@@ -670,11 +608,6 @@ const HEADLINE_CHANNELS: Array<[key: string, label: string, labelMs: string]> = 
   ["duitnowqr", "DuitNow QR", "DuitNow QR"],
 ];
 
-/**
- * Compact per-item headline rates for ranked lists ("FPX RM1.25 · Card 1.8%"),
- * straight from the published fee strings — no math, `*`/Contact-sales rows
- * are skipped so only official headline rates surface (spec 12 item 11).
- */
 export function headlineRates(g: ApiGateway, max = 3, locale: Locale = "en"): string {
   const parts: string[] = [];
   for (const [key, en, ms] of HEADLINE_CHANNELS) {
@@ -687,9 +620,7 @@ export function headlineRates(g: ApiGateway, max = 3, locale: Locale = "en"): st
   return parts.join(" · ");
 }
 
-/** JSON-LD for a profile page: ItemList of the ranked matches + FAQPage. */
 export function profileJsonLd(page: ProfilePage, site: string): object[] {
-  // trailing slash: JSON-LD urls must match the canonical/sitemap URL form
   const items = [...page.ranked, ...page.onRequest].map((m, i) => ({
     "@type": "ListItem",
     position: i + 1,
@@ -715,12 +646,8 @@ export function profileJsonLd(page: ProfilePage, site: string): object[] {
   ];
 }
 
-// ---------------------------------------------------------------------------
-// Head-to-head pages (/vs/<a>-vs-<b>)
-// ---------------------------------------------------------------------------
-
-const TOP_GATEWAYS = 12; // most popular "gateway"-category entries considered
-const TOP_BNPL = 4; // most popular BNPL providers considered
+const TOP_GATEWAYS = 12;
+const TOP_BNPL = 4;
 
 export interface VsPair {
   slug: string;
@@ -731,13 +658,6 @@ export interface VsPair {
 const byPopularity = (x: ApiGateway, y: ApiGateway) =>
   y.popularity - x.popularity || x.name.localeCompare(y.name);
 
-/**
- * Curated, deterministic pair list (AFU-approved scope 2026-07-02):
- * same-category pairs only, from the top 12 gateway-category entries
- * (keeping a pair only when at least one side has published comparable rates)
- * plus all pairs among the top 4 BNPL providers. Slugs are alphabetical, so
- * each pair has exactly one canonical page.
- */
 export function vsPairs(gateways: ApiGateway[]): VsPair[] {
   const topGateways = gateways.filter((g) => g.category === "gateway").sort(byPopularity).slice(0, TOP_GATEWAYS);
   const topBnpl = gateways.filter((g) => g.category === "bnpl").sort(byPopularity).slice(0, TOP_BNPL);
@@ -759,7 +679,6 @@ export function vsPairs(gateways: ApiGateway[]): VsPair[] {
 }
 
 export interface VsRow {
-  /** stable row id (labels change with the page language) */
   key: string;
   label: string;
   a: string;
@@ -770,13 +689,11 @@ export interface VsPage {
   pair: VsPair;
   title: string;
   description: string;
-  /** data-derived one-liners, never fabricated */
   verdicts: string[];
   feeRows: VsRow[];
   featureRows: VsRow[];
 }
 
-// Bahasa Malaysia twin of CHANNEL_LABEL for the generated vs copy
 const CHANNEL_LABEL_MS: Record<Channel, string> = {
   fpx: "FPX",
   card: "kad",
@@ -942,8 +859,6 @@ export function buildVsPage(pair: VsPair, locale: Locale = "en"): VsPage {
     row("plugins", a.plugins.length ? a.plugins.join(", ") : "—", b.plugins.length ? b.plugins.join(", ") : "—"),
   ];
 
-  // brand base names keep titles inside the ~60-char SERP window; notes like
-  // "(formerly Razer Merchant Services)" stay in the page body only
   const baseA = splitName(a.name).base;
   const baseB = splitName(b.name).base;
   return {
@@ -956,17 +871,11 @@ export function buildVsPage(pair: VsPair, locale: Locale = "en"): VsPage {
   };
 }
 
-// ---------------------------------------------------------------------------
-// Alternatives pages (/alternatives/<slug>) — spec 12 item 7
-// ---------------------------------------------------------------------------
-
-const TOP_ALTERNATIVE_TARGETS = 12; // most popular "gateway" entries get a page (same window as the vs-pair curation)
+const TOP_ALTERNATIVE_TARGETS = 12;
 
 export interface AlternativesPage {
   target: ApiGateway;
-  /** display base name (parenthetical notes stripped) */
   base: string;
-  /** page heading, also the JSON-LD ItemList name */
   h1: string;
   title: string;
   description: string;
@@ -977,7 +886,6 @@ export interface AlternativesPage {
   answerLine?: string;
 }
 
-/** The big-brand gateways worth an alternatives page: top-N by popularity. */
 export function alternativesTargets(gateways: ApiGateway[]): ApiGateway[] {
   return gateways
     .filter((g) => g.category === "gateway")
@@ -985,11 +893,6 @@ export function alternativesTargets(gateways: ApiGateway[]): ApiGateway[] {
     .slice(0, TOP_ALTERNATIVE_TARGETS);
 }
 
-/**
- * Alternatives = recommend() over the same core channels the target serves
- * (all-of, so every alternative covers the target's rails), minus the target.
- * Falls back to no channel constraint when the target's channels are unusual.
- */
 export function buildAlternativesPage(
   gateways: ApiGateway[],
   target: ApiGateway,
@@ -1083,7 +986,6 @@ export function buildAlternativesPage(
   };
 }
 
-/** JSON-LD for an alternatives page: ItemList + FAQPage. */
 export function alternativesJsonLd(page: AlternativesPage, site: string): object[] {
   return [
     {

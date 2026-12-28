@@ -46,7 +46,6 @@ const T = tr(locale, {
 const terms = GLOSSARY.map((t) => ({ slug: t.slug, en: t.term, ...termCopy(t, locale) }));
 const path = (slug: string) => localizePath(glossaryPath(slug), locale);
 
-// DefinedTermSet: each term links its own page (spec 12 item 2)
 const termSetLd = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "DefinedTermSet",
